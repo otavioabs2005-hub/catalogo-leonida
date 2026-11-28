@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0616">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Catálogo Leonida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: pátio de leilão noturno — abas no topo, fichas com foto grande do jogo e do real lado a lado */
+:root{
+  --bg:#fff5ef; --panel:#ffffff; --ink:#24132f; --muted:#6e5a78; --line:#efd9e2;
+  --accent:#d61f7a; --accent-ink:#ffffff; --teal:#0a7f9e; --warn:#b35c00; --warn-bg:#fff0dc;
+  --chip:#f8e6ee; --shade:rgba(20,6,30,.68); --glow:rgba(214,31,122,.18);
+  --sun:linear-gradient(90deg,#ff8a3d,#ff3d9a 45%,#8a4dff);
+  --sky:linear-gradient(180deg,#ffe3d3 0%,#fff5ef 340px);
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c0616; --panel:#170d26; --ink:#f7eefc; --muted:#b4a3c4; --line:#2e1d45;
+  --accent:#ff3d9a; --accent-ink:#1a0610; --teal:#2de2ff; --warn:#ffb15c; --warn-bg:#3a2214;
+  --chip:#241539; --shade:rgba(8,2,16,.7); --glow:rgba(255,61,154,.35);
+  --sky:linear-gradient(180deg,#2a0f3d 0%,#0c0616 380px); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0616; --panel:#170d26; --ink:#f7eefc; --muted:#b4a3c4; --line:#2e1d45;
+  --accent:#ff3d9a; --accent-ink:#1a0610; --teal:#2de2ff; --warn:#ffb15c; --warn-bg:#3a2214;
+  --chip:#241539; --shade:rgba(8,2,16,.7); --glow:rgba(255,61,154,.35);
+  --sky:linear-gradient(180deg,#2a0f3d 0%,#0c0616 380px); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--sky),var(--bg);background-repeat:no-repeat;color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1360px;margin:0 auto}
+header.top{padding-block:24px 12px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:.95;margin:0;letter-spacing:.01em;text-transform:uppercase}
+h1 span{background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.top{border-bottom:2px solid transparent;border-image:var(--sun) 1}
+.lede{color:var(--muted);max-width:64ch;margin:8px 0 0}
+.stats{display:flex;gap:20px;flex-wrap:wrap;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.stat b{display:block;font-family:var(--f-display);font-size:30px;line-height:1;color:var(--ink)}
+.stat{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav.tabs button{font:600 15px var(--f-display);letter-spacing:.06em;text-transform:uppercase;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 12px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-image:var(--sun) 1;border-bottom-width:3px;border-bottom-style:solid}
+.bar{z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=search],input[type=number],input[type=text],select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}
+input[type=search]{flex:1 1 220px}
+select{flex:0 1 auto;max-width:100%}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.count{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;padding-top:16px}
+.grid.small{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card.own{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 22px var(--glow)}
+.card:hover{box-shadow:0 0 24px var(--glow)}
+.head{padding:12px 14px 8px;display:flex;justify-content:space-between;gap:8px;align-items:start}
+.fab{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nome{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1;margin:2px 0 0;text-transform:uppercase;overflow-wrap:anywhere}
+.ano{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:end}
+.b{font-size:11px;font-weight:600;border-radius:4px;padding:2px 6px;white-space:nowrap;background:var(--chip);color:var(--muted)}
+.b.own{background:var(--accent);color:var(--accent-ink)}
+.b.warn{background:var(--warn-bg);color:var(--warn)}
+.b.new{color:var(--teal)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.pics.one{grid-template-columns:1fr}
+.pic{position:relative;background:var(--chip);aspect-ratio:16/10;overflow:hidden}
+.pics.one .pic{aspect-ratio:16/9}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s}
+.pic img.on{opacity:1}
+.pic.contain img{object-fit:contain;padding:8px}
+.pic .lab{position:absolute;left:6px;top:6px;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--shade);color:#fff;padding:2px 6px;border-radius:3px;z-index:1}
+.pic.real .lab{background:var(--teal);color:#fff}
+.pic.print .lab{background:var(--accent);color:var(--accent-ink)}
+.pic .none{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;color:var(--muted);font-size:12px}
+.body{padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.real-name{font-weight:600}
+.real-name small{display:block;font-weight:400;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.real-name.unk{color:var(--muted);font-weight:500}
+table.cmp{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:4px 6px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.cmp thead th{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:0}
+.cmp th[scope=row]{width:26%;color:var(--muted);font-weight:500}
+.nota{font-size:12.5px;background:var(--warn-bg);color:var(--ink);border-radius:6px;padding:6px 8px}
+.nota b{color:var(--warn)}
+.unicas{border:1px dashed var(--accent);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.unicas h4{margin:0;font-family:var(--f-display);font-size:16px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.un{font-size:12.5px}
+.linkbtn{font:inherit;font-size:12.5px;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;text-align:left}
+details{font-size:12.5px}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+details p{margin:6px 0;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:4px 12px}
+a{color:var(--accent)}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.own-btn{font:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--accent);color:var(--accent);background:transparent;border-radius:6px;padding:6px 10px;cursor:pointer}
+.own-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.ghost{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
+.onde{font-size:12.5px;border-left:3px solid var(--teal);padding:2px 0 2px 8px}
+.onde b{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.guia{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:12px}
+.guia summary{font-family:var(--f-display);font-size:18px;text-transform:uppercase;letter-spacing:.03em}
+.guia ol,.guia ul{margin:8px 0 4px;padding-left:20px;display:flex;flex-direction:column;gap:4px;max-width:80ch}
+.sync{font-size:12px;color:var(--muted)}
+.spoil{filter:blur(6px);user-select:none}
+.prog{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;padding-top:12px}
+.pg{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink)}
+.pg[aria-pressed="true"]{border-color:var(--accent)}
+.pg b{font-family:var(--f-display);font-size:16px;text-transform:uppercase}
+.meter{height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--accent)}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:16px}
+.duel .card .pic{aspect-ratio:16/10}
+.dtable{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.dtable th,.dtable td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.dtable th{width:22%;color:var(--muted);font-weight:500}
+.dtable td.win{color:var(--teal);font-weight:600}
+.area{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.area summary{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-display);font-size:19px;text-transform:uppercase;color:var(--ink)}
+.area summary span{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-transform:none}
+.area li{margin:3px 0}
+.area li.got{color:var(--muted);text-decoration:line-through}
+table.rank{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.rank th,.rank td{padding:7px 10px;border-top:1px solid var(--line);text-align:left}
+.rank th{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rank td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+.scroll{overflow-x:auto}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);max-width:min(900px,calc(100vw - 32px));width:100%;padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:12px 0}
+.gal figure{margin:0;position:relative}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;display:block}
+.gal button{position:absolute;right:4px;top:4px}
+
+/* cartão que vira: frente = jogo, verso = real */
+.flip{position:relative;aspect-ratio:16/10;perspective:1200px;cursor:pointer;background:var(--line)}
+.flip .in{position:absolute;inset:0;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .face .pic{aspect-ratio:auto;height:100%}
+.flip .back{transform:rotateY(180deg)}
+.flip.on .in{transform:rotateY(180deg)}
+@media (hover:hover){.flip:hover .in{transform:rotateY(180deg)}.flip.on:hover .in{transform:none}}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+.flip .hint{position:absolute;right:6px;bottom:6px;z-index:2;font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;background:var(--shade);color:#fff;padding:2px 6px;border-radius:3px;pointer-events:none}
+/* vitrine */
+#vit{max-width:none;width:100vw;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;padding:0;background:#07030d;color:#f7eefc}
+#vit .stage{position:relative;height:68dvh;background:#000;display:grid;place-items:center;overflow:hidden}
+#vit .stage img{max-width:100%;max-height:100%;object-fit:contain}
+#vit .stage .lab{position:absolute;left:12px;top:12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:4px}
+#vit .info{padding:14px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 28px;max-width:1200px;margin:0 auto}
+#vit .nome{font-size:clamp(28px,5vw,48px);background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
+#vit .cmp th,#vit .cmp td{border-color:#2e1d45}
+#vit .ctl{position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:2}
+#vit .ctl button,#vit .nav{font:600 14px var(--f-body);background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 12px;cursor:pointer}
+#vit .nav{position:absolute;top:50%;transform:translateY(-50%);font-size:22px;padding:10px 14px}
+#vit .nav.p{left:10px} #vit .nav.n{right:10px}
+#vit .muted{color:#b4a3c4}
+@media (max-width:700px){#vit .info{grid-template-columns:1fr}#vit .stage{height:52dvh}}
+
+.board{display:grid;grid-template-columns:repeat(6,1fr);grid-template-areas:"lu lu lu lu lu lu" "ke ke ke le le le" "ma ma ma vd vd vd" "ou ou ou ou ou ou";gap:10px;padding-top:12px}
+.county{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;position:relative;overflow:hidden}
+.county::before{content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;background:var(--sun)}
+.c-Lummox{grid-area:lu}.c-Kelly{grid-area:ke}.c-Leonard{grid-area:le}.c-Mariana{grid-area:ma}.c-Vice-Dale{grid-area:vd}.c-outras{grid-area:ou}
+.c-Mariana::before{background:linear-gradient(135deg,#2de2ff,#0a7f9e)}.c-Lummox::before{background:linear-gradient(135deg,#7bd88f,#2e7d4f)}.c-Kelly::before{background:linear-gradient(135deg,#ffb15c,#ff3d9a)}.c-outras::before{background:none}
+.county h3{margin:0;font-family:var(--f-display);font-size:22px;text-transform:uppercase;display:flex;justify-content:space-between;position:relative}
+.county h3 span{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.dots{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:8px;position:relative}
+.dot{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink);cursor:pointer;font:inherit;font-size:12.5px;padding:0}
+.dot i{width:var(--s);height:var(--s);border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-family:var(--f-mono);font-size:12px;background:var(--accent);color:var(--accent-ink);box-shadow:0 0 14px var(--glow)}
+.dot.done i{background:var(--teal);color:#06121a}
+.dot.sel span{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+@media (max-width:700px){.board{grid-template-columns:1fr;grid-template-areas:"lu" "ke" "le" "ma" "vd" "ou"}}
+footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
+[hidden]{display:none!important}
+@media (min-width:700px){.bar{position:sticky;top:env(safe-area-inset-top,0px)}}
+@media (max-width:640px){.duel{grid-template-columns:1fr}.dtable th{width:30%}}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+
+</head><body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Catálogo <span>Leonida</span></h1>
+      <p class="lede">Todos os veículos e armas do GTA VI, com o modelo real ao lado, as 281 versões únicas e onde achar cada uma. O que você marca fica salvo na sua conta.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-t="v" aria-selected="true">Veículos</button>
+    <button role="tab" data-t="u" aria-selected="false">Versões únicas</button>
+    <button role="tab" data-t="w" aria-selected="false">Armas</button>
+    <button role="tab" data-t="d" aria-selected="false">Duelo</button>
+    <button role="tab" data-t="m" aria-selected="false">Onde procurar</button>
+    <button role="tab" data-t="r" aria-selected="false">Investimento</button>
+  </nav>
+  <p class="sync" id="sync"></p>
+  <div class="row" style="margin:4px 0 0"><button class="ghost" id="bexp">Exportar backup</button><label class="ghost">Importar backup<input type="file" id="bimp" accept="application/json" hidden></label><span class="sync">Este app salva no aparelho. Exporte o backup para passar para outro aparelho.</span></div>
+
+  <!-- VEÍCULOS -->
+  <section id="t-v">
+    <div class="bar">
+      <div class="row">
+        <input type="search" id="vq" placeholder="Buscar: Emerus, Mustang, helicóptero…" aria-label="Buscar veículo">
+        <select id="vcls" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+        <select id="vfab" aria-label="Fabricante"><option value="">Todos os fabricantes</option></select>
+        <select id="vord" aria-label="Ordenar"><option value="dest">Ordem: destaques</option><option value="nome">Nome</option><option value="unicas">Mais versões únicas</option><option value="fab">Fabricante</option><option value="ano">Ano</option></select>
+      </div>
+      <div class="row" id="vchips">
+        <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
+        <button class="chip" data-f="garagem" aria-pressed="false">Meus veículos</button>
+        <button class="chip" data-f="faltam" aria-pressed="false">Ainda não tenho</button>
+        <button class="chip" data-f="unicas" aria-pressed="false">Com versão única</button>
+        <button class="chip" data-f="comreal" aria-pressed="false">Com modelo real</button>
+        <button class="chip" data-f="novos" aria-pressed="false">Novos no VI</button>
+        <button class="chip" data-f="variantes" aria-pressed="false">Polícia e serviço</button>
+        <button class="chip" id="vitall">▶ Modo vitrine</button>
+        <span class="count" id="vcount"></span>
+      </div>
+    </div>
+    <main class="grid" id="vgrid"><p class="empty">Carregando…</p></main>
+    <details class="guia"><summary>Como conseguir veículos no GTA VI</summary>
+      <ol>
+        <li>Não existe concessionária: todo carro novo é roubado, em movimento ou estacionado.</li>
+        <li>Antes, escaneie com o app WAiNK para ver estado, alarme, rastreador e valor.</li>
+        <li>Trancado: quebre o vidro e faça ligação direta. Carro sem chave (keyless) só sai com o clonador de chave, que a história libera.</li>
+        <li>Para ficar com ele, registre num Pay 'n' Spray (tem custo). Lá também dá para vender. O Moses registra carros sem rastreador a partir do Cap. 2 (o primeiro é grátis).</li>
+        <li>Cada vaga de garagem permite registrar mais um. Barcos não podem ser registrados.</li>
+      </ol>
+      <p class="sync">Fontes: <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase (FAQ de veículos)</a> e <a href="https://theclick.gg/" target="_blank" rel="noopener">theclick.gg</a>, lidas em 28/11/2026.</p>
+    </details>
+  </section>
+
+  <!-- ÚNICAS -->
+  <section id="t-u" hidden>
+    <div class="bar">
+      <div class="row">
+        <input type="search" id="uq" placeholder="Buscar: Royal Ruby, Gellhorn, Caddy…" aria-label="Buscar versão única">
+        <select id="uarea" aria-label="Área"><option value="">Todas as áreas</option></select>
+      </div>
+      <div class="row" id="uchips">
+        <button class="chip" data-f="todos" aria-pressed="true">Todas</button>
+        <button class="chip" data-f="tenho" aria-pressed="false">Já achei</button>
+        <button class="chip" data-f="faltam" aria-pressed="false">Faltam</button>
+        <button class="chip" data-f="perdivel" aria-pressed="false">Perdíveis</button>
+        <button class="chip" data-f="edicao" aria-pressed="false">Ultimate e GTA+</button>
+        <span class="count" id="ucount"></span>
+      </div>
+    </div>
+    <div class="prog" id="uprog"></div>
+    <main class="grid small" id="ugrid"></main>
+    <details class="guia"><summary>Como funcionam as versões únicas</summary>
+      <ul>
+        <li>São 281 veículos de uma só unidade, com nome e pintura próprios, em 25 coleções no menu Progresso › Veículos › Standout. Basta achar (entrar nele) para contar como descoberto.</li>
+        <li>A ficha de cada um no menu Progresso diz a área. A maioria fica sempre no mesmo lugar.</li>
+        <li>Vários estão dentro de contêineres e depósitos: leve um jeito de abrir. Carro sem chave precisa do clonador.</li>
+        <li>Só registre num Pay 'n' Spray os que quiser manter. Não são necessários para a platina.</li>
+        <li>Os itens marcados com <b>história</b> ficam borrados para não dar spoiler. Toque para revelar.</li>
+      </ul>
+      <p class="sync">Fontes: lista, coleção e área de cada versão em <a href="https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/" target="_blank" rel="noopener">AllThings.How</a> (atualizado em 26/11/2026) e <a href="https://theclick.gg/" target="_blank" rel="noopener">theclick.gg</a>; dicas resumidas em português. As fotos são do modelo base (não há fotos livres das versões únicas). Vanessa's Growler, Monarch Avarus e Black Widow: seu Diário.</p>
+    </details>
+  </section>
+
+  <!-- ARMAS -->
+  <section id="t-w" hidden>
+    <div class="bar">
+      <div class="row">
+        <input type="search" id="wq" placeholder="Buscar: ES9, Colt, escopeta…" aria-label="Buscar arma">
+        <select id="wcat" aria-label="Tipo"><option value="">Todos os tipos</option></select>
+      </div>
+      <div class="row" id="wchips">
+        <button class="chip" data-f="todos" aria-pressed="true">Todas</button>
+        <button class="chip" data-f="unicas" aria-pressed="false">Com versão única</button>
+        <button class="chip" data-f="tenho" aria-pressed="false">Versões únicas que tenho</button>
+        <button class="chip" data-f="comreal" aria-pressed="false">Com arma real</button>
+        <span class="count" id="wcount"></span>
+      </div>
+    </div>
+    <main class="grid small" id="wgrid"></main>
+    <details class="guia"><summary>Como conseguir e guardar armas</summary>
+      <ul>
+        <li><b>Compradas</b> na Ammu-Nation são suas para sempre: se perder, pegue de volta no armário de armas (Ammu-Nation, Shore Court, Paradise Garage) ou no porta-malas do seu carro. Só elas aceitam acessórios.</li>
+        <li><b>Pegas do chão</b> ou de inimigos somem se você morrer, for preso ou trocar. Para guardar, ponha no porta-malas do seu veículo pessoal.</li>
+        <li><b>Únicas</b> (nome em dourado) ficam liberadas para sempre depois de pegar, mas não aceitam acessórios.</li>
+        <li>Você carrega 2 armas curtas e 2 longas. A primeira loja é a Chuck's Tackle & Shot, em Key Lento (missão Gear Up). A loja libera mais armas conforme você compra.</li>
+        <li>Na loja, o dinheiro do bolso vai até $999. Armas mais caras precisam do saldo no BuckMe.</li>
+      </ul>
+      <p class="sync">Fontes: <a href="https://outputlag.com/guides/gta-6-weapons-keep-guns/" target="_blank" rel="noopener">Output Lag, guia de armas</a> e <a href="https://outputlag.com/guides/gta-6-unique-weapons-locations/" target="_blank" rel="noopener">guia de armas únicas</a> (conferidos no lançamento). Lista, fotos e arma real: <a href="https://gta.wiki/w/Weapons_in_GTA_VI" target="_blank" rel="noopener">GTA Wiki</a>. A GTABase conta 117 locais de armas únicas, mas não permite copiar; aqui ficam as 12 com fonte aberta.</p>
+    </details>
+  </section>
+
+  <!-- DUELO -->
+  <section id="t-d" hidden>
+    <div class="bar"><div class="row">
+      <select id="dmode" aria-label="Tipo de duelo"><option value="v">Veículos</option><option value="w">Armas</option></select>
+      <input type="search" id="da" list="dlist" placeholder="Primeiro: ex. Emerus" aria-label="Primeiro item">
+      <span class="sync">vs</span>
+      <input type="search" id="db" list="dlist" placeholder="Segundo: ex. Thrax" aria-label="Segundo item">
+      <datalist id="dlist"></datalist>
+    </div></div>
+    <div id="dout"><p class="empty">Escolha dois itens para comparar lado a lado.</p></div>
+  </section>
+
+  <!-- ONDE PROCURAR -->
+  <section id="t-m" hidden>
+    <p class="lede" style="margin-top:12px">Mapa de Leonida por condado, desenhado aqui (esquema, sem escala). Cada bolinha é uma área: o tamanho mostra quantas versões únicas ela tem e o número mostra quantas faltam. Toque numa área para ver a lista.</p>
+    <div class="board" id="mboard"></div>
+    <p class="sync">Condado de cada área: GTA Wiki. Rota de contêineres (AllThings.How): Port Gellhorn, Port Vice City, Ocean Beach, Capri, La Perle, Rockridge, Millport, Draper Island, Breakwater Quarry e Mount Kalaga. Carros de corrida: Ambrosia Raceway, Gellhorn International Raceway e Boone Speedway. Mapa com a posição exata: <a href="https://www.gtabase.com/gta-6/map/" target="_blank" rel="noopener">GTABase</a>.</p>
+    <div class="grid" id="mgrid"></div>
+  </section>
+
+  <!-- INVESTIMENTO -->
+  <section id="t-r" hidden>
+    <p class="lede" style="margin-top:12px">Não existe uma tabela de preços com licença aberta, então o ranking usa os valores que você vê no jogo (cartão do WAiNK e Pay 'n' Spray) e os que já estão no seu Diário. Anote aqui e o ranking se monta sozinho.</p>
+    <div class="bar"><div class="row">
+      <input type="search" id="ritem" list="rlist" placeholder="Veículo ou versão única" aria-label="Item" style="flex:2 1 220px">
+      <datalist id="rlist"></datalist>
+      <input type="number" id="rvenda" placeholder="Vende por $" min="0" step="100" aria-label="Valor de venda" style="flex:1 1 120px">
+      <input type="number" id="rreg" placeholder="Registrar custa $" min="0" step="100" aria-label="Custo de registro" style="flex:1 1 140px">
+      <button class="own-btn" id="radd">Salvar valor</button>
+    </div></div>
+    <div class="scroll" style="margin-top:12px"><table class="rank" id="rtable"></table></div>
+  </section>
+
+  <footer>
+    <p><b>Fontes.</b> Veículos, armas, modelo real e fotos do jogo: <a href="https://gta.wiki/w/Vehicles_in_GTA_VI" target="_blank" rel="noopener">GTA Wiki</a> (CC BY-NC-SA 3.0), 28/11/2026. Fotos reais e fichas técnicas: Wikipedia e Wikimedia Commons, com autor e licença em cada ficha. Versões únicas: AllThings.How e theclick.gg (resumidas). Armas únicas: Output Lag. Notas pessoais: seu Diário de Bordo no Notion.</p>
+    <p>Quando a GTA Wiki ainda descreve a versão de jogos anteriores, a ficha avisa. Algumas fotos do jogo ainda são pequenas na fonte (a GTA Wiki não tem versão maior); seus prints substituem a foto do jogo quando você adiciona.</p>
+  </footer>
+</div>
+
+<dialog id="vit" aria-label="Vitrine">
+  <div class="stage"><span class="lab" id="vlab"></span><img id="vimg" alt=""><button class="nav p" id="vprev" aria-label="Anterior">‹</button><button class="nav n" id="vnext" aria-label="Próximo">›</button>
+    <div class="ctl"><button id="vswap">↻ Jogo / real</button><button id="vfs">Tela cheia</button><button id="vclose">Fechar</button></div></div>
+  <div class="info"><div><div class="fab muted" id="vitfab"></div><h2 class="nome" id="vnome"></h2><div class="muted" id="vsub"></div><div id="vun" style="margin-top:8px"></div></div><div id="vspec"></div></div>
+</dialog>
+<dialog id="pdlg">
+  <div class="row" style="justify-content:space-between"><h3 class="nome" id="ptitle" style="font-size:22px"></h3><button class="ghost" id="pclose">Fechar</button></div>
+  <div class="gal" id="pgal"></div>
+  <div class="row"><label class="own-btn" id="plabel">Adicionar prints<input type="file" id="pfile" accept="image/*" multiple hidden></label><span class="sync" id="pmsg"></span></div>
+</dialog>
+
+<script>
+const VAR={police:'Polícia',taxi:'Táxi',lifeguard:'Salva-vidas','monster truck':'Monster truck','ambulância aérea':'Ambulância aérea',civil:'Civil'};
+let CTY={},LASTV=[],V=[],U=[],W=[],IDX={},UBY={},TAB='v';
+const S={v:new Set(),u:new Set(),w:new Set()}; let VAL={}, PR={};
+const REF={}; const DOCS={v:'colecao/tenho',u:'colecao/unicas',w:'colecao/armas',val:'colecao/valores',pr:'colecao/prints'};
+const F={v:'todos',u:'todos',w:'todos'}; let UCAT='';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>n==null||n===''?'—':'$'+Number(n).toLocaleString('pt-BR');
+const fullName=d=>d.nome+(d.variante?` (${VAR[d.variante]||d.variante})`:'');
+const safeUrl=u=>/^(https:\/\/|blob:|\/_blob\/)/.test(u||'')?u:'';
+
+/* ---------- imagens em pacotes ---------- */
+const PK={};
+function pack(i){ return PK[i]||(PK[i]=fetch(`img/p${String(i).padStart(2,'0')}.json`).then(r=>r.json()).catch(()=>{delete PK[i];return {}})); }
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target); loadImg(e.target); }),{rootMargin:'600px'});
+function loadImg(img){ const k=img.dataset.k; if(!(k in IDX)) return; pack(IDX[k]).then(p=>{ if(p[k]){ img.src=p[k]; img.onload=()=>img.classList.add('on'); } }); }
+function watchImgs(root){ root.querySelectorAll('img[data-k]').forEach(i=>io.observe(i)); }
+function picHTML(k,label,cls,alt,empty){
+  return `<div class="pic ${cls}"><span class="lab">${label}</span>${k?`<img data-k="${esc(k)}" alt="${esc(alt)}" decoding="async">`:`<div class="none">${empty}</div>`}</div>`;
+}
+function printPic(key,label){ const p=(PR[key]||[])[0]; return p&&safeUrl(p.url)?`<div class="pic print"><span class="lab">${label}</span><img class="on" src="${esc(safeUrl(p.url))}" alt="Seu print" loading="lazy"></div>`:null; }
+
+/* ---------- veículos ---------- */
+function vcard(d){
+  const have=S.v.has(d.id), badges=[], key='v'+d.id;
+  if(have) badges.push('<span class="b own">Você tem</span>');
+  if(d.garagem&&d.garagem.st==='bloqueado'&&!have) badges.push('<span class="b warn">Bloqueado na garagem</span>');
+  if(d.unicas.length) badges.push(`<span class="b">${d.unicas.length} única${d.unicas.length>1?'s':''}</span>`);
+  if(d.novo) badges.push('<span class="b new">Novo no VI</span>');
+  badges.push(`<span class="b">${esc(d.classe)}</span>`);
+  const rs=d.realSpecs||{};
+  const realBlock=d.real?`<div class="real-name"><small>Baseado em</small>${esc(d.real)}</div>`:`<div class="real-name unk"><small>Baseado em</small>Sem modelo real específico na GTA Wiki</div>`;
+  const rows=d.real&&(d.carrJogo||rs.motor||d.resumoReal)?`<table class="cmp"><thead><tr><th></th><th>No jogo</th><th>Real</th></tr></thead><tbody>
+    <tr><th scope="row">Tipo</th><td>${esc(d.carrJogo)||'—'}</td><td>${d.resumoReal?'ver resumo':esc(rs.carroceria)||'—'}</td></tr>
+    ${d.resumoReal?`<tr><th scope="row">Resumo</th><td>—</td><td>${esc(d.resumoReal)}</td></tr>`:(rs.motor||rs.layout?`<tr><th scope="row">Motor</th><td>—</td><td>${esc(rs.motor)||'—'}</td></tr><tr><th scope="row">Tração</th><td>—</td><td>${esc(rs.layout)||'—'}</td></tr>`:'')}
+    <tr><th scope="row">Época</th><td>${esc(d.ano)||'—'}</td><td>${esc(rs.producao)||'—'}</td></tr></tbody></table>`:(d.carrJogo?`<div class="sync">Tipo no jogo: ${esc(d.carrJogo)}</div>`:'');
+  const us=d.unicas.map(k=>UBY[k]).filter(Boolean);
+  const un=us.length?`<div class="unicas"><h4>Versões únicas</h4>${us.slice(0,6).map(u=>`<div class="un">${S.u.has(u.k)?'✓ ':''}<b class="${u.spoiler?'spoil':''}">${esc(u.n)}</b>${u.perdivel?' <span class="b warn">Perdível</span>':''}<br><span class="sync ${u.spoiler?'spoil':''}">${esc(u.como)}</span></div>`).join('')}${us.length>6?`<div class="sync">e mais ${us.length-6}</div>`:''}<button class="linkbtn" data-goto-u="${d.id}">Ver na aba Versões únicas</button></div>`:'';
+  const notes=[];
+  if(d.garagem&&d.garagem.n) notes.push(`<b>Seu Diário:</b> ${esc(d.garagem.n)}`);
+  if(d.nota) notes.push(`<b>Fontes:</b> ${esc(d.nota)}`);
+  if(d.escopo!=='VI'&&d.real) notes.push(`<b>Atenção:</b> a GTA Wiki descreve este a partir de jogos anteriores; no VI pode ter mudanças.`);
+  const onde=(d.onde||d.mf)?`<div class="onde"><b>Como conseguir</b>${d.onde?esc(d.onde)+' <span class="sync">(GTA Wiki)</span>':''}${d.mf?`${d.onde?'<br>':''}<a href="https://metaforge.app/gta-6/database/vehicles/${esc(d.mf)}" target="_blank" rel="noopener">Onde achar e preço no Metaforge</a>`:''}</div>`:'';
+  const ri=d.realImg, cred=ri&&d.rImg?`Foto real: ${esc(ri.autor||'autor não informado')}, ${esc(ri.lic||'licença não informada')} (<a href="${esc(safeUrl(ri.page))}" target="_blank" rel="noopener">Commons</a>).`:'';
+  const gcred=d.gameImg?`Foto do jogo: <a href="${esc(safeUrl(d.gameImg.page))}" target="_blank" rel="noopener">GTA Wiki</a>.`:'';
+  const np=(PR[key]||[]).length;
+  const gp=printPic(key,'Seu print')||picHTML(d.gImg,'Jogo','game',fullName(d)+' no GTA VI','Ainda sem foto boa do GTA VI. Use o botão Prints e mande a sua!');
+  const two=d.real||d.rImg;
+  return `<article class="card${have?' own':''}">
+    <div class="head"><div><div class="fab">${esc(d.fab)||'Fabricante não informado'}</div><h2 class="nome">${esc(fullName(d))}</h2>${d.ano?`<div class="ano">${esc(d.ano)}</div>`:''}</div><div class="badges">${badges.join('')}</div></div>
+    ${two?`<div class="flip" data-flip tabindex="0" role="button" aria-label="Virar: foto do jogo ou do modelo real"><div class="in"><div class="face">${gp}</div><div class="face back">${picHTML(d.rImg,'Real: '+esc(d.real||''),'real',d.real||'','Sem foto livre do modelo real')}</div></div><span class="hint">↻ jogo / real</span></div>`:`<div class="pics one">${gp}</div>`}
+    <div class="body"><div class="btns"><button class="own-btn" data-own="v" data-id="${d.id}" aria-pressed="${have}">${have?'✓ Tenho este':'Marcar que tenho'}</button><button class="ghost" data-prints="${key}" data-title="${esc(fullName(d))}">Prints${np?` (${np})`:''}</button><button class="ghost" data-vit="${d.id}">Vitrine</button></div>
+      ${realBlock}${rows}${onde}${notes.map(n=>`<div class="nota">${n}</div>`).join('')}${un}
+      <details><summary>Detalhes e fontes</summary>${d.inf?`<p><i>GTA Wiki (em inglês): “${esc(d.inf)}”</i></p>`:''}<p>${gcred} ${cred}</p>
+        <p class="links"><a href="${esc(safeUrl(d.wiki))}" target="_blank" rel="noopener">GTA Wiki</a>${d.wpUrl?`<a href="${esc(safeUrl(d.wpUrl))}" target="_blank" rel="noopener">${esc(d.wpTitle)} na Wikipedia</a>`:''}</p></details>
+    </div></article>`;
+}
+function renderV(){
+  const q=$('#vq').value.trim().toLowerCase(), c=$('#vcls').value, f=$('#vfab').value, o=$('#vord').value, fl=F.v;
+  let L=V.filter(d=>{
+    if(c&&d.classe!==c) return false; if(f&&d.fab!==f) return false;
+    if(fl==='garagem'&&!S.v.has(d.id)) return false; if(fl==='faltam'&&S.v.has(d.id)) return false;
+    if(fl==='unicas'&&!d.unicas.length) return false; if(fl==='comreal'&&!d.real) return false;
+    if(fl==='novos'&&!d.novo) return false; if(fl==='variantes'&&!d.variante&&!/Emergência|Industriais/.test(d.classe)) return false;
+    if(q){ const h=(fullName(d)+' '+d.fab+' '+(d.real||'')+' '+d.unicas.map(k=>UBY[k]?.n||'').join(' ')+' '+d.classe+' '+(d.carrJogo||'')).toLowerCase(); if(!q.split(/\s+/).every(t=>h.includes(t))) return false; }
+    return true;});
+  const PRI=['Supercarros','Esportivos','Muscle e clássicos','Compactos e tuners','Motos','SUVs','Sedãs','Picapes','Off-road e utilitários','Vans','Helicópteros','Aviões','Barcos','Caminhões','Emergência e governo','Industriais e serviço','Bicicletas e scooters'];
+  const pr=c=>{const i=PRI.indexOf(c);return i<0?99:i};
+  L.sort((a,b)=>o==='dest'?(pr(a.classe)-pr(b.classe)||b.unicas.length-a.unicas.length||!!a.variante-!!b.variante||a.nome.localeCompare(b.nome)):o==='ano'?((a.ano||'9999').localeCompare(b.ano||'9999')||a.nome.localeCompare(b.nome)):o==='fab'?(a.fab.localeCompare(b.fab)||a.nome.localeCompare(b.nome)):o==='unicas'?(b.unicas.length-a.unicas.length||a.nome.localeCompare(b.nome)):a.nome.localeCompare(b.nome));
+  LASTV=L; $('#vcount').textContent=`${L.length} de ${V.length}`;
+  const g=$('#vgrid'); g.innerHTML=L.length?L.map(vcard).join(''):'<p class="empty">Nada com esses filtros.</p>'; watchImgs(g);
+}
+
+/* ---------- versões únicas ---------- */
+function ucard(u){
+  const have=S.u.has(u.k), b=V.find(d=>d.id===u.base), key='u'+u.k, badges=[];
+  if(have) badges.push('<span class="b own">Achei</span>');
+  if(u.perdivel) badges.push('<span class="b warn">Perdível</span>');
+  if(u.edicao) badges.push('<span class="b">Edição</span>');
+  if(u.spoiler) badges.push('<span class="b">História</span>');
+  const p=printPic(key,'Seu print')||picHTML(b&&b.gImg,b?'Modelo base':'Jogo','game',b?fullName(b):'', 'Sem foto');
+  const np=(PR[key]||[]).length;
+  return `<article class="card${have?' own':''}">
+    <div class="head"><div><div class="fab">${esc(u.cat)}</div><h2 class="nome ${u.spoiler?'spoil':''}" data-reveal>${esc(u.n)}</h2></div><div class="badges">${badges.join('')}</div></div>
+    <div class="pics one">${p}</div>
+    <div class="body">
+      <div class="onde"><b>Onde e como</b><span class="${u.spoiler?'spoil':''}" data-reveal>${esc(u.como)}</span></div>
+      ${u.perdivel?`<div class="nota"><b>Atenção:</b> ${esc(u.perdivel)}</div>`:''}
+      ${u.val?`<div class="sync">Valor anotado: ${u.val.venda?'vende por '+money(u.val.venda):''}${u.val.registro?'registro '+money(u.val.registro):''} (${esc(u.val.fonte)})</div>`:''}
+      ${b?`<div class="sync">Modelo base: <button class="linkbtn" data-goto-v="${b.id}">${esc(fullName(b))}</button>${b.real?' · real: '+esc(b.real):''}</div>`:''}
+      <div class="btns"><button class="own-btn" data-own="u" data-id="${esc(u.k)}" aria-pressed="${have}">${have?'✓ Achei':'Marcar que achei'}</button><button class="ghost" data-prints="${key}" data-title="${esc(u.n)}">Prints${np?` (${np})`:''}</button></div>
+    </div></article>`;
+}
+function renderU(){
+  const q=$('#uq').value.trim().toLowerCase(), a=$('#uarea').value, fl=F.u;
+  const base=U.filter(u=>{ if(a&&u.area!==a) return false; if(fl==='tenho'&&!S.u.has(u.k)) return false; if(fl==='faltam'&&S.u.has(u.k)) return false; if(fl==='perdivel'&&!u.perdivel) return false; if(fl==='edicao'&&!u.edicao) return false;
+    if(q){ const b=V.find(d=>d.id===u.base); const h=(u.n+' '+u.cat+' '+u.area+' '+u.como+' '+(b?b.nome+' '+(b.real||''):'')).toLowerCase(); if(!q.split(/\s+/).every(t=>h.includes(t))) return false; } return true; });
+  const cats=[...new Set(U.map(u=>u.cat))];
+  $('#uprog').innerHTML=`<button class="pg" data-cat="" aria-pressed="${!UCAT}"><b>Todas</b><div class="sync">${U.filter(u=>S.u.has(u.k)).length} de ${U.length}</div><div class="meter"><i style="width:${100*U.filter(u=>S.u.has(u.k)).length/U.length}%"></i></div></button>`+
+    cats.map(c=>{const all=U.filter(u=>u.cat===c), got=all.filter(u=>S.u.has(u.k)).length; return `<button class="pg" data-cat="${esc(c)}" aria-pressed="${UCAT===c}"><b>${esc(c)}</b><div class="sync">${got} de ${all.length}</div><div class="meter"><i style="width:${100*got/all.length}%"></i></div></button>`}).join('');
+  const L=base.filter(u=>!UCAT||u.cat===UCAT).sort((x,y)=>(S.u.has(x.k)-S.u.has(y.k))||x.n.localeCompare(y.n));
+  $('#ucount').textContent=`${L.length} de ${U.length}`;
+  const g=$('#ugrid'); g.innerHTML=L.length?L.map(ucard).join(''):'<p class="empty">Nada com esses filtros.</p>'; watchImgs(g);
+}
+
+/* ---------- armas ---------- */
+function wcard(w){
+  const got=w.unicas.filter((x,i)=>S.w.has(w.k+':'+i)).length, key='w:'+w.k, badges=[];
+  if(w.unicas.length) badges.push(`<span class="b">${w.unicas.length} única${w.unicas.length>1?'s':''}</span>`);
+  if(got) badges.push(`<span class="b own">Tem ${got}</span>`);
+  badges.push(`<span class="b">${esc(w.cat)}</span>`);
+  const p=printPic(key,'Seu print')||`<div class="pic contain"><span class="lab">Jogo</span>${w.img?`<img data-k="${esc(w.img)}" alt="${esc(w.nome)}">`:'<div class="none">Sem foto oficial na GTA Wiki</div>'}</div>`;
+  const np=(PR[key]||[]).length;
+  return `<article class="card${got?' own':''}">
+    <div class="head"><div><div class="fab">${esc(w.orig||w.cat)}</div><h2 class="nome">${esc(w.nome)}</h2></div><div class="badges">${badges.join('')}</div></div>
+    <div class="pics one">${p}</div>
+    <div class="body">
+      ${w.real?`<div class="real-name"><small>Baseada em</small>${esc(w.real)}</div>`:`<div class="real-name unk"><small>Baseada em</small>Sem arma real confirmada na GTA Wiki</div>`}
+      ${w.preco?`<div class="sync">Preço na Ammu-Nation: <b>${money(w.preco)}</b></div>`:''}
+      ${w.nota?`<div class="nota"><b>Dica:</b> ${esc(w.nota)}</div>`:''}
+      ${w.unicas.length?`<div class="unicas"><h4>Versões únicas</h4>${w.unicas.map((x,i)=>`<div class="un"><label><input type="checkbox" data-wu="${esc(w.k)}:${i}" ${S.w.has(w.k+':'+i)?'checked':''}> <b class="${x.spoiler?'spoil':''}" data-reveal>${esc(x.n)}</b></label>${x.perdivel?' <span class="b warn">Perdível</span>':''}${x.edicao?' <span class="b">Ultimate</span>':''}${x.aleatorio?' <span class="b">Evento aleatório</span>':''}<br><span class="sync">${esc(x.cap)}</span> · <span class="${x.spoiler?'spoil':''}" data-reveal>${esc(x.t)}</span></div>`).join('')}</div>`:`<div class="onde"><b>Como conseguir</b>Compre na Ammu-Nation (a loja libera mais armas conforme você compra) ou pegue de inimigos.</div>`}
+      <div class="btns"><button class="ghost" data-prints="${key}" data-title="${esc(w.nome)}">Prints${np?` (${np})`:''}</button></div>
+      ${w.imgPage?`<div class="sync">Imagem: <a href="${esc(safeUrl(w.imgPage))}" target="_blank" rel="noopener">GTA Wiki</a></div>`:''}
+    </div></article>`;
+}
+function renderW(){
+  const q=$('#wq').value.trim().toLowerCase(), c=$('#wcat').value, fl=F.w;
+  const L=W.filter(w=>{ if(c&&w.cat!==c) return false; if(fl==='unicas'&&!w.unicas.length) return false; if(fl==='comreal'&&!w.real) return false; if(fl==='tenho'&&!w.unicas.some((x,i)=>S.w.has(w.k+':'+i))) return false;
+    if(q){ const h=(w.nome+' '+(w.orig||'')+' '+w.cat+' '+(w.real||'')+' '+w.unicas.map(x=>x.n).join(' ')).toLowerCase(); if(!q.split(/\s+/).every(t=>h.includes(t))) return false;} return true;});
+  L.sort((x,y)=>(y.unicas.length>0)-(x.unicas.length>0)||(x.cat==='Corpo a corpo')-(y.cat==='Corpo a corpo')||(!!y.img)-(!!x.img));
+  $('#wcount').textContent=`${L.length} de ${W.length}`;
+  const g=$('#wgrid'); g.innerHTML=L.map(wcard).join(''); watchImgs(g);
+}
+
+/* ---------- duelo ---------- */
+function dItems(){ return $('#dmode').value==='v'?V.map(d=>({label:fullName(d),d})):W.map(w=>({label:w.nome,d:w})); }
+function dList(){ $('#dlist').innerHTML=dItems().map(x=>`<option value="${esc(x.label)}">`).join(''); }
+function renderD(){
+  const m=$('#dmode').value, it=dItems(), a=it.find(x=>x.label===$('#da').value), b=it.find(x=>x.label===$('#db').value), out=$('#dout');
+  if(!a||!b){ out.innerHTML='<p class="empty">Escolha dois itens para comparar lado a lado.</p>'; return; }
+  const col=x=>m==='v'?`<article class="card"><div class="head"><div><div class="fab">${esc(x.d.fab)}</div><h2 class="nome">${esc(x.label)}</h2></div></div><div class="pics">${printPic('v'+x.d.id,'Seu print')||picHTML(x.d.gImg,'Jogo','game',x.label,'Sem foto')}${picHTML(x.d.rImg,'Real','real',x.d.real||'','Sem foto real')}</div></article>`
+    :`<article class="card"><div class="head"><div><div class="fab">${esc(x.d.cat)}</div><h2 class="nome">${esc(x.label)}</h2></div></div><div class="pics one"><div class="pic contain"><span class="lab">Jogo</span>${x.d.img?`<img data-k="${esc(x.d.img)}" alt="">`:'<div class="none">Sem foto</div>'}</div></div></article>`;
+  const val=d=>VAL['v'+d.id]||{};
+  const rows=m==='v'?[
+    ['Categoria',d=>d.classe],['Fabricante',d=>d.fab||'—'],['Baseado em',d=>d.real||'Sem modelo real'],['Tipo',d=>d.carrJogo||'—'],
+    ['Motor (real)',d=>d.realSpecs?.motor||'—'],['Tração (real)',d=>d.realSpecs?.layout||'—'],['Época',d=>d.ano||d.realSpecs?.producao||'—'],
+    ['Versões únicas',d=>d.unicas.length,'max'],['Vende por (seu)',d=>val(d).venda??null,'max',money],['Registro (seu)',d=>val(d).registro??null,'min',money],['Você tem',d=>S.v.has(d.id)?'Sim':'Não']
+  ]:[['Tipo',d=>d.cat],['Baseada em',d=>d.real||'Sem arma real'],['Preço',d=>d.preco??null,'min',money],['Versões únicas',d=>d.unicas.length,'max'],['Únicas que você tem',d=>d.unicas.filter((x,i)=>S.w.has(d.k+':'+i)).length,'max']];
+  const td=(r,x,y)=>{ const v=r[1](x.d), o=r[1](y.d); let win=false; if(r[2]&&v!=null&&o!=null&&v!==o) win=r[2]==='max'?v>o:v<o; return `<td class="${win?'win':''}">${esc(r[3]?r[3](v):(v??'—'))}</td>`; };
+  out.innerHTML=`<div class="duel">${col(a)}${col(b)}</div><table class="dtable"><tbody>${rows.map(r=>`<tr><th scope="row">${r[0]}</th>${td(r,a,b)}${td(r,b,a)}</tr>`).join('')}</tbody></table><p class="sync">Em verde, o melhor em cada linha quando dá para comparar. O jogo não divulga velocidade ou aceleração em fonte aberta; os valores de venda e registro são os que você anotou em Investimento.</p>`;
+  watchImgs(out);
+}
+
+/* ---------- onde procurar ---------- */
+const CN={'Vice-Dale':['Vice-Dale','Vice City, Vice Beach e ilhas da baía'],'Mariana':['Mariana','Leonida Keys e Grassrivers'],'Kelly':['Kelly','Port Gellhorn e Ambrosia'],'Leonard':['Leonard','Belville e Waning Sands'],'Lummox':['Lummox','Mount Kalaga e cidades do norte'],'outras':['Outras áreas','A GTA Wiki ainda não diz o condado']};
+let MAREA='';
+function renderM(){
+  const by={}; U.filter(u=>u.area).forEach(u=>(by[u.area]=by[u.area]||[]).push(u));
+  const max=Math.max(...Object.values(by).map(x=>x.length));
+  const groups={}; Object.keys(by).forEach(a=>{const c=CTY[a]||'outras';(groups[c]=groups[c]||[]).push(a);});
+  const order=['Lummox','Kelly','Leonard','Mariana','Vice-Dale','outras'].filter(c=>groups[c]);
+  $('#mboard').innerHTML=order.map(c=>{const as=groups[c].sort((x,y)=>by[y].length-by[x].length); const tot=as.reduce((n,a)=>n+by[a].length,0), got=as.reduce((n,a)=>n+by[a].filter(u=>S.u.has(u.k)).length,0);
+    return `<section class="county c-${c}"><h3>${esc(CN[c][0])} <span>${got}/${tot}</span></h3><p class="sync">${esc(CN[c][1])}</p><div class="dots">${as.map(a=>{const n=by[a].length,g=by[a].filter(u=>S.u.has(u.k)).length; const sz=Math.round(30+34*n/max);
+      return `<button class="dot${g===n?' done':''}${MAREA===a?' sel':''}" data-marea="${esc(a)}" style="--s:${sz}px" title="${esc(a)}: ${g} de ${n}"><i>${n-g||'✓'}</i><span>${esc(a)}</span></button>`}).join('')}</div></section>`}).join('');
+  const L=MAREA&&by[MAREA]?[[MAREA,by[MAREA]]]:Object.entries(by).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));
+  $('#mgrid').innerHTML=L.map(([a,us])=>{const got=us.filter(u=>S.u.has(u.k)).length; return `<details class="area"${MAREA?' open':''}><summary>${esc(a)} <span>${got}/${us.length} achadas</span></summary><div class="meter"><i style="width:${100*got/us.length}%"></i></div><ul>${us.map(u=>`<li class="${S.u.has(u.k)?'got':''}"><b>${esc(u.n)}</b> · ${esc(u.cat)}<br><span class="sync">${esc(u.como.replace(a+', ','').replace(a,''))||'veja a ficha no menu Progresso'}</span></li>`).join('')}</ul><button class="linkbtn" data-goto-area="${esc(a)}">Abrir na aba Versões únicas</button></details>`}).join('');
+}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-marea]'); if(!d) return; MAREA=MAREA===d.dataset.marea?'':d.dataset.marea; renderM(); $('#mgrid').scrollIntoView({behavior:'smooth',block:'start'});});
+
+/* ---------- investimento ---------- */
+function rItems(){ return [...V.map(d=>({key:'v'+d.id,label:fullName(d)+' (veículo)'})),...U.map(u=>({key:'u'+u.k,label:u.n+' (versão única)'}))]; }
+function renderR(){
+  $('#rlist').innerHTML=rItems().map(x=>`<option value="${esc(x.label)}">`).join('');
+  const rows=[]; const labels=Object.fromEntries(rItems().map(x=>[x.key,x.label]));
+  U.filter(u=>u.val).forEach(u=>{ if(!VAL['u'+u.k]) rows.push({key:'u'+u.k,venda:u.val.venda,registro:u.val.registro,fonte:u.val.fonte,fixo:true}); });
+  Object.entries(VAL).forEach(([k,v])=>rows.push({key:k,venda:v.venda,registro:v.registro,fonte:'Você anotou'}));
+  rows.sort((a,b)=>(b.venda||0)-(a.venda||0)||(a.registro||0)-(b.registro||0));
+  $('#rtable').innerHTML=rows.length?`<thead><tr><th>#</th><th>Item</th><th>Vende por</th><th>Registrar custa</th><th>O que compensa</th><th>Fonte</th><th></th></tr></thead><tbody>${rows.map((r,i)=>{
+    const s=r.venda&&r.registro?(r.venda>r.registro*1.5?'Vender rende mais que o custo de manter':'Vale registrar se você gosta dele'):r.venda?'Bom para vender':r.registro?'Custo para manter':'—';
+    return `<tr><td class="n">${i+1}</td><td>${esc(labels[r.key]||r.key)}</td><td class="n">${money(r.venda)}</td><td class="n">${money(r.registro)}</td><td>${s}</td><td class="sync">${esc(r.fonte)}</td><td>${r.fixo?'':`<button class="linkbtn" data-rdel="${esc(r.key)}">Apagar</button>`}</td></tr>`}).join('')}</tbody>`:'<tbody><tr><td class="empty">Ainda sem valores. Anote o primeiro acima.</td></tr></tbody>';
+}
+
+/* ---------- geral ---------- */
+function stats(){
+  const nu=U.filter(u=>S.u.has(u.k)).length;
+  $('#stats').innerHTML=[[V.length,'veículos'],[S.v.size,'você tem'],[`${nu}/${U.length}`,'únicas achadas'],[W.length,'armas']].map(([n,l])=>`<div class="stat"><b>${n}</b>${l}</div>`).join('');
+}
+const R={v:renderV,u:renderU,w:renderW,d:renderD,m:renderM,r:renderR};
+function render(){ stats(); R[TAB](); }
+function setTab(t){ TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['v','u','w','d','m','r'].forEach(x=>$('#t-'+x).hidden=x!==t); if(t==='d') dList(); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setTab(b.dataset.t);});
+function chips(id,k){ $(id).addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F[k]=b.dataset.f; $$(id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();}); }
+chips('#vchips','v'); chips('#uchips','u'); chips('#wchips','w');
+['#vq','#uq','#wq'].forEach(s=>$(s).addEventListener('input',render));
+['#vcls','#vfab','#vord','#uarea','#wcat'].forEach(s=>$(s).addEventListener('change',render));
+['#da','#db'].forEach(s=>$(s).addEventListener('input',renderD)); $('#dmode').addEventListener('change',()=>{$('#da').value='';$('#db').value='';dList();renderD();});
+$('#uprog').addEventListener('click',e=>{const b=e.target.closest('.pg'); if(!b) return; UCAT=b.dataset.cat; renderU();});
+
+/* ---------- salvar ---------- */
+function keepLocal(){ try{localStorage.setItem('leonida-s2',JSON.stringify({v:[...S.v],u:[...S.u],w:[...S.w],val:VAL}))}catch(e){} }
+const queue={};
+function save(k,data){ keepLocal(); if(k==='pr'){ try{localStorage.setItem('leonida-prints',JSON.stringify(Object.fromEntries(Object.entries(PR).map(([a,L])=>[a,L.map(p=>({id:p.id}))]))))}catch(e){} } const ref=REF[k]; if(!ref) return; queue[k]=(queue[k]||Promise.resolve()).then(()=>ref.set(data)).catch(()=>{$('#sync').textContent='Não consegui salvar online; ficou salvo neste navegador.'}); }
+const saveSet=k=>save(k,{ids:[...S[k]],atualizado:new Date().toISOString()});
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-own]'); if(o){ const k=o.dataset.own, id=k==='v'?Number(o.dataset.id):o.dataset.id; S[k].has(id)?S[k].delete(id):S[k].add(id); saveSet(k); render(); return; }
+  const gv=e.target.closest('[data-goto-v]'); if(gv){ const d=V.find(x=>x.id===Number(gv.dataset.gotoV)); setTab('v'); $('#vq').value=d?d.nome:''; F.v='todos'; renderV(); window.scrollTo({top:0}); return; }
+  const gu=e.target.closest('[data-goto-u]'); if(gu){ const d=V.find(x=>x.id===Number(gu.dataset.gotoU)); setTab('u'); $('#uq').value=d?d.nome:''; UCAT=''; renderU(); window.scrollTo({top:0}); return; }
+  const ga=e.target.closest('[data-goto-area]'); if(ga){ setTab('u'); $('#uq').value=''; $('#uarea').value=ga.dataset.gotoArea; UCAT=''; renderU(); window.scrollTo({top:0}); return; }
+  const rv=e.target.closest('[data-reveal].spoil'); if(rv){ rv.closest('.card').querySelectorAll('.spoil').forEach(x=>x.classList.remove('spoil')); return; }
+  const rd=e.target.closest('[data-rdel]'); if(rd){ delete VAL[rd.dataset.rdel]; save('val',{map:VAL}); render(); return; }
+  const fl=e.target.closest('[data-flip]'); if(fl){ fl.classList.toggle('on'); return; }
+  const vb=e.target.closest('[data-vit]'); if(vb){ vitOpen(Number(vb.dataset.vit)); return; }
+  const pb=e.target.closest('[data-prints]'); if(pb){ openPrints(pb.dataset.prints,pb.dataset.title); return; }
+});
+document.addEventListener('change',e=>{ const c=e.target.closest('[data-wu]'); if(!c) return; c.checked?S.w.add(c.dataset.wu):S.w.delete(c.dataset.wu); saveSet('w'); stats(); });
+$('#radd').addEventListener('click',()=>{
+  const it=rItems().find(x=>x.label===$('#ritem').value); if(!it){ $('#ritem').focus(); return; }
+  const venda=$('#rvenda').value?Number($('#rvenda').value):null, registro=$('#rreg').value?Number($('#rreg').value):null; if(venda==null&&registro==null) return;
+  VAL[it.key]={...(VAL[it.key]||{}),...(venda!=null?{venda}:{}),...(registro!=null?{registro}:{})}; save('val',{map:VAL});
+  $('#ritem').value=$('#rvenda').value=$('#rreg').value=''; render();
+});
+
+/* ---------- prints ---------- */
+let ASSETS=null, PKEY=null;
+function openPrints(key,title){ PKEY=key; $('#ptitle').textContent='Prints: '+title; $('#pmsg').textContent=ASSETS?'':'Não deu para abrir o armazenamento de prints neste navegador.'; $('#plabel').hidden=!ASSETS; drawPrints(); $('#pdlg').showModal(); }
+function drawPrints(){ const L=PR[PKEY]||[]; $('#pgal').innerHTML=L.length?L.map((p,i)=>`<figure><img src="${esc(safeUrl(p.url))}" alt="Print ${i+1}"><button class="ghost" data-pdel="${i}">Remover</button></figure>`).join(''):'<p class="sync">Nenhum print ainda. O primeiro vira a foto da ficha.</p>'; }
+$('#pclose').addEventListener('click',()=>$('#pdlg').close());
+$('#pgal').addEventListener('click',e=>{ const b=e.target.closest('[data-pdel]'); if(!b) return; const L=PR[PKEY]||[]; L.splice(Number(b.dataset.pdel),1); if(!L.length) delete PR[PKEY]; save('pr',{map:PR}); drawPrints(); render(); });
+$('#pfile').addEventListener('change',async e=>{
+  const files=[...e.target.files]; e.target.value=''; if(!ASSETS||!files.length) return;
+  for(const f of files){ $('#pmsg').textContent=`Enviando ${f.name}…`;
+    try{ const a=await ASSETS.upload(f); (PR[PKEY]=PR[PKEY]||[]).push({id:a.id,url:a.url}); }catch(err){ $('#pmsg').textContent='Não consegui enviar '+f.name+'.'; } }
+  $('#pmsg').textContent='Pronto.'; save('pr',{map:PR}); drawPrints(); render();
+});
+
+
+/* ---------- vitrine ---------- */
+let VI=0, VSIDE='g';
+function vitShow(){
+  const d=LASTV[VI]; if(!d) return; const pr=(PR['v'+d.id]||[])[0];
+  const k=VSIDE==='r'?d.rImg:d.gImg; const img=$('#vimg'); img.removeAttribute('src');
+  $('#vlab').textContent=VSIDE==='r'?'Real: '+(d.real||'sem modelo real'):(pr?'Seu print':'No jogo');
+  if(VSIDE==='g'&&pr&&safeUrl(pr.url)) img.src=safeUrl(pr.url); else if(k&&k in IDX) pack(IDX[k]).then(p=>{ if(LASTV[VI]===d&&p[k]) img.src=p[k]; });
+  img.alt=fullName(d);
+  $('#vitfab').textContent=(d.fab||'')+' · '+d.classe+(d.ano?' · '+d.ano:''); $('#vnome').textContent=fullName(d);
+  $('#vsub').textContent=d.real?'Baseado em '+d.real:'Sem modelo real específico'; 
+  const us=d.unicas.map(k=>UBY[k]).filter(Boolean).filter(u=>!u.spoiler);
+  $('#vun').innerHTML=us.length?`<b style="color:var(--accent)">Versões únicas:</b> ${us.map(u=>esc(u.n)).join(' · ')}`:'';
+  const rs=d.realSpecs||{};
+  $('#vspec').innerHTML=`<table class="cmp"><tbody><tr><th scope="row">Tipo no jogo</th><td>${esc(d.carrJogo)||'—'}</td></tr>${d.resumoReal?`<tr><th scope="row">Real</th><td>${esc(d.resumoReal)}</td></tr>`:''}<tr><th scope="row">Carroceria real</th><td>${esc(rs.carroceria)||'—'}</td></tr><tr><th scope="row">Motor real</th><td>${esc(rs.motor)||'—'}</td></tr><tr><th scope="row">Tração real</th><td>${esc(rs.layout)||'—'}</td></tr><tr><th scope="row">Produção real</th><td>${esc(rs.producao)||'—'}</td></tr><tr><th scope="row">Você tem</th><td>${S.v.has(d.id)?'Sim':'Não'}</td></tr></tbody></table><p class="muted" style="font-size:12px">${VI+1} de ${LASTV.length} · use as setas do teclado ou deslize</p>`;
+}
+function vitOpen(id){ VI=Math.max(0,LASTV.findIndex(d=>d.id===id)); VSIDE='g'; $('#vit').showModal(); vitShow(); }
+const vitStep=n=>{ if(!LASTV.length) return; VI=(VI+n+LASTV.length)%LASTV.length; VSIDE='g'; vitShow(); };
+$('#vprev').addEventListener('click',()=>vitStep(-1)); $('#vnext').addEventListener('click',()=>vitStep(1));
+$('#vswap').addEventListener('click',()=>{VSIDE=VSIDE==='g'?'r':'g'; vitShow();});
+$('#vclose').addEventListener('click',()=>{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); $('#vit').close(); });
+$('#vfs').addEventListener('click',()=>{ const el=$('#vit'); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); else if(el.requestFullscreen) el.requestFullscreen().catch(()=>{$('#vfs').hidden=true}); else $('#vfs').hidden=true; });
+$('#vitall').addEventListener('click',()=>{ if(LASTV.length) vitOpen(LASTV[0].id); });
+$('#vit').addEventListener('keydown',e=>{ if(e.key==='ArrowRight') vitStep(1); else if(e.key==='ArrowLeft') vitStep(-1); else if(e.key===' '){e.preventDefault(); VSIDE=VSIDE==='g'?'r':'g'; vitShow();} });
+let TX=null; $('#vit').addEventListener('touchstart',e=>{TX=e.touches[0].clientX},{passive:true}); $('#vit').addEventListener('touchend',e=>{ if(TX==null) return; const dx=e.changedTouches[0].clientX-TX; if(Math.abs(dx)>50) vitStep(dx<0?1:-1); TX=null; });
+document.addEventListener('keydown',e=>{ const f=e.target.closest&&e.target.closest('[data-flip]'); if(f&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); f.classList.toggle('on'); } });
+/* ---------- prints e backup locais ---------- */
+const IDB=new Promise((ok,no)=>{try{const r=indexedDB.open('leonida',1);r.onupgradeneeded=()=>r.result.createObjectStore('prints');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}catch(e){no(e)}});
+const idb=(mode,fn)=>IDB.then(db=>new Promise((ok,no)=>{const t=db.transaction('prints',mode);const st=t.objectStore('prints');const r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error);}));
+const LOCALASSETS={async upload(f){const id='p'+Date.now()+Math.random().toString(36).slice(2,7);await idb('readwrite',st=>st.put(f,id));return {id,url:URL.createObjectURL(f)};}};
+async function loadLocalPrints(){ try{ const m=JSON.parse(localStorage.getItem('leonida-prints')||'{}'); for(const k in m){ for(const p of m[k]){ const b=await idb('readonly',st=>st.get(p.id)); p.url=b?URL.createObjectURL(b):''; } m[k]=m[k].filter(p=>p.url); } PR=m; render(); }catch(e){} }
+$('#bexp').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:[...S.v],u:[...S.u],w:[...S.w],val:VAL,em:new Date().toISOString()})],{type:'application/json'}));a.download='catalogo-leonida-backup.json';a.click();});
+$('#bimp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());S.v=new Set(d.v||[]);S.u=new Set(d.u||[]);S.w=new Set(d.w||[]);VAL=d.val||{};keepLocal();render();$('#sync').textContent='Backup importado.';}catch(err){$('#sync').textContent='Esse arquivo não é um backup do Catálogo.';}});
+async function initDb(){
+  const sync=$('#sync');
+  if(!window.claude||!claude.use){ sync.textContent=''; ASSETS=LOCALASSETS; loadLocalPrints(); return; }
+  claude.use('assets').then(a=>{ASSETS=a;}).catch(()=>{});
+  const db=await claude.use('db');
+  if(!db){ sync.textContent='Salvo neste aparelho.'; return; }
+  const t=setTimeout(()=>{sync.textContent='Ainda não consegui carregar suas marcações salvas.'},10000);
+  Object.entries(DOCS).forEach(([k,p])=>{ REF[k]=db.doc(p);
+    REF[k].onSnapshot(snap=>{ clearTimeout(t); if(sync.textContent.startsWith('Ainda')) sync.textContent='';
+      if(!snap.exists) return; const d=snap.data();
+      if(k==='val') VAL=d.map||{}; else if(k==='pr') PR=d.map||{}; else if(Array.isArray(d.ids)) S[k]=new Set(k==='v'?d.ids.map(Number):d.ids);
+      keepLocal(); render(); },()=>{clearTimeout(t); sync.textContent='Não consegui sincronizar; as marcações ficam neste navegador.'});
+  });
+}
+fetch('data.json').then(r=>r.json()).then(D=>{
+  V=D.v; U=D.u; CTY=D.cty||{}; W=D.w; IDX=D.idx; U.forEach(u=>UBY[u.k]=u);
+  const opt=(sel,L)=>$(sel).insertAdjacentHTML('beforeend',L.map(x=>`<option>${esc(x)}</option>`).join(''));
+  opt('#vcls',[...new Set(V.map(d=>d.classe))].sort()); opt('#vfab',[...new Set(V.map(d=>d.fab).filter(Boolean))].sort((a,b)=>a.localeCompare(b)));
+  opt('#uarea',[...new Set(U.map(u=>u.area).filter(Boolean))].sort()); opt('#wcat',[...new Set(W.map(w=>w.cat))]);
+  try{const s=JSON.parse(localStorage.getItem('leonida-s2')||'null'); if(s){S.v=new Set(s.v||[]);S.u=new Set(s.u||[]);S.w=new Set(s.w||[]);VAL=s.val||{};} else {const o=JSON.parse(localStorage.getItem('leonida-own')||'null'); if(Array.isArray(o)) S.v=new Set(o); else {S.v=new Set([22,49,85,86,89,164,192]);S.u=new Set(['monarch-avarus']);}}}catch(e){}
+  let t='v'; try{t=localStorage.getItem('leonida-tab')||'v'}catch(e){} setTab(R[t]?t:'v'); initDb();
+}).catch(()=>{$('#vgrid').innerHTML='<p class="empty">Não consegui carregar o catálogo. Recarregue a página.</p>'});
+</script>
+<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body></html>
