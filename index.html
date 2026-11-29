@@ -606,7 +606,8 @@ const PK={};
 function pack(i){ return Promise.resolve(new Proxy({},{get:(o,k)=>'img/'+String(k)+'.webp'})); }
 function packOld(i){ return PK[i]||(PK[i]=fetch(`img/p${String(i).padStart(2,'0')}.json`).then(r=>r.json()).catch(()=>{delete PK[i];return {}})); }
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target); loadImg(e.target); }),{rootMargin:'600px'});
-function loadImg(img){ const k=img.dataset.k; if(!(k in IDX)) return; pack(IDX[k]).then(p=>{ if(p[k]){ img.src=p[k]; img.onload=()=>img.classList.add('on'); } }); }
+const io2=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) return; const i=e.target; if(i.getAttribute('src')&&i.dataset.k){ i.removeAttribute('src'); i.classList.remove('on'); io2.unobserve(i); io.observe(i); } }),{rootMargin:'2500px'});
+function loadImg(img){ const k=img.dataset.k; if(!(k in IDX)) return; pack(IDX[k]).then(p=>{ if(p[k]){ img.src=p[k]; img.onload=()=>img.classList.add('on'); io2.observe(img); } }); }
 function watchImgs(root){ root.querySelectorAll('img[data-k]').forEach(i=>io.observe(i)); }
 function picHTML(k,label,cls,alt,empty){
   return `<div class="pic ${cls}"><span class="lab">${label}</span>${k?`<img data-k="${esc(k)}" alt="${esc(alt)}" decoding="async">`:`<div class="none">${empty}</div>`}</div>`;
@@ -675,7 +676,7 @@ function makeLand(LP){
   try{ const U0=60, w0=Math.ceil((MB.x1-MB.x0)/U0), h0=Math.ceil((MB.y1-MB.y0)/U0);
     const a=document.createElement('canvas'); a.width=w0; a.height=h0; const ga=a.getContext('2d'); ga.fillStyle='rgba(0,0,0,.5)';
     for(let i=0;i<LP.length;i+=2){ const x=(LP[i]*10-MB.x0)/U0, y=(MB.y1-LP[i+1]*10)/U0; ga.beginPath(); ga.arc(x,y,4.6,0,7); ga.fill(); }
-    const K=6, b=document.createElement('canvas'); b.width=w0*K; b.height=h0*K; const gb=b.getContext('2d'); gb.imageSmoothingEnabled=true; gb.imageSmoothingQuality='high';
+    const K=3, b=document.createElement('canvas'); b.width=w0*K; b.height=h0*K; const gb=b.getContext('2d'); gb.imageSmoothingEnabled=true; gb.imageSmoothingQuality='high';
     // dois passos de ampliação = borda mais suave
     const m=document.createElement('canvas'); m.width=w0*2; m.height=h0*2; const gm=m.getContext('2d'); gm.imageSmoothingQuality='high'; gm.drawImage(a,0,0,m.width,m.height);
     gb.drawImage(m,0,0,b.width,b.height);
@@ -994,7 +995,7 @@ function renderP(){
 $('#pchips').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F.p=b.dataset.f; $$('#pchips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderP();});
 const R={v:renderV,u:renderU,w:renderW,d:renderD,m:renderM,e:renderE,r:renderR,o:renderO,p:renderP};
 function render(){ stats(); R[TAB](); }
-function setTab(t){ if(TAB==='m'&&t!=='m'&&MYMAP){ const bg=$('#mbg'); if(bg) bg.innerHTML=''; } TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['v','u','w','d','m','e','r','o','p'].forEach(x=>$('#t-'+x).hidden=x!==t); if(t==='d') dList(); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
+function setTab(t){ if(TAB==='m'&&t!=='m'){ const bg=$('#mbg'); if(bg) bg.innerHTML=''; $('#mpts').innerHTML=''; } TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['v','u','w','d','m','e','r','o','p'].forEach(x=>$('#t-'+x).hidden=x!==t); if(t==='d') dList(); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setTab(b.dataset.t);});
 function chips(id,k){ $(id).addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F[k]=b.dataset.f; $$(id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();}); }
 chips('#vchips','v'); chips('#uchips','u'); chips('#wchips','w'); chips('#echips','e');
