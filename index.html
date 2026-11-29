@@ -226,16 +226,114 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
 .seg button{font:600 13px var(--f-body);border:0;background:var(--chip);color:var(--ink);padding:6px 14px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+
+/* ===== visual v10: intro, animações e efeitos ===== */
+#intro{position:fixed;inset:0;z-index:100;overflow:hidden;display:grid;place-items:center;cursor:pointer;
+  background:linear-gradient(180deg,#1a0633 0%,#4a0f5c 38%,#c2256e 62%,#ff8a3d 78%,#1a0633 78.2%,#0c0616 100%)}
+#intro .sun{position:absolute;left:50%;top:44%;width:min(62vw,420px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:linear-gradient(180deg,#ffe86b 0%,#ff9a3d 45%,#ff3d9a 100%);
+  -webkit-mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 20px) bottom/100% 52% no-repeat,linear-gradient(#000,#000) top/100% 50% no-repeat;
+          mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 20px) bottom/100% 52% no-repeat,linear-gradient(#000,#000) top/100% 50% no-repeat;
+  box-shadow:0 0 120px 30px rgba(255,61,154,.45);animation:sunrise 1.6s cubic-bezier(.2,.8,.2,1) both}
+#intro .grid3d{position:absolute;left:-50%;right:-50%;bottom:0;height:22%;transform-origin:top;transform:perspective(260px) rotateX(62deg);
+  background:linear-gradient(transparent 0 92%,rgba(255,61,154,.9) 92%) 0 0/100% 42px,linear-gradient(90deg,transparent 0 96%,rgba(45,226,255,.75) 96%) 0 0/60px 100%;
+  animation:road 1s linear infinite}
+#intro svg.palms{position:absolute;bottom:22%;width:100%;height:42%;left:0;fill:#12041f}
+#intro .ttl{position:relative;text-align:center;color:#fff;margin-top:-6vh;padding:0 16px}
+#intro .ttl small{display:block;font:600 clamp(13px,2.4vw,18px) var(--f-mono);letter-spacing:.5em;text-transform:uppercase;color:#ffe3f1;opacity:0;animation:fadeup .8s .9s both}
+#intro .ttl h2{margin:.1em 0 0;font:700 clamp(54px,13vw,128px)/.85 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+#intro .ttl h2 span{display:inline-block;opacity:0;animation:neonin .5s both;
+  color:#fff;text-shadow:0 0 6px #fff,0 0 18px #ff3d9a,0 0 42px #ff3d9a,0 0 80px #8a4dff}
+#intro .ttl h2 .b2 span{color:#2de2ff;text-shadow:0 0 6px #fff,0 0 18px #2de2ff,0 0 42px #2de2ff,0 0 80px #0a7f9e}
+#intro .ttl p{font:500 14px var(--f-body);color:#ffe3f1;margin:14px 0 0;opacity:0;animation:fadeup .8s 1.6s both}
+#intro .go{margin-top:22px;font:700 16px var(--f-display);letter-spacing:.2em;text-transform:uppercase;color:#fff;background:transparent;border:2px solid #fff;border-radius:999px;padding:10px 28px;cursor:pointer;opacity:0;animation:fadeup .6s 2s both,pulse 1.8s 2.6s infinite;box-shadow:0 0 20px rgba(255,255,255,.35)}
+#intro[hidden]{display:none}
+#intro.out{animation:introout .7s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes sunrise{from{transform:translate(-50%,10%) scale(.85);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
+@keyframes road{to{background-position:0 42px,0 0}}
+@keyframes neonin{0%{opacity:0;transform:translateY(20px) scale(.9);filter:blur(6px)}60%{opacity:1;filter:blur(0)}70%{opacity:.4}80%{opacity:1}90%{opacity:.7}100%{opacity:1;transform:none}}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{box-shadow:0 0 34px rgba(255,61,154,.9);border-color:#ffb3d6}}
+@keyframes introout{to{opacity:0;transform:scale(1.08);visibility:hidden}}
+/* título vivo */
+h1 span{background-size:200% 100%;animation:shimmer 6s linear infinite}
+@keyframes shimmer{to{background-position:200% 0}}
+.replay{font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 10px;cursor:pointer;margin-top:10px}
+.replay:hover{color:var(--accent);border-color:var(--accent)}
+/* abas: indicador deslizante */
+nav.tabs{position:relative}
+nav.tabs .ind{position:absolute;bottom:0;height:3px;border-radius:3px;background:var(--sun);transition:left .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px var(--glow)}
+nav.tabs button[aria-selected="true"]{border-bottom-color:transparent;border-image:none}
+nav.tabs button{transition:color .2s}
+nav.tabs button:hover{color:var(--ink)}
+section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes secin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* cards: entrada escalonada, brilho e tilt */
+.card.rv{opacity:0;transform:translateY(18px) scale(.98)}
+.card.rv.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.card{position:relative;transition:box-shadow .25s,border-color .25s,transform .25s}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,61,154,.16),transparent 60%)}
+@media (hover:hover){.card:hover{box-shadow:0 10px 30px -10px var(--glow),0 0 0 1px var(--accent);border-color:transparent}.card:hover::after{opacity:1}}
+.card.own{box-shadow:0 0 0 1px #3ccf7a55,0 6px 20px -12px #3ccf7a}
+.card .pic img{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+@media (hover:hover){.card:hover .pic img{transform:scale(1.04)}}
+.own-btn{transition:transform .15s,box-shadow .2s,background .2s}
+.own-btn:active{transform:scale(.94)}
+.chip{transition:background .2s,color .2s,transform .15s}
+.chip:active{transform:scale(.95)}
+.stat b{transition:color .3s}
+.stat.bump b{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.25);color:var(--accent)}}
+/* toast e confete */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:90}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;z-index:91;pointer-events:none;
+  background:var(--panel);color:var(--ink);border:1px solid var(--accent);box-shadow:0 10px 40px -8px var(--glow);border-radius:999px;padding:10px 18px;font:600 14px var(--f-body);transition:opacity .3s,transform .3s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 32px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* voltar ao topo */
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:20;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--sun);color:#fff;font-size:20px;box-shadow:0 6px 20px -4px var(--glow);opacity:0;transform:translateY(20px) scale(.8);transition:opacity .3s,transform .3s;pointer-events:none}
+#totop.on{opacity:1;transform:none;pointer-events:auto}
+/* mapa: pulso no selecionado e em você */
+.mk.sel{animation:selp 1.4s ease-in-out infinite}
+@keyframes selp{50%{stroke-opacity:.35}}
+#mmeg circle:first-child{animation:mepulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes mepulse{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
+/* barra da platina */
+.pbar i{background-size:200% 100%;animation:shimmer 3s linear infinite;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+/* rádios: equalizador */
+.rad .st[aria-pressed="true"] b::after{content:"";display:inline-block;width:14px;height:12px;margin-left:8px;vertical-align:-1px;
+  background:linear-gradient(var(--accent),var(--accent)) 0 100%/3px 40% no-repeat,linear-gradient(var(--accent),var(--accent)) 5px 100%/3px 90% no-repeat,linear-gradient(var(--accent),var(--accent)) 10px 100%/3px 60% no-repeat;animation:eq .8s steps(4) infinite}
+@keyframes eq{25%{background-size:3px 90%,3px 30%,3px 80%}50%{background-size:3px 60%,3px 100%,3px 30%}75%{background-size:3px 100%,3px 50%,3px 70%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.card.rv{opacity:1;transform:none}}
 </style>
 
 </head><body>
+<div id="intro" role="dialog" aria-label="Abertura" hidden>
+  <div class="sun"></div>
+  <svg class="palms" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M120 400 C125 300 135 220 150 150 C110 140 70 150 40 175 C75 140 115 128 150 135 C120 100 85 90 50 95 C95 80 135 95 158 125 C160 90 150 60 130 40 C165 60 175 95 168 130 C195 100 230 92 265 100 C225 105 195 120 175 145 C210 140 245 150 270 175 C235 160 200 158 172 160 C160 230 152 310 150 400Z"/>
+    <path d="M1040 400 C1036 320 1030 250 1018 190 C985 182 950 190 925 212 C955 180 990 170 1018 176 C995 148 965 140 935 145 C972 128 1005 140 1025 166 C1026 136 1018 110 1000 92 C1030 108 1040 138 1034 170 C1058 145 1090 138 1120 145 C1085 150 1058 163 1040 185 C1072 180 1102 190 1124 212 C1092 200 1062 198 1038 200 C1046 270 1052 340 1055 400Z"/>
+    <path d="M0 400 L0 360 Q300 330 600 352 T1200 340 L1200 400Z"/>
+  </svg>
+  <div class="grid3d"></div>
+  <div class="ttl">
+    <small>GTA VI · Leonida</small>
+    <h2><span class="b1"></span><br><span class="b2"></span></h2>
+    <p id="introsub"></p>
+    <button class="go" id="introgo">Entrar</button>
+  </div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="totop" aria-label="Voltar ao topo">↑</button>
 <div class="wrap">
   <header class="top">
     <div>
       <h1>Catálogo <span>Leonida</span></h1>
       <p class="lede">Todos os veículos e armas do GTA VI com o modelo real ao lado, as versões únicas de carros e armas marcadas no mapa, e as encomendas do Randy e do Moses. O que você marca fica salvo.</p>
     </div>
-    <div class="stats" id="stats"></div>
+    <div><div class="stats" id="stats"></div><button class="replay" id="replay">▶ Ver a abertura</button></div>
   </header>
 
   <nav class="tabs" role="tablist" id="tabs">
@@ -894,8 +992,64 @@ async function initDb(){
       keepLocal(); render(); },()=>{clearTimeout(t); sync.textContent='Não consegui sincronizar; as marcações ficam neste navegador.'});
   });
 }
+
+/* ===== visual v10 ===== */
+(function(){
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // abertura
+  const intro=$('#intro');
+  function letters(el,txt,d0){ el.innerHTML=[...txt].map((c,i)=>`<span style="animation-delay:${(d0+i*.07).toFixed(2)}s">${c===' '?'&nbsp;':esc(c)}</span>`).join(''); }
+  let itimer=null;
+  window.showIntro=function(){
+    letters(intro.querySelector('.b1'),'Catálogo',.25); letters(intro.querySelector('.b2'),'Leonida',.85);
+    intro.classList.remove('out'); intro.hidden=false; clearTimeout(itimer); itimer=setTimeout(hideIntro,RM?600:5200);
+  };
+  function hideIntro(){ if(intro.hidden||intro.classList.contains('out')) return; intro.classList.add('out'); setTimeout(()=>{intro.hidden=true;},700); try{sessionStorage.setItem('leonida-intro','1')}catch(e){} }
+  intro.addEventListener('click',hideIntro); addEventListener('keydown',e=>{ if(!intro.hidden&&(e.key==='Escape'||e.key==='Enter'||e.key===' ')) hideIntro(); });
+  $('#replay').addEventListener('click',()=>showIntro());
+  let seen=false; try{seen=sessionStorage.getItem('leonida-intro')==='1'}catch(e){}
+  if(!seen) showIntro();
+  window.introSub=function(t){ $('#introsub').textContent=t; };
+
+  // indicador das abas
+  const nav=$('#tabs'); const ind=document.createElement('span'); ind.className='ind'; nav.appendChild(ind);
+  function moveInd(){ const b=nav.querySelector('[aria-selected="true"]'); if(!b) return; ind.style.left=(b.offsetLeft)+'px'; ind.style.width=b.offsetWidth+'px'; }
+  new MutationObserver(()=>{ moveInd(); const sec=[...document.querySelectorAll('section[id^="t-"]')].find(x=>!x.hidden); if(sec){ sec.classList.remove('enter'); void sec.offsetWidth; sec.classList.add('enter'); }
+    const b=nav.querySelector('[aria-selected="true"]'); if(b&&b.scrollIntoView) b.scrollIntoView({block:'nearest',inline:'center',behavior:RM?'auto':'smooth'}); })
+    .observe(nav,{attributes:true,subtree:true,attributeFilter:['aria-selected']});
+  addEventListener('resize',moveInd); setTimeout(moveInd,50); document.fonts&&document.fonts.ready.then(moveInd);
+
+  // cards: entrada e brilho que segue o dedo/mouse
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io2.unobserve(e.target); } }),{rootMargin:'0px 0px -6% 0px'});
+  function prep(root){ if(RM||!root||!root.querySelectorAll) return; let i=0; root.querySelectorAll('.card:not(.rv)').forEach(c=>{ if(c.closest('#minfo')) return; c.classList.add('rv'); c.style.setProperty('--d',Math.min(i++,8)*0.05+'s'); io2.observe(c); }); }
+  new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes) if(n.nodeType===1){ if(n.classList.contains('card')) prep(n.parentNode); else if(n.querySelector&&n.querySelector('.card')) prep(n); } })
+    .observe(document.querySelector('.wrap'),{childList:true,subtree:true});
+  document.addEventListener('pointermove',e=>{ const c=e.target.closest&&e.target.closest('.card'); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); },{passive:true});
+
+  // números que sobem
+  const last={};
+  new MutationObserver(()=>{ document.querySelectorAll('#stats .stat').forEach((st,i)=>{ const b=st.querySelector('b'); if(!b||b.dataset.anim) return; const txt=b.textContent; const m=txt.match(/^(\d+)(.*)$/); b.dataset.anim=1;
+      if(last[i]!==undefined&&last[i]!==txt){ st.classList.remove('bump'); void st.offsetWidth; st.classList.add('bump'); }
+      if(last[i]===undefined&&m&&!RM){ const n=+m[1], rest=m[2]; const t0=performance.now(); const step=t=>{ const k=Math.min(1,(t-t0)/900); b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+rest; if(k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+      last[i]=txt; }); }).observe($('#stats'),{childList:true});
+
+  // confete + aviso
+  const cv=$('#fx'), cx=cv.getContext('2d'); let P=[], raf=0;
+  function size(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; } size(); addEventListener('resize',size);
+  const COLS=['#ff3d9a','#2de2ff','#ffe86b','#8a4dff','#ff8a3d','#3ccf7a'];
+  window.burst=function(x,y,n){ if(RM) return; for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, v=3+Math.random()*7; P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:3+Math.random()*4,c:COLS[i%COLS.length],l:1,rot:Math.random()*6,s:Math.random()<.5}); } if(!raf) raf=requestAnimationFrame(tick); };
+  function tick(){ const d=devicePixelRatio; cx.clearRect(0,0,cv.width,cv.height); P=P.filter(p=>p.l>0); for(const p of P){ p.x+=p.vx; p.y+=p.vy; p.vy+=.35; p.vx*=.98; p.l-=.016; p.rot+=.2; cx.globalAlpha=Math.max(0,p.l); cx.fillStyle=p.c; cx.save(); cx.translate(p.x*d,p.y*d); cx.rotate(p.rot); if(p.s) cx.fillRect(-p.r*d,-p.r*d/2,p.r*2*d,p.r*d); else { cx.beginPath(); cx.arc(0,0,p.r*d*.7,0,7); cx.fill(); } cx.restore(); } raf=P.length?requestAnimationFrame(tick):0; if(!raf) cx.clearRect(0,0,cv.width,cv.height); }
+  let tt=0; window.toast=function(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2200); };
+  const MSG={own:['Pra garagem! 🚗','Mais um na coleção! 🌴','Esse é seu agora 😎'],ownw:['Arma única no arsenal! 🔫','Arsenal crescendo 💥'],owne:['Entregue! 💸','Cliente satisfeito 🤝'],ownt:['TROFÉU! 🏆','Rumo à platina! 🏆']};
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-own],[data-ownw],[data-owne],[data-ownt]'); if(!b||b.getAttribute('aria-pressed')==='true') return;
+    const k=b.hasAttribute('data-ownt')?'ownt':b.hasAttribute('data-owne')?'owne':b.hasAttribute('data-ownw')?'ownw':'own'; const r=b.getBoundingClientRect();
+    burst(r.left+r.width/2,r.top+r.height/2,k==='ownt'?90:40); const L=MSG[k]; toast(L[Math.floor(Math.random()*L.length)]); },true);
+
+  // voltar ao topo
+  const tp=$('#totop'); addEventListener('scroll',()=>tp.classList.toggle('on',scrollY>900),{passive:true}); tp.addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
+})();
 fetch('data.json').then(r=>r.json()).then(D=>{
-  V=D.v; U=D.u; CTY=D.cty||{}; W=D.w; IDX=D.idx; E=D.enc||[]; RADIO=D.radio||[]; TROF=D.trof||[]; CAP=D.cap||0; CAPD=D.capData||''; POI=D.poi||[]; POIN=D.poiNames||{}; BG=D.bg||[]; BGG=D.bgG||55; makeMapBg(); U.forEach(u=>UBY[u.k]=u);
+  V=D.v; U=D.u; CTY=D.cty||{}; W=D.w; IDX=D.idx; E=D.enc||[]; RADIO=D.radio||[]; TROF=D.trof||[]; introSub(`${(D.v||[]).length} veículos · ${(D.u||[]).length} versões únicas · ${(D.w||[]).reduce((n,w)=>n+w.unicas.length,0)} armas únicas · ${(D.radio||[]).reduce((n,r)=>n+r.s.length,0)} músicas`); CAP=D.cap||0; CAPD=D.capData||''; POI=D.poi||[]; POIN=D.poiNames||{}; BG=D.bg||[]; BGG=D.bgG||55; makeMapBg(); U.forEach(u=>UBY[u.k]=u);
   const opt=(sel,L)=>$(sel).insertAdjacentHTML('beforeend',L.map(x=>`<option>${esc(x)}</option>`).join(''));
   opt('#vcls',[...new Set(V.map(d=>d.classe))].sort()); opt('#vfab',[...new Set(V.map(d=>d.fab).filter(Boolean))].sort((a,b)=>a.localeCompare(b)));
   opt('#uarea',[...new Set(U.map(u=>u.area).filter(Boolean))].sort()); opt('#wcat',[...new Set(W.map(w=>w.cat))]);
