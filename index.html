@@ -63,6 +63,10 @@ select{flex:0 1 auto;max-width:100%}
 .tl li{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;background:var(--panel);border:1px solid var(--line);min-width:0}
 .tl li .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.tl li .tt span{color:var(--muted)}
 .tl a,.tl button{font:inherit;font-size:13px;flex:none}.tl .fav{background:none;border:0;cursor:pointer;color:var(--muted);font-size:18px;line-height:1;padding:2px}.tl .fav[aria-pressed="true"]{color:var(--accent)}
+.mhint{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--accent);color:#fff;padding:6px 12px;border-radius:99px;font-size:13px;pointer-events:none}
+#mme[aria-pressed="true"]{background:var(--accent);color:#fff}
+.near{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:4px}.near li{display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px}.near li span{flex:1;min-width:0}.near i{width:10px;height:10px;border-radius:50%;flex:none}
+.pbar{height:10px;border-radius:99px;background:var(--chip);overflow:hidden;border:1px solid var(--line)}.pbar i{display:block;height:100%;background:var(--accent)}
 .chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -241,6 +245,7 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
     <button role="tab" data-t="d" aria-selected="false">Duelo</button>
     <button role="tab" data-t="m" aria-selected="false">Mapa</button>
     <button role="tab" data-t="e" aria-selected="false">Encomendas</button>
+    <button role="tab" data-t="p" aria-selected="false">Platina</button>
     <button role="tab" data-t="o" aria-selected="false">Rádios</button>
     <button role="tab" data-t="r" aria-selected="false">Investimento</button>
   </nav>
@@ -372,10 +377,11 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
       </div>
     </div>
     <div class="mapwrap" id="mwrap">
-      <svg id="msvg" role="img" aria-label="Mapa de Leonida com os pontos"><g class="mbg" id="mbg"></g><g class="mlab" id="mlab"></g><g id="mpts"></g></svg>
-      <div class="mctl"><button id="mzin" aria-label="Aproximar">+</button><button id="mzout" aria-label="Afastar">−</button><button id="mreset" aria-label="Ver tudo">⟲</button></div>
+      <svg id="msvg" role="img" aria-label="Mapa de Leonida com os pontos"><g class="mbg" id="mbg"></g><g class="mlab" id="mlab"></g><g id="mpts"></g><g id="mmeg"></g></svg><div class="mhint" id="mhint" hidden>Toque no mapa onde você está no jogo</div>
+      <div class="mctl"><button id="mzin" aria-label="Aproximar">+</button><button id="mzout" aria-label="Afastar">−</button><button id="mreset" aria-label="Ver tudo">⟲</button><button id="mme" aria-label="Marcar onde estou" title="Marcar onde estou">📍</button></div>
       <div class="mleg"><span><i style="background:var(--accent)"></i>Veículo único</span><span><i style="border:2px dashed var(--accent)"></i>Área aproximada</span><span><i style="background:var(--teal)"></i>Arma única</span><span><i style="background:#ffb020"></i>Encomenda</span><span><i style="background:#3ccf7a"></i>Já achei</span><span><i style="background:var(--muted)"></i>Loja/serviço</span></div>
     </div>
+    <div id="mnear"></div>
     <div class="minfo" id="minfo"><p class="sync">Toque num ponto para ver foto, local exato e como conseguir. Arraste para mover, use dois dedos ou a roda do mouse para dar zoom.</p></div>
     <p class="sync">O desenho do mapa é feito só com os pontos conhecidos (cada pontinho rosa é um local do jogo), então mostra a forma de Leonida sem copiar o mapa oficial. Posições e descrições: <a href="https://gta6map.io/pt" target="_blank" rel="noopener">gta6map.io</a>, lidas em 29/11/2026.</p>
   </section>
@@ -403,6 +409,14 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
       <button class="chip" data-f="faltam" aria-pressed="false">Faltam entregar</button>
     </div>
     <main class="grid small" id="egrid"></main>
+  </section>
+
+  <!-- PLATINA -->
+  <section id="t-p" hidden>
+    <div class="regras" id="pcap"></div>
+    <div class="row" id="pchips" style="margin-top:12px"><button class="chip" data-f="todos" aria-pressed="true">Todos</button><button class="chip" data-f="faltam" aria-pressed="false">Faltam</button><button class="chip" data-f="feitos" aria-pressed="false">Conquistados</button></div>
+    <main class="grid small" id="pgrid"></main>
+    <p class="sync">Lista e dicas: seu Diário de Bordo no Notion (PowerPyx e GTABase). Só os 26 troféus visíveis aparecem aqui; os 28 ocultos são da história e ficam escondidos para não dar spoiler.</p>
   </section>
 
   <!-- RÁDIOS -->
@@ -449,8 +463,8 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
 <script>
 const VAR={police:'Polícia',taxi:'Táxi',lifeguard:'Salva-vidas','monster truck':'Monster truck','ambulância aérea':'Ambulância aérea',civil:'Civil'};
 let CTY={},LASTV=[],V=[],U=[],W=[],IDX={},UBY={},TAB='v';
-const S={v:new Set(),u:new Set(),w:new Set(),e:new Set()}; let VAL={}, PR={};
-const REF={}; const DOCS={v:'colecao/tenho',u:'colecao/unicas',w:'colecao/armas',val:'colecao/valores',pr:'colecao/prints',e:'colecao/encomendas'};
+const S={v:new Set(),u:new Set(),w:new Set(),e:new Set(),t:new Set()}; let VAL={}, PR={};
+const REF={}; const DOCS={v:'colecao/tenho',u:'colecao/unicas',w:'colecao/armas',val:'colecao/valores',pr:'colecao/prints',e:'colecao/encomendas',t:'colecao/trofeus'};
 const F={v:'todos',u:'todos',w:'todos',e:'todos'}; const TP={vtipo:'',utipo:'',mtipo:''}; const vtp=id=>{const d=V.find(x=>x.id===id); return d?d.tp:'';};
 let UCAT='', UMODE='v', E=[], POI=[], POIN={}, BG=[], BGG=55;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -556,14 +570,14 @@ function ucard(u){
 }
 const WU=()=>W.flatMap(w=>w.unicas.map((x,i)=>({w,x,i,key:w.k+':'+i})));
 function wucard(o){
-  const {w,x,key}=o, have=S.w.has(key), pk='w:'+w.k, badges=[];
+  const {w,x,key}=o, have=S.w.has(key), pk=(PR['wu:'+key]||[]).length||!(PR['w:'+w.k]||[]).length?'wu:'+key:'w:'+w.k, badges=[];
   if(have) badges.push('<span class="b own">Tenho</span>'); if(x.perdivel) badges.push('<span class="b warn">Perdível</span>'); if(x.edicao) badges.push('<span class="b">Edição</span>'); if(x.aleatorio) badges.push('<span class="b">Evento aleatório</span>'); if(x.nf) badges.push('<span class="b warn">Local não descoberto</span>');
   const p=printPic(pk,'Seu print')||`<div class="pic contain"><span class="lab">Arma base</span>${w.img?`<img data-k="${esc(w.img)}" alt="${esc(w.nome)}">`:'<div class="none">Sem foto da arma base</div>'}</div>`;
   return `<article class="card${have?' own':''}"><div class="head"><div><div class="fab">${esc(w.cat)} · base: ${esc(w.nome)}</div><h2 class="nome ${x.spoiler?'spoil':''}" data-reveal>${esc(x.n)}</h2></div><div class="badges">${badges.join('')}</div></div>
     <div class="pics one">${p}</div><div class="body">
     ${x.mp&&x.mp===x.t?'':`<div class="onde"><b>Como conseguir${x.cap?' · '+esc(x.cap):''}</b><span class="${x.spoiler?'spoil':''}" data-reveal>${esc(x.t)}</span></div>`}
     ${locBlock(x.loc||x.aloc,'w:'+key,x.mp,x.spoiler,!x.loc&&x.aloc?'a região de '+x.rref:'')}
-    <div class="btns"><button class="own-btn" data-ownw="${esc(key)}" aria-pressed="${have}">${have?'✓ Tenho':'Marcar que tenho'}</button><button class="ghost" data-prints="${pk}" data-title="${esc(w.nome)}">Prints</button></div></div></article>`;
+    <div class="btns"><button class="own-btn" data-ownw="${esc(key)}" aria-pressed="${have}">${have?'✓ Tenho':'Marcar que tenho'}</button><button class="ghost" data-prints="wu:${esc(key)}" data-title="${esc(x.n)}">Prints</button></div></div></article>`;
 }
 function renderUW(){
   const q=$('#uq').value.trim().toLowerCase(), fl=F.u, all=WU();
@@ -651,7 +665,7 @@ function mItems(){
 }
 function mFull(){ return {x:MB.x0,y:-MB.y1,w:MB.x1-MB.x0,h:MB.y1-MB.y0}; }
 function mScale(){ const svg=$('#msvg'); const r=svg.getBoundingClientRect(); return Math.max(MV.w/(r.width||1),MV.h/(r.height||1)); }
-function mSetVB(){ $('#msvg').setAttribute('viewBox',`${MV.x} ${MV.y} ${MV.w} ${MV.h}`); mDrawPts(); }
+function mSetVB(){ $('#msvg').setAttribute('viewBox',`${MV.x} ${MV.y} ${MV.w} ${MV.h}`); mDrawPts(); mDrawMe(); }
 function mZoom(f,cx,cy){ const F0=mFull(); const nw=Math.min(F0.w*1.6,Math.max(250,MV.w*f)); f=nw/MV.w; if(cx==null){cx=MV.x+MV.w/2;cy=MV.y+MV.h/2;} MV={x:cx-(cx-MV.x)*f,y:cy-(cy-MV.y)*f,w:MV.w*f,h:MV.h*f}; mSetVB(); }
 function mDrawBase(){
   const bg=$('#mbg'); if(bg.childElementCount) return; let h=''; const z=BGG*1.5;
@@ -678,10 +692,18 @@ function mFocus(ref){
   const m=MITEMS.find(x=>x.ref===ref); if(!m) return; MSEL=ref; if(!ML[m.t]){ML[m.t]=true; $$('#mchips .chip').forEach(c=>c.setAttribute('aria-pressed',!!ML[c.dataset.l]));}
   const F0=mFull(), w=F0.w/6, h=F0.h/6; MV={x:m.x-w/2,y:-m.y-h/2,w,h}; mSetVB(); mInfo(ref);
 }
+let ME=null, MPICK=false; try{ME=JSON.parse(localStorage.getItem('leonida-me')||'null')}catch(e){}
+function mDrawMe(){ const g=$('#mmeg'); if(!ME||!MV){ g.innerHTML=''; return; } const k=mScale(); g.innerHTML=`<circle cx="${ME[0]}" cy="${-ME[1]}" r="${16*k}" fill="none" stroke="#2b7fff" stroke-width="${3*k}"/><circle cx="${ME[0]}" cy="${-ME[1]}" r="${6*k}" fill="#2b7fff"/>`; }
+function renderNear(){
+  const box=$('#mnear'); if(!ME){ box.innerHTML='<p class="sync">Dica: toque em 📍 e depois no mapa onde você está para ver o que falta pegar por perto.</p>'; return; }
+  const col={u:'var(--accent)',w:'var(--teal)',e:'#ffb020'};
+  const L=MITEMS.filter(m=>m.t!=='s'&&!m.got&&!m.sp&&(!TP.mtipo||m.tp===TP.mtipo)).map(m=>({m,d:Math.hypot(m.x-ME[0],m.y-ME[1])})).sort((a,b)=>a.d-b.d).slice(0,10);
+  box.innerHTML=`<h3 class="nome" style="font-size:18px;margin:12px 0 0">O que falta perto de você</h3><ul class="near">${L.map((o,i)=>`<li><i style="background:${col[o.m.t]}"></i><span>${i+1}. ${esc(o.m.n)}</span><button class="ghost" data-mgo="${esc(o.m.ref)}">Ver</button></li>`).join('')||'<li>Você já pegou tudo que tem ponto no mapa. 🎉</li>'}</ul><p class="sync">Ordem pela distância em linha reta. <button class="linkbtn" id="mmeclr">Apagar minha posição</button></p>`;
+}
 function renderM(){
   MITEMS=mItems(); mDrawBase(); if(!MV) MV=mFull(); mSetVB();
   $('#mlist').innerHTML=MITEMS.filter(m=>!m.sp).map(m=>`<option value="${esc(m.n)}">`).join('');
-  if(MSEL) mInfo(MSEL);
+  if(MSEL) mInfo(MSEL); mDrawMe(); renderNear();
 }
 (function mapEvents(){
   const svg=$('#msvg'), P=new Map(); let moved=0, last=null;
@@ -691,11 +713,14 @@ function renderM(){
     if(P.size===1){ const k=mScale(); const dx=e.clientX-prev[0], dy=e.clientY-prev[1]; moved+=Math.abs(dx)+Math.abs(dy); MV.x-=dx*k; MV.y-=dy*k; $('#msvg').setAttribute('viewBox',`${MV.x} ${MV.y} ${MV.w} ${MV.h}`); }
     else if(P.size===2){ const [p1,p2]=[...P.values()]; const d=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]); if(last){ const c=toSvg((p1[0]+p2[0])/2,(p1[1]+p2[1])/2); mZoom(last/d,c[0],c[1]); } last=d; moved+=10; } });
   const up=e=>{ P.delete(e.pointerId); if(P.size<2) last=null; if(!P.size){ svg.classList.remove('drag'); mDrawPts(); } };
-  svg.addEventListener('pointerup',e=>{ const tgt=document.elementFromPoint(e.clientX,e.clientY); up(e); if(moved<8){ const c=tgt&&tgt.closest&&tgt.closest('[data-mref]'); if(c){ MSEL=c.dataset.mref; mDrawPts(); mInfo(MSEL); $('#minfo').scrollIntoView({behavior:'smooth',block:'nearest'}); } } });
+  svg.addEventListener('pointerup',e=>{ const tgt=document.elementFromPoint(e.clientX,e.clientY); up(e); if(moved<8&&MPICK){ const p=toSvg(e.clientX,e.clientY); ME=[Math.round(p[0]),Math.round(-p[1])]; try{localStorage.setItem('leonida-me',JSON.stringify(ME))}catch(err){} MPICK=false; $('#mme').setAttribute('aria-pressed','false'); $('#mhint').hidden=true; mDrawMe(); renderNear(); $('#mnear').scrollIntoView({behavior:'smooth',block:'nearest'}); return; }
+    if(moved<8){ const c=tgt&&tgt.closest&&tgt.closest('[data-mref]'); if(c){ MSEL=c.dataset.mref; mDrawPts(); mInfo(MSEL); $('#minfo').scrollIntoView({behavior:'smooth',block:'nearest'}); } } });
   svg.addEventListener('pointercancel',up);
   svg.addEventListener('wheel',e=>{ e.preventDefault(); const c=toSvg(e.clientX,e.clientY); mZoom(e.deltaY>0?1.25:0.8,c[0],c[1]); },{passive:false});
   $('#mzin').addEventListener('click',()=>mZoom(0.6)); $('#mzout').addEventListener('click',()=>mZoom(1.6)); $('#mreset').addEventListener('click',()=>{MV=mFull(); mSetVB();});
-  $('#mchips').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; ML[b.dataset.l]=!ML[b.dataset.l]; b.setAttribute('aria-pressed',ML[b.dataset.l]); mDrawPts(); });
+  $('#mme').addEventListener('click',()=>{ MPICK=!MPICK; $('#mme').setAttribute('aria-pressed',MPICK); $('#mhint').hidden=!MPICK; });
+  $('#mnear').addEventListener('click',e=>{ const g=e.target.closest('[data-mgo]'); if(g){ mFocus(g.dataset.mgo); $('#minfo').scrollIntoView({behavior:'smooth',block:'nearest'}); } if(e.target.id==='mmeclr'){ ME=null; try{localStorage.removeItem('leonida-me')}catch(err){} mDrawMe(); renderNear(); } });
+  $('#mchips').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; ML[b.dataset.l]=!ML[b.dataset.l]; b.setAttribute('aria-pressed',ML[b.dataset.l]); mDrawPts(); renderNear(); });
   $('#mq').addEventListener('change',()=>{ const v=$('#mq').value.trim().toLowerCase(); const m=MITEMS.find(x=>x.n.toLowerCase()===v)||MITEMS.find(x=>x.n.toLowerCase().includes(v)); if(m) mFocus(m.ref); });
   addEventListener('resize',()=>{ if(TAB==='m') mDrawPts(); });
 })();
@@ -754,13 +779,27 @@ document.addEventListener('click',e=>{ const a=e.target.closest('[data-ost]'); i
 $('#oq').addEventListener('input',()=>renderO());
 $('#ochips').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F.o=b.dataset.f; $$('#ochips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderO();});
 $('#oshuf').addEventListener('click',()=>{ const pool=RADIO.flatMap((st,i)=>(OST<0||OST===i)?st.s.map(x=>[st,x]):[]); if(!pool.length) return; const [st,x]=pool[Math.floor(Math.random()*pool.length)]; window.open('https://open.spotify.com/search/'+sq(x[0],x[1]),'_blank','noopener'); $('#sync').textContent='Tocando: '+x[1]+(x[0]?' · '+x[0]:'')+' ('+st.n+')'; });
-const R={v:renderV,u:renderU,w:renderW,d:renderD,m:renderM,e:renderE,r:renderR,o:renderO};
+let TROF=[], CAP=0, CAPD=''; F.p='todos';
+function renderP(){
+  const feitos=TROF.filter(t=>S.t.has(t.k)).length, tot=TROF.length+28+1;
+  const nu=U.filter(u=>S.u.has(u.k)).length, nw=S.w.size, ne=S.e.size;
+  $('#pcap').innerHTML=`<h3 class="nome" style="font-size:22px;margin:6px 0">Rumo à platina</h3>
+    <div class="pbar" role="img" aria-label="${feitos} de ${TROF.length} troféus visíveis"><i style="width:${TROF.length?feitos/TROF.length*100:0}%"></i></div>
+    <p style="margin:8px 0 0"><b>${feitos} de ${TROF.length}</b> troféus visíveis marcados. O jogo tem ${tot} no total: ${TROF.length} visíveis, 28 ocultos da história e a platina.</p>
+    ${CAP?`<p style="margin:6px 0 0">Você está no <b>Capítulo ${CAP}</b> (atualizado em ${esc(CAPD)}). Me avise quando avançar que eu atualizo as dicas e os perdíveis.</p>`:''}
+    <p class="sync" style="margin:6px 0 0">No catálogo: ${nu}/${U.length} versões únicas, ${nw} armas únicas e ${ne} encomendas entregues.</p>`;
+  const L=TROF.filter(t=>{const h=S.t.has(t.k); return F.p==='faltam'?!h:F.p==='feitos'?h:true;});
+  $('#pgrid').innerHTML=L.map(t=>{ const h=S.t.has(t.k); return `<article class="card${h?' own':''}"><div class="head"><div><div class="fab">Troféu ${esc(t.tier)}</div><h2 class="nome">${esc(t.n)}</h2></div><div class="badges">${h?'<span class="b own">Conquistado</span>':''}${t.warn?'<span class="b warn">Atenção</span>':''}</div></div>
+    <div class="body"><div class="onde"><b>Como conseguir</b>${esc(t.t)}</div><div class="btns"><button class="own-btn" data-ownt="${esc(t.k)}" aria-pressed="${h}">${h?'✓ Conquistado':'Marcar como conquistado'}</button></div></div></article>`; }).join('')||'<p class="empty">Nada aqui.</p>';
+}
+$('#pchips').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F.p=b.dataset.f; $$('#pchips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderP();});
+const R={v:renderV,u:renderU,w:renderW,d:renderD,m:renderM,e:renderE,r:renderR,o:renderO,p:renderP};
 function render(){ stats(); R[TAB](); }
-function setTab(t){ TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['v','u','w','d','m','e','r','o'].forEach(x=>$('#t-'+x).hidden=x!==t); if(t==='d') dList(); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
+function setTab(t){ TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['v','u','w','d','m','e','r','o','p'].forEach(x=>$('#t-'+x).hidden=x!==t); if(t==='d') dList(); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setTab(b.dataset.t);});
 function chips(id,k){ $(id).addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F[k]=b.dataset.f; $$(id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();}); }
 chips('#vchips','v'); chips('#uchips','u'); chips('#wchips','w'); chips('#echips','e');
-['vtipo','utipo','mtipo'].forEach(id=>$('#'+id).addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; TP[id]=b.dataset.tp; $$('#'+id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); if(id==='mtipo') mDrawPts(); else render();}));
+['vtipo','utipo','mtipo'].forEach(id=>$('#'+id).addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; TP[id]=b.dataset.tp; $$('#'+id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); if(id==='mtipo'){ mDrawPts(); renderNear(); } else render();}));
 $('#umode').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; UMODE=b.dataset.m; UCAT=''; F.u='todos'; $$('#uchips .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='todos')); renderU();});
 ['#vq','#uq','#wq'].forEach(s=>$(s).addEventListener('input',render));
 ['#vcls','#vfab','#vord','#uarea','#wcat'].forEach(s=>$(s).addEventListener('change',render));
@@ -768,12 +807,13 @@ $('#umode').addEventListener('click',e=>{const b=e.target.closest('button'); if(
 $('#uprog').addEventListener('click',e=>{const b=e.target.closest('.pg'); if(!b) return; UCAT=b.dataset.cat; renderU();});
 
 /* ---------- salvar ---------- */
-function keepLocal(){ try{localStorage.setItem('leonida-s2',JSON.stringify({v:[...S.v],u:[...S.u],w:[...S.w],e:[...S.e],val:VAL}))}catch(e){} }
+function keepLocal(){ try{localStorage.setItem('leonida-s2',JSON.stringify({v:[...S.v],u:[...S.u],w:[...S.w],e:[...S.e],t:[...S.t],val:VAL}))}catch(e){} }
 const queue={};
 function save(k,data){ keepLocal(); if(k==='pr'){ try{localStorage.setItem('leonida-prints',JSON.stringify(Object.fromEntries(Object.entries(PR).map(([a,L])=>[a,L.map(p=>({id:p.id}))]))))}catch(e){} } const ref=REF[k]; if(!ref) return; queue[k]=(queue[k]||Promise.resolve()).then(()=>ref.set(data)).catch(()=>{$('#sync').textContent='Não consegui salvar online; ficou salvo neste navegador.'}); }
 const saveSet=k=>save(k,{ids:[...S[k]],atualizado:new Date().toISOString()});
 document.addEventListener('click',e=>{
   const ow=e.target.closest('[data-ownw]'); if(ow){ const k=ow.dataset.ownw; S.w.has(k)?S.w.delete(k):S.w.add(k); saveSet('w'); render(); if(TAB==='m'&&MSEL) mInfo(MSEL); return; }
+  const ot=e.target.closest('[data-ownt]'); if(ot){ const k=ot.dataset.ownt; S.t.has(k)?S.t.delete(k):S.t.add(k); saveSet('t'); render(); return; }
   const oe=e.target.closest('[data-owne]'); if(oe){ const k=oe.dataset.owne; S.e.has(k)?S.e.delete(k):S.e.add(k); saveSet('e'); render(); if(TAB==='m'&&MSEL) mInfo(MSEL); return; }
   const gm=e.target.closest('[data-goto-map]'); if(gm){ const ref=gm.dataset.gotoMap; setTab('m'); window.scrollTo({top:0}); requestAnimationFrame(()=>mFocus(ref)); return; }
   const o=e.target.closest('[data-own]'); if(o){ const k=o.dataset.own, id=k==='v'?Number(o.dataset.id):o.dataset.id; S[k].has(id)?S[k].delete(id):S[k].add(id); saveSet(k); render(); if(TAB==='m'&&MSEL) mInfo(MSEL); return; }
@@ -838,8 +878,8 @@ const IDB=new Promise((ok,no)=>{try{const r=indexedDB.open('leonida',1);r.onupgr
 const idb=(mode,fn)=>IDB.then(db=>new Promise((ok,no)=>{const t=db.transaction('prints',mode);const st=t.objectStore('prints');const r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error);}));
 const LOCALASSETS={async upload(f){const id='p'+Date.now()+Math.random().toString(36).slice(2,7);await idb('readwrite',st=>st.put(f,id));return {id,url:URL.createObjectURL(f)};}};
 async function loadLocalPrints(){ try{ const m=JSON.parse(localStorage.getItem('leonida-prints')||'{}'); for(const k in m){ for(const p of m[k]){ const b=await idb('readonly',st=>st.get(p.id)); p.url=b?URL.createObjectURL(b):''; } m[k]=m[k].filter(p=>p.url); } PR=m; render(); }catch(e){} }
-$('#bexp').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:[...S.v],u:[...S.u],w:[...S.w],e:[...S.e],val:VAL,em:new Date().toISOString()})],{type:'application/json'}));a.download='catalogo-leonida-backup.json';a.click();});
-$('#bimp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());S.v=new Set(d.v||[]);S.u=new Set(d.u||[]);S.w=new Set(d.w||[]);S.e=new Set(d.e||[]);VAL=d.val||{};keepLocal();render();$('#sync').textContent='Backup importado.';}catch(err){$('#sync').textContent='Esse arquivo não é um backup do Catálogo.';}});
+$('#bexp').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:[...S.v],u:[...S.u],w:[...S.w],e:[...S.e],t:[...S.t],val:VAL,em:new Date().toISOString()})],{type:'application/json'}));a.download='catalogo-leonida-backup.json';a.click();});
+$('#bimp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());S.v=new Set(d.v||[]);S.u=new Set(d.u||[]);S.w=new Set(d.w||[]);S.e=new Set(d.e||[]);S.t=new Set(d.t||[]);VAL=d.val||{};keepLocal();render();$('#sync').textContent='Backup importado.';}catch(err){$('#sync').textContent='Esse arquivo não é um backup do Catálogo.';}});
 async function initDb(){
   const sync=$('#sync');
   if(!window.claude||!claude.use){ sync.textContent=''; ASSETS=LOCALASSETS; loadLocalPrints(); return; }
@@ -855,11 +895,11 @@ async function initDb(){
   });
 }
 fetch('data.json').then(r=>r.json()).then(D=>{
-  V=D.v; U=D.u; CTY=D.cty||{}; W=D.w; IDX=D.idx; E=D.enc||[]; RADIO=D.radio||[]; POI=D.poi||[]; POIN=D.poiNames||{}; BG=D.bg||[]; BGG=D.bgG||55; makeMapBg(); U.forEach(u=>UBY[u.k]=u);
+  V=D.v; U=D.u; CTY=D.cty||{}; W=D.w; IDX=D.idx; E=D.enc||[]; RADIO=D.radio||[]; TROF=D.trof||[]; CAP=D.cap||0; CAPD=D.capData||''; POI=D.poi||[]; POIN=D.poiNames||{}; BG=D.bg||[]; BGG=D.bgG||55; makeMapBg(); U.forEach(u=>UBY[u.k]=u);
   const opt=(sel,L)=>$(sel).insertAdjacentHTML('beforeend',L.map(x=>`<option>${esc(x)}</option>`).join(''));
   opt('#vcls',[...new Set(V.map(d=>d.classe))].sort()); opt('#vfab',[...new Set(V.map(d=>d.fab).filter(Boolean))].sort((a,b)=>a.localeCompare(b)));
   opt('#uarea',[...new Set(U.map(u=>u.area).filter(Boolean))].sort()); opt('#wcat',[...new Set(W.map(w=>w.cat))]);
-  try{const s=JSON.parse(localStorage.getItem('leonida-s2')||'null'); if(s){S.v=new Set(s.v||[]);S.u=new Set(s.u||[]);S.w=new Set(s.w||[]);S.e=new Set(s.e||[]);VAL=s.val||{};} else {const o=JSON.parse(localStorage.getItem('leonida-own')||'null'); if(Array.isArray(o)) S.v=new Set(o); else {S.v=new Set([22,49,85,86,89,164,192]);S.u=new Set(['monarch-avarus']);}}}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem('leonida-s2')||'null'); if(s){S.v=new Set(s.v||[]);S.u=new Set(s.u||[]);S.w=new Set(s.w||[]);S.e=new Set(s.e||[]);S.t=new Set(s.t||[]);VAL=s.val||{};} else {const o=JSON.parse(localStorage.getItem('leonida-own')||'null'); if(Array.isArray(o)) S.v=new Set(o); else {S.v=new Set([22,49,85,86,89,164,192]);S.u=new Set(['monarch-avarus']);}}}catch(e){}
   let t='v'; try{t=localStorage.getItem('leonida-tab')||'v'}catch(e){} setTab(R[t]?t:'v'); initDb();
 }).catch(()=>{$('#vgrid').innerHTML='<p class="empty">Não consegui carregar o catálogo. Recarregue a página.</p>'});
 </script>
