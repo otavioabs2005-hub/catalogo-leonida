@@ -187,7 +187,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 #vthumbs span{display:block;padding:4px 6px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #vthumbs .got span::before{content:"✓ ";color:#2fb86a}
 #vact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-#vact button{font:600 14px var(--f-body);border-radius:10px;padding:9px 12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;min-height:40px}
+#vact a{display:inline-flex;align-items:center;text-decoration:none}
+#vact button,#vact a{font:600 14px var(--f-body);border-radius:10px;padding:9px 12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;min-height:40px}
 #vact .pri{background:linear-gradient(90deg,#ff3d9a,#ffb020);border-color:transparent;color:#1b0b25}
 #vact .on{background:#2fb86a;border-color:#2fb86a;color:#06210f}
 #vit .uhow{margin-top:8px;color:#e9dcf5;font-size:15px;line-height:1.45}
@@ -670,7 +671,7 @@ function vcard(d){
   if(d.garagem&&d.garagem.n) notes.push(`<b>Seu Diário:</b> ${esc(d.garagem.n)}`);
   if(d.nota) notes.push(`<b>Fontes:</b> ${esc(d.nota)}`);
   if(d.escopo!=='VI'&&d.real) notes.push(`<b>Atenção:</b> a GTA Wiki descreve este a partir de jogos anteriores; no VI pode ter mudanças.`);
-  const onde=(d.onde||d.mf)?`<div class="onde"><b>Como conseguir</b>${d.onde?esc(d.onde)+' <span class="sync">(GTA Wiki)</span>':''}${d.mf?`${d.onde?'<br>':''}<a href="https://metaforge.app/gta-6/database/vehicles/${esc(d.mf)}" target="_blank" rel="noopener">Onde achar e preço no Metaforge</a>`:''}</div>`:'';
+  const onde=(d.onde||d.mf)?`<div class="onde"><b>Como conseguir</b>${d.onde?esc(d.onde)+' <span class="sync">(GTA Wiki)</span>':''}${d.mf?`${d.onde?'<br>':''}<a href="https://metaforge.app/gta-6/database/vehicles/${esc(d.mf)}" target="_blank" rel="noopener">📊 Velocidade, preço e onde achar (Metaforge) ↗</a>`:''}</div>`:'';
   const ri=d.realImg, cred=ri&&d.rImg?`Foto real: ${esc(ri.autor||'autor não informado')}, ${esc(ri.lic||'licença não informada')} (<a href="${esc(safeUrl(ri.page))}" target="_blank" rel="noopener">Commons</a>).`:'';
   const gcred=d.gameImg?`Foto do jogo: <a href="${esc(safeUrl(d.gameImg.page))}" target="_blank" rel="noopener">GTA Wiki</a>.`:'';
   const np=(PR[key]||[]).length;
@@ -1123,7 +1124,7 @@ function vitExtra(){
     $('#vun').innerHTML=`<div class="uhow">${esc(u.como)}</div>${u.perdivel?`<div class="uhow" style="color:#ffc75a"><b>Atenção:</b> ${esc(u.perdivel)}</div>`:''}`; }
   const ug=u&&S.u.has(u.k);
   $('#vact').innerHTML=u?`<button class="${ug?'on':'pri'}" data-vown-u="${esc(u.k)}">${ug?'✓ Achei':'Marcar que achei'}</button>${(u.loc||u.aloc)?`<button data-goto-map="u:${esc(u.k)}">📍 Ver no mapa</button>`:''}<button data-prints="u${esc(u.k)}" data-title="${esc(u.n)}">Prints</button>`
-    :`<button class="${have?'on':'pri'}" data-vown="${d.id}">${have?'✓ Tenho este':'Marcar que tenho'}</button><button data-cmp="${d.id}">⚔️ Comparar</button><button data-prints="v${d.id}" data-title="${esc(fullName(d))}">Prints</button>`;
+    :`<button class="${have?'on':'pri'}" data-vown="${d.id}">${have?'✓ Tenho este':'Marcar que tenho'}</button><button data-cmp="${d.id}">⚔️ Comparar</button>${d.mf?`<a href="https://metaforge.app/gta-6/database/vehicles/${esc(d.mf)}" target="_blank" rel="noopener">📊 Desempenho ↗</a>`:''}<button data-prints="v${d.id}" data-title="${esc(fullName(d))}">Prints</button>`;
 }
 $('#vthumbs').addEventListener('click',e=>{ const b=e.target.closest('[data-vu]'); if(!b) return; VU=b.dataset.vu; VSIDE='g'; vitShow(); });
 $('#vact').addEventListener('click',e=>{
