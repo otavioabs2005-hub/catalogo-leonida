@@ -55,6 +55,14 @@ nav.tabs button[aria-selected="true"]{color:var(--ink);border-image:var(--sun) 1
 input[type=search],input[type=number],input[type=text],select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}
 input[type=search]{flex:1 1 220px}
 select{flex:0 1 auto;max-width:100%}
+.rad{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding-top:12px}
+.rad button.st{font:inherit;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0}
+.rad button.st[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.rad .st b{font-size:15px}.rad .st small{color:var(--muted);font-size:12.5px}
+.tl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.tl li{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;background:var(--panel);border:1px solid var(--line);min-width:0}
+.tl li .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.tl li .tt span{color:var(--muted)}
+.tl a,.tl button{font:inherit;font-size:13px;flex:none}.tl .fav{background:none;border:0;cursor:pointer;color:var(--muted);font-size:18px;line-height:1;padding:2px}.tl .fav[aria-pressed="true"]{color:var(--accent)}
 .chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -233,6 +241,7 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
     <button role="tab" data-t="d" aria-selected="false">Duelo</button>
     <button role="tab" data-t="m" aria-selected="false">Mapa</button>
     <button role="tab" data-t="e" aria-selected="false">Encomendas</button>
+    <button role="tab" data-t="o" aria-selected="false">Rádios</button>
     <button role="tab" data-t="r" aria-selected="false">Investimento</button>
   </nav>
   <p class="sync" id="sync"></p>
@@ -396,6 +405,17 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
     <main class="grid small" id="egrid"></main>
   </section>
 
+  <!-- RÁDIOS -->
+  <section id="t-o" hidden>
+    <p class="lede" style="margin-top:12px">As rádios de Leonida com a lista de músicas. Toque numa música para abrir no Spotify ou no YouTube Music. A Rockstar ainda não lançou playlists oficiais por rádio, então o botão da rádio busca as playlists feitas por fãs.</p>
+    <div class="row"><a class="ghost" href="https://open.spotify.com/album/5BYKG4MHfySZthe2W6r7n4" target="_blank" rel="noopener">Álbum oficial: GTA VI The Album</a><a class="ghost" href="https://open.spotify.com/album/2O7j5mKjiyJRLNUo4RZKzs" target="_blank" rel="noopener">Edição Deluxe</a><button class="own-btn" id="oshuf">Música aleatória</button></div>
+    <div class="bar" style="margin-top:10px"><div class="row"><input type="search" id="oq" placeholder="Buscar música ou artista em todas as rádios" aria-label="Buscar música" style="flex:1 1 240px"></div>
+    <div class="row" id="ochips" style="margin-top:8px"><button class="chip" data-f="todos" aria-pressed="true">Todas</button><button class="chip" data-f="fav" aria-pressed="false">Minhas favoritas</button><button class="chip" data-f="ex" aria-pressed="false">Exclusivas do jogo</button></div></div>
+    <div class="rad" id="ost"></div>
+    <div id="olist"></div>
+    <p class="sync">Lista de rádios e músicas: <a href="https://consequence.net/2026/11/gta-6-radio-stations-songs-soundtrack/" target="_blank" rel="noopener">Consequence</a> (atualizada após o lançamento). * = música inédita ou exclusiva do jogo. Favoritas ficam salvas neste aparelho.</p>
+  </section>
+
   <!-- INVESTIMENTO -->
   <section id="t-r" hidden>
     <p class="lede" style="margin-top:12px">Não existe uma tabela de preços com licença aberta, então o ranking usa os valores que você vê no jogo (cartão do WAiNK e Pay 'n' Spray) e os que já estão no seu Diário. Anote aqui e o ranking se monta sozinho.</p>
@@ -441,7 +461,8 @@ const safeUrl=u=>/^(https:\/\/|blob:|\/_blob\/)/.test(u||'')?u:'';
 
 /* ---------- imagens em pacotes ---------- */
 const PK={};
-function pack(i){ return PK[i]||(PK[i]=fetch(`img/p${String(i).padStart(2,'0')}.json`).then(r=>r.json()).catch(()=>{delete PK[i];return {}})); }
+function pack(i){ return Promise.resolve(new Proxy({},{get:(o,k)=>'img/'+String(k)+'.webp'})); }
+function packOld(i){ return PK[i]||(PK[i]=fetch(`img/p${String(i).padStart(2,'0')}.json`).then(r=>r.json()).catch(()=>{delete PK[i];return {}})); }
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target); loadImg(e.target); }),{rootMargin:'600px'});
 function loadImg(img){ const k=img.dataset.k; if(!(k in IDX)) return; pack(IDX[k]).then(p=>{ if(p[k]){ img.src=p[k]; img.onload=()=>img.classList.add('on'); } }); }
 function watchImgs(root){ root.querySelectorAll('img[data-k]').forEach(i=>io.observe(i)); }
@@ -714,9 +735,28 @@ function stats(){
   const nu=U.filter(u=>S.u.has(u.k)).length;
   $('#stats').innerHTML=[[V.length,'veículos'],[S.v.size,'você tem'],[`${nu}/${U.length}`,'únicas achadas'],[`${S.w.size}/${W.reduce((n,w)=>n+w.unicas.length,0)}`,'armas únicas']].map(([n,l])=>`<div class="stat"><b>${n}</b>${l}</div>`).join('');
 }
-const R={v:renderV,u:renderU,w:renderW,d:renderD,m:renderM,e:renderE,r:renderR};
+let RADIO=[], OST=-1; F.o='todos';
+let OFAV=new Set(); try{OFAV=new Set(JSON.parse(localStorage.getItem('leonida-fav')||'[]'))}catch(e){}
+const sq=(a,t)=>encodeURIComponent((a?a+' ':'')+t.replace(/\s*\(feat\..*$/,''));
+function songLi(st,x,j){ const id=st.n+'|'+j, f=OFAV.has(id);
+  return `<li><button class="fav" data-ofav="${esc(id)}" aria-pressed="${f}" aria-label="Favoritar">${f?'★':'☆'}</button><span class="tt">${esc(x[1])}${x[2]?' *':''}${x[0]?` <span>· ${esc(x[0])}</span>`:''}${OST<0?` <span>· ${esc(st.n)}</span>`:''}</span><a href="https://open.spotify.com/search/${sq(x[0],x[1])}" target="_blank" rel="noopener">Spotify</a><a href="https://music.youtube.com/search?q=${sq(x[0],x[1])}" target="_blank" rel="noopener">YT</a></li>`; }
+function renderO(){
+  const q=$('#oq').value.trim().toLowerCase(), fl=F.o;
+  $('#ost').innerHTML=RADIO.map((st,i)=>`<button class="st" data-ost="${i}" aria-pressed="${OST===i}"><b>${esc(st.n)}</b><small>${esc(st.g)}</small>${st.sec?'<small>🔒 Secreta</small>':''}<small>${st.s.length?st.s.length+' músicas':'Só conversa, sem músicas'}</small></button>`).join('');
+  const rows=[]; RADIO.forEach((st,i)=>{ if(OST>=0&&i!==OST) return; st.s.forEach((x,j)=>{ if(fl==='fav'&&!OFAV.has(st.n+'|'+j)) return; if(fl==='ex'&&!x[2]) return; if(q&&!(x[0]+' '+x[1]+' '+st.n).toLowerCase().includes(q)) return; rows.push(songLi(st,x,j)); }); });
+  const st=RADIO[OST];
+  $('#olist').innerHTML=`<h3 class="nome" style="font-size:20px;margin:16px 0 0">${st?esc(st.n):'Todas as rádios'} <span class="sync">${rows.length} músicas</span></h3>
+    ${st&&st.h?`<p class="sync" style="margin:4px 0 0">Apresentação: ${esc(st.h)}</p>`:''}${st&&st.sec?`<p class="sync" style="margin:4px 0 0">🔒 ${esc(st.sec)}</p>`:''}${st?`<div class="row" style="margin-top:6px"><a class="ghost" href="https://open.spotify.com/search/${encodeURIComponent(st.n+' GTA VI')}/playlists" target="_blank" rel="noopener">Ver playlists desta rádio no Spotify</a><button class="ghost" data-ost="-1">Ver todas as rádios</button></div>`:''}
+    <ul class="tl">${rows.slice(0,400).join('')||'<li>Nada encontrado.</li>'}</ul>${rows.length>400?'<p class="sync">Mostrando 400. Escolha uma rádio ou busque para ver o resto.</p>':''}`;
+}
+document.addEventListener('click',e=>{ const a=e.target.closest('[data-ost]'); if(a){ const i=+a.dataset.ost; OST=OST===i?-1:i; renderO(); if(OST>=0) $('#olist').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  const f=e.target.closest('[data-ofav]'); if(f){ const id=f.dataset.ofav; OFAV.has(id)?OFAV.delete(id):OFAV.add(id); try{localStorage.setItem('leonida-fav',JSON.stringify([...OFAV]))}catch(err){} renderO(); } });
+$('#oq').addEventListener('input',()=>renderO());
+$('#ochips').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F.o=b.dataset.f; $$('#ochips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderO();});
+$('#oshuf').addEventListener('click',()=>{ const pool=RADIO.flatMap((st,i)=>(OST<0||OST===i)?st.s.map(x=>[st,x]):[]); if(!pool.length) return; const [st,x]=pool[Math.floor(Math.random()*pool.length)]; window.open('https://open.spotify.com/search/'+sq(x[0],x[1]),'_blank','noopener'); $('#sync').textContent='Tocando: '+x[1]+(x[0]?' · '+x[0]:'')+' ('+st.n+')'; });
+const R={v:renderV,u:renderU,w:renderW,d:renderD,m:renderM,e:renderE,r:renderR,o:renderO};
 function render(){ stats(); R[TAB](); }
-function setTab(t){ TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['v','u','w','d','m','e','r'].forEach(x=>$('#t-'+x).hidden=x!==t); if(t==='d') dList(); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
+function setTab(t){ TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['v','u','w','d','m','e','r','o'].forEach(x=>$('#t-'+x).hidden=x!==t); if(t==='d') dList(); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setTab(b.dataset.t);});
 function chips(id,k){ $(id).addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F[k]=b.dataset.f; $$(id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();}); }
 chips('#vchips','v'); chips('#uchips','u'); chips('#wchips','w'); chips('#echips','e');
@@ -815,7 +855,7 @@ async function initDb(){
   });
 }
 fetch('data.json').then(r=>r.json()).then(D=>{
-  V=D.v; U=D.u; CTY=D.cty||{}; W=D.w; IDX=D.idx; E=D.enc||[]; POI=D.poi||[]; POIN=D.poiNames||{}; BG=D.bg||[]; BGG=D.bgG||55; makeMapBg(); U.forEach(u=>UBY[u.k]=u);
+  V=D.v; U=D.u; CTY=D.cty||{}; W=D.w; IDX=D.idx; E=D.enc||[]; RADIO=D.radio||[]; POI=D.poi||[]; POIN=D.poiNames||{}; BG=D.bg||[]; BGG=D.bgG||55; makeMapBg(); U.forEach(u=>UBY[u.k]=u);
   const opt=(sel,L)=>$(sel).insertAdjacentHTML('beforeend',L.map(x=>`<option>${esc(x)}</option>`).join(''));
   opt('#vcls',[...new Set(V.map(d=>d.classe))].sort()); opt('#vfab',[...new Set(V.map(d=>d.fab).filter(Boolean))].sort((a,b)=>a.localeCompare(b)));
   opt('#uarea',[...new Set(U.map(u=>u.area).filter(Boolean))].sort()); opt('#wcat',[...new Set(W.map(w=>w.cat))]);
