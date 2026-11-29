@@ -222,6 +222,9 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
 .pin.u .pb{fill:#e4237f}.pin.w .pb{fill:#0a86a6}.pin.e .pb{fill:#f2a200}.pin.s .pb{fill:#fffaf2;stroke:#6e5a78}
 .pin.ap .pb{fill-opacity:.55;stroke-dasharray:3 2}
 .pin.got .pb{fill:#2fb86a}
+.pin.clu .pb{fill:#5b2a86;stroke:#fff}.pin.clu text{fill:#fff;font-weight:800;font-family:var(--f-body)}
+.pin.clu.allgot .pb{fill:#2fb86a}
+.mopen{margin-top:8px}
 .pin text{pointer-events:none;dominant-baseline:central;text-anchor:middle}
 .pin .ok{fill:#fff;font-weight:700}
 .pin.sel .pb{stroke:#24132f;stroke-width:3}
@@ -625,7 +628,7 @@ function vcard(d){
     ${d.resumoReal?`<tr><th scope="row">Resumo</th><td>—</td><td>${esc(d.resumoReal)}</td></tr>`:(rs.motor||rs.layout?`<tr><th scope="row">Motor</th><td>—</td><td>${esc(rs.motor)||'—'}</td></tr><tr><th scope="row">Tração</th><td>—</td><td>${esc(rs.layout)||'—'}</td></tr>`:'')}
     <tr><th scope="row">Época</th><td>${esc(d.ano)||'—'}</td><td>${esc(rs.producao)||'—'}</td></tr></tbody></table>`:(d.carrJogo?`<div class="sync">Tipo no jogo: ${esc(d.carrJogo)}</div>`:'');
   const us=d.unicas.map(k=>UBY[k]).filter(Boolean);
-  const un=us.length?`<div class="unicas"><h4>Versões únicas</h4>${us.slice(0,6).map(u=>`<div class="un">${S.u.has(u.k)?'✓ ':''}<b class="${u.spoiler?'spoil':''}">${esc(u.n)}</b>${u.perdivel?' <span class="b warn">Perdível</span>':''}<br><span class="sync ${u.spoiler?'spoil':''}">${esc(u.como)}</span></div>`).join('')}${us.length>6?`<div class="sync">e mais ${us.length-6}</div>`:''}<button class="linkbtn" data-goto-u="${d.id}">Ver na aba Versões únicas</button></div>`:'';
+  const un=us.length?`<div class="unicas"><h4>Versões únicas</h4>${us.slice(0,6).map(u=>`<div class="un">${S.u.has(u.k)?'✓ ':''}<b class="${u.spoiler?'spoil':''}">${esc(u.n)}</b>${u.perdivel?' <span class="b warn">Perdível</span>':''}<br><span class="sync ${u.spoiler?'spoil':''}">${esc(u.como)}</span>${(u.loc||u.aloc)?` <button class="linkbtn" data-goto-map="u:${esc(u.k)}">📍 Ver no mapa</button>`:''}</div>`).join('')}${us.length>6?`<div class="sync">e mais ${us.length-6}</div>`:''}<button class="linkbtn" data-goto-u="${d.id}">Ver na aba Versões únicas</button></div>`:'';
   const notes=[];
   if(d.garagem&&d.garagem.n) notes.push(`<b>Seu Diário:</b> ${esc(d.garagem.n)}`);
   if(d.nota) notes.push(`<b>Fontes:</b> ${esc(d.nota)}`);
@@ -639,7 +642,7 @@ function vcard(d){
   return `<article class="card${have?' own':''}">
     <div class="head"><div><div class="fab">${esc(d.fab)||'Fabricante não informado'}</div><h2 class="nome">${esc(fullName(d))}</h2>${d.ano?`<div class="ano">${esc(d.ano)}</div>`:''}</div><div class="badges">${badges.join('')}</div></div>
     ${two?`<div class="flip" data-flip tabindex="0" role="button" aria-label="Virar: foto do jogo ou do modelo real"><div class="in"><div class="face">${gp}</div><div class="face back">${picHTML(d.rImg,'Real: '+esc(d.real||''),'real',d.real||'','Sem foto livre do modelo real')}</div></div><span class="hint">↻ jogo / real</span></div>`:`<div class="pics one">${gp}</div>`}
-    <div class="body"><div class="btns"><button class="own-btn" data-own="v" data-id="${d.id}" aria-pressed="${have}">${have?'✓ Tenho este':'Marcar que tenho'}</button><button class="ghost" data-prints="${key}" data-title="${esc(fullName(d))}">Prints${np?` (${np})`:''}</button><button class="ghost" data-vit="${d.id}">Vitrine</button></div>
+    <div class="body"><div class="btns"><button class="own-btn" data-own="v" data-id="${d.id}" aria-pressed="${have}">${have?'✓ Tenho este':'Marcar que tenho'}</button><button class="ghost" data-prints="${key}" data-title="${esc(fullName(d))}">Prints${np?` (${np})`:''}</button><button class="ghost" data-vit="${d.id}">Vitrine</button>${(()=>{ const m=us.find(u=>u.loc||u.aloc); return m?`<button class="ghost" data-goto-map="u:${esc(m.k)}">📍 Mapa</button>`:''; })()}</div>
       ${realBlock}${rows}${onde}${notes.map(n=>`<div class="nota">${n}</div>`).join('')}${un}
       <details><summary>Detalhes e fontes</summary>${d.inf?`<p><i>GTA Wiki (em inglês): “${esc(d.inf)}”</i></p>`:''}<p>${gcred} ${cred}</p>
         <p class="links"><a href="${esc(safeUrl(d.wiki))}" target="_blank" rel="noopener">GTA Wiki</a>${d.wpUrl?`<a href="${esc(safeUrl(d.wpUrl))}" target="_blank" rel="noopener">${esc(d.wpTitle)} na Wikipedia</a>`:''}</p></details>
@@ -794,7 +797,7 @@ function wcard(w){
       ${w.real?`<div class="real-name"><small>Baseada em</small>${esc(w.real)}</div>`:`<div class="real-name unk"><small>Baseada em</small>Sem arma real confirmada na GTA Wiki</div>`}
       ${w.preco?`<div class="sync">Preço na Ammu-Nation: <b>${money(w.preco)}</b></div>`:''}
       ${w.nota?`<div class="nota"><b>Dica:</b> ${esc(w.nota)}</div>`:''}
-      ${w.unicas.length?`<div class="unicas"><h4>Versões únicas</h4>${w.unicas.map((x,i)=>`<div class="un"><label><input type="checkbox" data-wu="${esc(w.k)}:${i}" ${S.w.has(w.k+':'+i)?'checked':''}> <b class="${x.spoiler?'spoil':''}" data-reveal>${esc(x.n)}</b></label>${x.perdivel?' <span class="b warn">Perdível</span>':''}${x.edicao?' <span class="b">Ultimate</span>':''}${x.aleatorio?' <span class="b">Evento aleatório</span>':''}<br>${x.cap?`<span class="sync">${esc(x.cap)}</span> · `:''}<span class="${x.spoiler?'spoil':''}" data-reveal>${esc(x.t)}</span>${x.loc?` <button class="linkbtn" data-goto-map="w:${esc(w.k)}:${i}">Ver no mapa</button>`:''}</div>`).join('')}</div>`:`<div class="onde"><b>Como conseguir</b>Compre na Ammu-Nation (a loja libera mais armas conforme você compra) ou pegue de inimigos.</div>`}
+      ${w.unicas.length?`<div class="unicas"><h4>Versões únicas</h4>${w.unicas.map((x,i)=>`<div class="un"><label><input type="checkbox" data-wu="${esc(w.k)}:${i}" ${S.w.has(w.k+':'+i)?'checked':''}> <b class="${x.spoiler?'spoil':''}" data-reveal>${esc(x.n)}</b></label>${x.perdivel?' <span class="b warn">Perdível</span>':''}${x.edicao?' <span class="b">Ultimate</span>':''}${x.aleatorio?' <span class="b">Evento aleatório</span>':''}<br>${x.cap?`<span class="sync">${esc(x.cap)}</span> · `:''}<span class="${x.spoiler?'spoil':''}" data-reveal>${esc(x.t)}</span>${(x.loc||x.aloc)?` <button class="linkbtn" data-goto-map="w:${esc(w.k)}:${i}">📍 Ver no mapa${x.loc?'':' (aprox.)'}</button>`:''}</div>`).join('')}</div>`:`<div class="onde"><b>Como conseguir</b>Compre na Ammu-Nation (a loja libera mais armas conforme você compra) ou pegue de inimigos.</div>`}
       <div class="btns"><button class="ghost" data-prints="${key}" data-title="${esc(w.nome)}">Prints${np?` (${np})`:''}</button></div>
       ${w.imgPage?`<div class="sync">Imagem: <a href="${esc(safeUrl(w.imgPage))}" target="_blank" rel="noopener">GTA Wiki</a></div>`:''}
     </div></article>`;
@@ -829,6 +832,9 @@ function renderD(){
 
 /* ---------- mapa ---------- */
 const ML={u:true,w:true,e:true,s:false,falta:false}; let MSEL='', MV=null, MITEMS=[];
+try{ const sv=JSON.parse(localStorage.getItem('leonida-mf')||'null'); if(sv){ Object.assign(ML,sv.ml||{}); if(sv.mv&&sv.mv.w>0) MV=sv.mv; if(sv.tp) setTimeout(()=>{ TP.mtipo=sv.tp; $$('#mtipo .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tp===sv.tp)); },0); } }catch(e){}
+setTimeout(()=>$$('#mchips .chip').forEach(c=>c.setAttribute('aria-pressed',!!ML[c.dataset.l])),0);
+function mSave(){ try{ localStorage.setItem('leonida-mf',JSON.stringify({ml:ML,mv:MV,tp:TP.mtipo||''})); }catch(e){} }
 const SVGNS='http://www.w3.org/2000/svg';
 function mItems(){
   const L=[];
@@ -840,7 +846,7 @@ function mItems(){
 }
 function mFull(){ return {x:MB.x0,y:-MB.y1,w:MB.x1-MB.x0,h:MB.y1-MB.y0}; }
 function mScale(){ const svg=$('#msvg'); const r=svg.getBoundingClientRect(); return Math.max(MV.w/(r.width||1),MV.h/(r.height||1)); }
-function mSetVB(){ $('#msvg').setAttribute('viewBox',`${MV.x} ${MV.y} ${MV.w} ${MV.h}`); mDrawPts(); mDrawMe(); }
+function mSetVB(){ $('#msvg').setAttribute('viewBox',`${MV.x} ${MV.y} ${MV.w} ${MV.h}`); mDrawPts(); mDrawMe(); mSave(); }
 function mZoom(f,cx,cy){ const F0=mFull(); const nw=Math.min(F0.w*1.6,Math.max(250,MV.w*f)); f=nw/MV.w; if(cx==null){cx=MV.x+MV.w/2;cy=MV.y+MV.h/2;} MV={x:cx-(cx-MV.x)*f,y:cy-(cy-MV.y)*f,w:MV.w*f,h:MV.h*f}; mSetVB(); }
 function mDrawBase(){
   const bg=$('#mbg'); if(bg.childElementCount||!LAND) return;
@@ -856,7 +862,13 @@ function mDrawPts(){
   const L=MITEMS.filter(m=>ML[m.t]&&!(ML.falta&&m.got&&m.t!=='s')&&!(TP.mtipo&&(m.t==='w'||m.t==='s'||m.tp!==TP.mtipo)));
   $('#mcount').textContent=`${L.length} pontos`;
   const ord={s:0,e:1,w:2,u:3}; L.sort((a,b)=>ord[a.t]-ord[b.t]||(a.ref===MSEL)-(b.ref===MSEL));
-  $('#mpts').innerHTML=L.map(m=>{ const zf=Math.min(1,Math.max(.55,mFull().w/MV.w/4)); const sc=k*zf*(m.t==='s'?.8:1)*(m.ref===MSEL?1.45:1); return `<g class="pin ${m.t}${m.ap?' ap':''}${m.got?' got':''}${m.ref===MSEL?' sel':''}" transform="translate(${m.x} ${-m.y}) scale(${sc})" data-mref="${esc(m.ref)}"><title>${esc(m.sp?'Versão de história (toque para ver)':m.n)}</title><circle class="pb" r="13" stroke-width="2"/><text font-size="14" y="1">${m.got?'✓':mIcon(m)}</text></g>`; }).join('');
+  const zf0=Math.min(1,Math.max(.55,mFull().w/MV.w/4)), cs=30*k*zf0*1.25, groups=new Map(), single=[];
+  if(MV.w>420){ const R2=(cs*2.1)**2, CL=[]; L.forEach(m=>{ if(m.ref===MSEL){ single.push(m); return; } let best=null,bd=R2; for(const c of CL){ const d=(c.x-m.x)**2+(c.y-m.y)**2; if(d<bd){bd=d;best=c;} } if(best){ best.g.push(m); best.x=best.g.reduce((a,q)=>a+q.x,0)/best.g.length; best.y=best.g.reduce((a,q)=>a+q.y,0)/best.g.length; } else CL.push({x:m.x,y:m.y,g:[m]}); }); CL.forEach((c,i)=>groups.set(i,c.g));
+    groups.forEach(g=>{ if(g.length===1) single.push(g[0]); }); } else single.push(...L);
+  const clu=[...groups.values()].filter(g=>g.length>1).map(g=>{ const cx=g.reduce((a,m)=>a+m.x,0)/g.length, cy=g.reduce((a,m)=>a+m.y,0)/g.length, all=g.every(m=>m.got||m.t==='s'); const sc=k*zf0*Math.min(1.35,1+g.length/40);
+    return `<g class="pin clu${all?' allgot':''}" transform="translate(${cx} ${-cy}) scale(${sc})" data-mclu="${cx},${-cy}"><title>${g.length} pontos aqui (toque para aproximar)</title><circle class="pb" r="14" stroke-width="2.5"/><text font-size="${g.length>99?11:13}" y="1">${g.length}</text></g>`; }).join('');
+  L.length=0; L.push(...single);
+  $('#mpts').innerHTML=clu+L.map(m=>{ const zf=Math.min(1,Math.max(.55,mFull().w/MV.w/4)); const sc=k*zf*(m.t==='s'?.8:1)*(m.ref===MSEL?1.45:1); return `<g class="pin ${m.t}${m.ap?' ap':''}${m.got?' got':''}${m.ref===MSEL?' sel':''}" transform="translate(${m.x} ${-m.y}) scale(${sc})" data-mref="${esc(m.ref)}"><title>${esc(m.sp?'Versão de história (toque para ver)':m.n)}</title><circle class="pb" r="13" stroke-width="2"/><text font-size="14" y="1">${m.got?'✓':mIcon(m)}</text></g>`; }).join('');
 }
 function mInfo(ref){
   const box=$('#minfo'); const [t,a,b]=ref.split(':'); let html='';
@@ -864,6 +876,7 @@ function mInfo(ref){
   else if(t==='w'){ const w=W.find(x=>x.k===a); const x=w&&w.unicas[+b]; if(x) html=wucard({w,x,i:+b,key:a+':'+b}); }
   else if(t==='e'){ const e=E.find(x=>x.id===a); if(e) html=ecard(e); }
   else if(t==='s'){ const p=POI.filter(p=>p.c!=='city-town')[+a]; if(p) html=`<article class="card"><div class="head"><div><div class="fab">${esc(POIN[p.c]||'')}</div><h2 class="nome">${esc(p.n)}</h2></div></div><div class="body"><div class="onde"><b>O que tem aqui</b>${esc(p.t||'Sem descrição.')}</div></div></article>`; }
+  if(html&&t!=='s'){ const lab={u:'Únicas',w:'Armas',e:'Encomendas'}[t]; html+=`<button class="ghost mopen" data-open-tab="${esc(ref)}">Abrir na aba ${lab} ↗</button>`; }
   box.innerHTML=html||'<p class="sync">Não achei esse ponto.</p>'; watchImgs(box);
 }
 function mFocus(ref){
@@ -892,14 +905,14 @@ function renderM(){
     else if(P.size===2){ const [p1,p2]=[...P.values()]; const d=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]); if(last){ const c=toSvg((p1[0]+p2[0])/2,(p1[1]+p2[1])/2); mZoom(last/d,c[0],c[1]); } last=d; moved+=10; } });
   const up=e=>{ P.delete(e.pointerId); if(P.size<2) last=null; if(!P.size){ svg.classList.remove('drag'); mDrawPts(); } };
   svg.addEventListener('pointerup',e=>{ const tgt=document.elementFromPoint(e.clientX,e.clientY); up(e); if(moved<8&&MPICK){ const p=toSvg(e.clientX,e.clientY); ME=[Math.round(p[0]),Math.round(-p[1])]; try{localStorage.setItem('leonida-me',JSON.stringify(ME))}catch(err){} MPICK=false; $('#mme').setAttribute('aria-pressed','false'); $('#mhint').hidden=true; mDrawMe(); renderNear(); $('#mnear').scrollIntoView({behavior:'smooth',block:'nearest'}); return; }
-    if(moved<8){ const c=tgt&&tgt.closest&&tgt.closest('[data-mref]'); if(c){ MSEL=c.dataset.mref; mDrawPts(); mInfo(MSEL); $('#minfo').scrollIntoView({behavior:'smooth',block:'nearest'}); } } });
+    if(moved<8){ const cl=tgt&&tgt.closest&&tgt.closest('[data-mclu]'); if(cl){ const [cx,cy]=cl.dataset.mclu.split(',').map(Number); const nw=Math.max(400,MV.w*0.35), nh=MV.h*nw/MV.w; MV={x:cx-nw/2,y:cy-nh/2,w:nw,h:nh}; mSetVB(); return; } const c=tgt&&tgt.closest&&tgt.closest('[data-mref]'); if(c){ MSEL=c.dataset.mref; mDrawPts(); mInfo(MSEL); $('#minfo').scrollIntoView({behavior:'smooth',block:'nearest'}); } } });
   svg.addEventListener('pointercancel',up);
   svg.addEventListener('wheel',e=>{ e.preventDefault(); const c=toSvg(e.clientX,e.clientY); mZoom(e.deltaY>0?1.25:0.8,c[0],c[1]); },{passive:false});
   $('#mzin').addEventListener('click',()=>mZoom(0.6)); $('#mzout').addEventListener('click',()=>mZoom(1.6)); $('#mreset').addEventListener('click',()=>{MV=mFull(); mSetVB();});
   $('#legbtn').addEventListener('click',()=>{ const l=$('#mleg'); l.hidden=!l.hidden; $('#legbtn').setAttribute('aria-expanded',!l.hidden); $('#legbtn').textContent=l.hidden?'Legenda':'Fechar legenda'; });
   $('#mme').addEventListener('click',()=>{ MPICK=!MPICK; $('#mme').setAttribute('aria-pressed',MPICK); $('#mhint').hidden=!MPICK; });
   $('#mnear').addEventListener('click',e=>{ const g=e.target.closest('[data-mgo]'); if(g){ mFocus(g.dataset.mgo); $('#minfo').scrollIntoView({behavior:'smooth',block:'nearest'}); } if(e.target.id==='mmeclr'){ ME=null; try{localStorage.removeItem('leonida-me')}catch(err){} mDrawMe(); renderNear(); } });
-  $('#mchips').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; ML[b.dataset.l]=!ML[b.dataset.l]; b.setAttribute('aria-pressed',ML[b.dataset.l]); mDrawPts(); renderNear(); });
+  $('#mchips').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; ML[b.dataset.l]=!ML[b.dataset.l]; b.setAttribute('aria-pressed',ML[b.dataset.l]); mDrawPts(); renderNear(); mSave(); });
   $('#mq').addEventListener('change',()=>{ const v=$('#mq').value.trim().toLowerCase(); const m=MITEMS.find(x=>x.n.toLowerCase()===v)||MITEMS.find(x=>x.n.toLowerCase().includes(v)); if(m) mFocus(m.ref); });
   addEventListener('resize',()=>{ if(TAB==='m') mDrawPts(); });
 })();
@@ -978,7 +991,7 @@ function setTab(t){ TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-se
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setTab(b.dataset.t);});
 function chips(id,k){ $(id).addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F[k]=b.dataset.f; $$(id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();}); }
 chips('#vchips','v'); chips('#uchips','u'); chips('#wchips','w'); chips('#echips','e');
-['vtipo','utipo','mtipo'].forEach(id=>$('#'+id).addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; TP[id]=b.dataset.tp; $$('#'+id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); if(id==='mtipo'){ mDrawPts(); renderNear(); } else render();}));
+['vtipo','utipo','mtipo'].forEach(id=>$('#'+id).addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; TP[id]=b.dataset.tp; $$('#'+id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); if(id==='mtipo'){ mDrawPts(); renderNear(); mSave(); } else render();}));
 $('#umode').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; UMODE=b.dataset.m; UCAT=''; F.u='todos'; $$('#uchips .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='todos')); renderU();});
 ['#vq','#uq','#wq'].forEach(s=>$(s).addEventListener('input',render));
 ['#vcls','#vfab','#vord','#uarea','#wcat'].forEach(s=>$(s).addEventListener('change',render));
@@ -994,6 +1007,11 @@ document.addEventListener('click',e=>{
   const ow=e.target.closest('[data-ownw]'); if(ow){ const k=ow.dataset.ownw; S.w.has(k)?S.w.delete(k):S.w.add(k); saveSet('w'); render(); if(TAB==='m'&&MSEL) mInfo(MSEL); return; }
   const ot=e.target.closest('[data-ownt]'); if(ot){ const k=ot.dataset.ownt; S.t.has(k)?S.t.delete(k):S.t.add(k); saveSet('t'); render(); return; }
   const oe=e.target.closest('[data-owne]'); if(oe){ const k=oe.dataset.owne; S.e.has(k)?S.e.delete(k):S.e.add(k); saveSet('e'); render(); if(TAB==='m'&&MSEL) mInfo(MSEL); return; }
+  const ot2=e.target.closest('[data-open-tab]'); if(ot2){ const [t,a]=ot2.dataset.openTab.split(':');
+    if(t==='u'){ const u=UBY[a]; setTab('u'); UMODE='v'; UCAT=''; F.u='todos'; $('#uq').value=u?u.n:''; renderU(); }
+    else if(t==='w'){ const w=W.find(x=>x.k===a); setTab('w'); $('#wq').value=w?w.nome:''; renderW(); }
+    else if(t==='e'){ setTab('e'); }
+    window.scrollTo({top:0}); return; }
   const gm=e.target.closest('[data-goto-map]'); if(gm){ const ref=gm.dataset.gotoMap; setTab('m'); window.scrollTo({top:0}); requestAnimationFrame(()=>mFocus(ref)); return; }
   const o=e.target.closest('[data-own]'); if(o){ const k=o.dataset.own, id=k==='v'?Number(o.dataset.id):o.dataset.id; S[k].has(id)?S[k].delete(id):S[k].add(id); saveSet(k); render(); if(TAB==='m'&&MSEL) mInfo(MSEL); return; }
   const gv=e.target.closest('[data-goto-v]'); if(gv){ const d=V.find(x=>x.id===Number(gv.dataset.gotoV)); setTab('v'); $('#vq').value=d?d.nome:''; F.v='todos'; renderV(); window.scrollTo({top:0}); return; }
