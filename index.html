@@ -179,6 +179,32 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 #vit .nav{position:absolute;top:50%;transform:translateY(-50%);font-size:22px;padding:10px 14px}
 #vit .nav.p{left:10px} #vit .nav.n{right:10px}
 #vit .muted{color:#b4a3c4}
+#vthumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 6px;margin-top:10px;scrollbar-width:thin}
+#vthumbs button{flex:0 0 auto;width:112px;border:2px solid #2e1d45;border-radius:10px;background:#140a22;color:#f7eefc;padding:0;overflow:hidden;cursor:pointer;text-align:left;font:600 11px var(--f-body)}
+#vthumbs button[aria-pressed="true"]{border-color:#ff3d9a;box-shadow:0 0 0 2px rgba(255,61,154,.35)}
+#vthumbs .ti{aspect-ratio:16/10;background:#000 center/cover no-repeat;display:block}
+#vthumbs .ti img{width:100%;height:100%;object-fit:cover;display:block}
+#vthumbs span{display:block;padding:4px 6px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vthumbs .got span::before{content:"✓ ";color:#2fb86a}
+#vact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#vact button{font:600 14px var(--f-body);border-radius:10px;padding:9px 12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;min-height:40px}
+#vact .pri{background:linear-gradient(90deg,#ff3d9a,#ffb020);border-color:transparent;color:#1b0b25}
+#vact .on{background:#2fb86a;border-color:#2fb86a;color:#06210f}
+#vit .uhow{margin-top:8px;color:#e9dcf5;font-size:15px;line-height:1.45}
+.conf{display:inline-block;font:700 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 8px;margin:4px 0 2px;vertical-align:middle}
+.conf.ok{background:rgba(47,184,106,.16);color:#1f9a55}.conf.mix{background:rgba(255,176,32,.18);color:#b57400}.conf.old{background:rgba(10,134,166,.15);color:#0a7d9a}.conf.none{background:var(--chip);color:var(--muted)}
+#vit .conf.ok{color:#6fe3a0}#vit .conf.mix{color:#ffc75a}#vit .conf.old{color:#6fd3ee}
+.flip,.pics.one{position:relative}
+.ustar{position:absolute;left:8px;bottom:8px;z-index:2;font:800 11px var(--f-body);letter-spacing:.04em;background:linear-gradient(90deg,#ffb020,#ff3d9a);color:#1b0b25;border-radius:999px;padding:4px 9px;box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none}
+.ustar.done{background:#2fb86a;color:#06210f}
+#vtipo.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+#vtipo.tiles .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 6px;border-radius:12px;min-height:72px;text-align:center;line-height:1.15}
+#vtipo.tiles .chip .ic{font-size:24px;line-height:1}
+#vtipo.tiles .chip small{font:600 11px var(--f-mono);opacity:.75}
+.cmpbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;gap:8px;align-items:center;background:#1b0b25;color:#fff;border:1px solid #ff3d9a;border-radius:999px;padding:8px 8px 8px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:600 14px var(--f-body);max-width:calc(100vw - 32px)}
+.cmpbar[hidden]{display:none}
+.cmpbar button{font:700 13px var(--f-body);border:0;border-radius:999px;padding:8px 12px;cursor:pointer;background:#3a2352;color:#fff}
+.cmpbar .go{background:linear-gradient(90deg,#ff3d9a,#ffb020);color:#1b0b25}
 @media (max-width:700px){#vit .info{grid-template-columns:1fr}#vit .stage{height:52dvh}}
 
 .board{display:grid;grid-template-columns:repeat(6,1fr);grid-template-areas:"lu lu lu lu lu lu" "ke ke ke le le le" "ma ma ma vd vd vd" "ou ou ou ou ou ou";gap:10px;padding-top:12px}
@@ -353,6 +379,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
   </div>
 </div>
 <div id="calib" hidden><p id="calibmsg"></p><div class="cw"><img id="calibimg" alt="Seu print do mapa"><i class="dot" id="cdot" hidden></i></div><div class="row"><button class="ghost" id="calibcancel">Cancelar</button><select id="calibsel" aria-label="Ponto de referência"></select></div></div>
+<div class="cmpbar" id="cmpbar" hidden><span id="cmptxt"></span><button class="go" id="cmpgo">Comparar</button><button id="cmpx" aria-label="Cancelar comparação">✕</button></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="toast" role="status" aria-live="polite"></div>
 <button id="totop" aria-label="Voltar ao topo">↑</button>
@@ -580,7 +607,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 <dialog id="vit" aria-label="Vitrine">
   <div class="stage"><span class="lab" id="vlab"></span><img id="vimg" alt=""><button class="nav p" id="vprev" aria-label="Anterior">‹</button><button class="nav n" id="vnext" aria-label="Próximo">›</button>
     <div class="ctl"><button id="vswap">↻ Jogo / real</button><button id="vfs">Tela cheia</button><button id="vclose">Fechar</button></div></div>
-  <div class="info"><div><div class="fab muted" id="vitfab"></div><h2 class="nome" id="vnome"></h2><div class="muted" id="vsub"></div><div id="vun" style="margin-top:8px"></div></div><div id="vspec"></div></div>
+  <div class="info"><div><div class="fab muted" id="vitfab"></div><h2 class="nome" id="vnome"></h2><div class="muted" id="vsub"></div><div id="vun" style="margin-top:8px"></div><div id="vthumbs" role="group" aria-label="Modelo base e versões únicas"></div><div id="vact"></div></div><div id="vspec"></div></div>
 </dialog>
 <dialog id="pdlg">
   <div class="row" style="justify-content:space-between"><h3 class="nome" id="ptitle" style="font-size:22px"></h3><button class="ghost" id="pclose">Fechar</button></div>
@@ -615,6 +642,15 @@ function picHTML(k,label,cls,alt,empty){
 function printPic(key,label){ const p=(PR[key]||[])[0]; return p&&safeUrl(p.url)?`<div class="pic print"><span class="lab">${label}</span><img class="on" src="${esc(safeUrl(p.url))}" alt="Seu print" loading="lazy"></div>`:null; }
 
 /* ---------- veículos ---------- */
+function ustar(us){ if(!us.length) return ''; const n=us.filter(u=>S.u.has(u.k)).length; return `<span class="ustar${n===us.length?' done':''}">★ ${n?n+'/':''}${us.length} única${us.length>1?'s':''}</span>`; }
+function conf(d){
+  if(!d.real) return {c:'none',t:'Sem modelo real conhecido'};
+  const base=d.real.replace(/\([^)]*\)/g,'');
+  if(/ \/ | \+ | e |, | and /i.test(base)) return {c:'mix',t:'Mistura de modelos'};
+  if(d.escopo==='VI') return {c:'ok',t:'Modelo confirmado no VI'};
+  return {c:'old',t:'Base de jogos anteriores'};
+}
+const confHTML=d=>{ const k=conf(d); return `<span class="conf ${k.c}" title="Segundo a GTA Wiki">${k.t}</span>`; };
 function vcard(d){
   const have=S.v.has(d.id), badges=[], key='v'+d.id;
   if(have) badges.push('<span class="b own">Você tem</span>');
@@ -623,7 +659,7 @@ function vcard(d){
   if(d.novo) badges.push('<span class="b new">Novo no VI</span>');
   badges.push(`<span class="b">${esc(d.classe)}</span>`);
   const rs=d.realSpecs||{};
-  const realBlock=d.real?`<div class="real-name"><small>Baseado em</small>${esc(d.real)}</div>`:`<div class="real-name unk"><small>Baseado em</small>Sem modelo real específico na GTA Wiki</div>`;
+  const realBlock=d.real?`<div class="real-name"><small>Baseado em</small>${esc(d.real)}<br>${confHTML(d)}</div>`:`<div class="real-name unk"><small>Baseado em</small>Sem modelo real específico na GTA Wiki</div>`;
   const rows=d.real&&(d.carrJogo||rs.motor||d.resumoReal)?`<table class="cmp"><thead><tr><th></th><th>No jogo</th><th>Real</th></tr></thead><tbody>
     <tr><th scope="row">Tipo</th><td>${esc(d.carrJogo)||'—'}</td><td>${d.resumoReal?'ver resumo':esc(rs.carroceria)||'—'}</td></tr>
     ${d.resumoReal?`<tr><th scope="row">Resumo</th><td>—</td><td>${esc(d.resumoReal)}</td></tr>`:(rs.motor||rs.layout?`<tr><th scope="row">Motor</th><td>—</td><td>${esc(rs.motor)||'—'}</td></tr><tr><th scope="row">Tração</th><td>—</td><td>${esc(rs.layout)||'—'}</td></tr>`:'')}
@@ -642,14 +678,18 @@ function vcard(d){
   const two=d.real||d.rImg;
   return `<article class="card${have?' own':''}">
     <div class="head"><div><div class="fab">${esc(d.fab)||'Fabricante não informado'}</div><h2 class="nome">${esc(fullName(d))}</h2>${d.ano?`<div class="ano">${esc(d.ano)}</div>`:''}</div><div class="badges">${badges.join('')}</div></div>
-    ${two?`<div class="flip" data-flip tabindex="0" role="button" aria-label="Virar: foto do jogo ou do modelo real"><div class="in"><div class="face">${gp}</div><div class="face back">${picHTML(d.rImg,'Real: '+esc(d.real||''),'real',d.real||'','Sem foto livre do modelo real')}</div></div><span class="hint">↻ jogo / real</span></div>`:`<div class="pics one">${gp}</div>`}
-    <div class="body"><div class="btns"><button class="own-btn" data-own="v" data-id="${d.id}" aria-pressed="${have}">${have?'✓ Tenho este':'Marcar que tenho'}</button><button class="ghost" data-prints="${key}" data-title="${esc(fullName(d))}">Prints${np?` (${np})`:''}</button><button class="ghost" data-vit="${d.id}">Vitrine</button>${(()=>{ const m=us.find(u=>u.loc||u.aloc); return m?`<button class="ghost" data-goto-map="u:${esc(m.k)}">📍 Mapa</button>`:''; })()}</div>
+    ${(()=>{ if(!us.length) return ''; const n=us.filter(u=>S.u.has(u.k)).length; return ''; })()}${two?`<div class="flip" data-flip tabindex="0" role="button" aria-label="Virar: foto do jogo ou do modelo real"><div class="in"><div class="face">${gp}</div><div class="face back">${picHTML(d.rImg,'Real: '+esc(d.real||''),'real',d.real||'','Sem foto livre do modelo real')}</div></div><span class="hint">↻ jogo / real</span>${ustar(us)}</div>`:`<div class="pics one">${gp}${ustar(us)}</div>`}
+    <div class="body"><div class="btns"><button class="own-btn" data-own="v" data-id="${d.id}" aria-pressed="${have}">${have?'✓ Tenho este':'Marcar que tenho'}</button><button class="ghost" data-prints="${key}" data-title="${esc(fullName(d))}">Prints${np?` (${np})`:''}</button><button class="ghost" data-vit="${d.id}">⤢ Ficha</button><button class="ghost" data-cmp="${d.id}">⚔️ Comparar</button>${(()=>{ const m=us.find(u=>u.loc||u.aloc); return m?`<button class="ghost" data-goto-map="u:${esc(m.k)}">📍 Mapa</button>`:''; })()}</div>
       ${realBlock}${rows}${onde}${notes.map(n=>`<div class="nota">${n}</div>`).join('')}${un}
       <details><summary>Detalhes e fontes</summary>${d.inf?`<p><i>GTA Wiki (em inglês): “${esc(d.inf)}”</i></p>`:''}<p>${gcred} ${cred}</p>
         <p class="links"><a href="${esc(safeUrl(d.wiki))}" target="_blank" rel="noopener">GTA Wiki</a>${d.wpUrl?`<a href="${esc(safeUrl(d.wpUrl))}" target="_blank" rel="noopener">${esc(d.wpTitle)} na Wikipedia</a>`:''}</p></details>
     </div></article>`;
 }
-function renderV(){
+function tipoTiles(){ const box=$('#vtipo'); if(!box||box.dataset.t) return; box.dataset.t='1'; box.classList.add('tiles');
+  box.querySelectorAll('.chip').forEach(b=>{ const tp=b.dataset.tp; const m=b.textContent.match(/^(\S+)\s+(.*)$/); const ic=tp?(m?m[1]:''):'🌴', lab=tp?(m?m[2]:b.textContent):'Todos';
+    b.innerHTML=`<span class="ic">${ic}</span><span>${esc(lab)}</span><small data-cnt="${tp}"></small>`; }); }
+function tipoCounts(){ tipoTiles(); $$('#vtipo [data-cnt]').forEach(el=>{ const tp=el.dataset.cnt; const L=tp?V.filter(d=>d.tp===tp):V; const n=L.filter(d=>S.v.has(d.id)).length; el.textContent=n?`${n}/${L.length}`:`${L.length}`; }); }
+function renderV(){ tipoCounts();
   const q=$('#vq').value.trim().toLowerCase(), c=$('#vcls').value, f=$('#vfab').value, o=$('#vord').value, fl=F.v;
   let L=V.filter(d=>{ if(TP.vtipo&&d.tp!==TP.vtipo) return false;
     if(c&&d.classe!==c) return false; if(f&&d.fab!==f) return false;
@@ -1020,7 +1060,7 @@ document.addEventListener('click',e=>{
     else if(t==='w'){ const w=W.find(x=>x.k===a); setTab('w'); $('#wq').value=w?w.nome:''; renderW(); }
     else if(t==='e'){ setTab('e'); }
     window.scrollTo({top:0}); return; }
-  const gm=e.target.closest('[data-goto-map]'); if(gm){ const ref=gm.dataset.gotoMap; setTab('m'); window.scrollTo({top:0}); requestAnimationFrame(()=>mFocus(ref)); return; }
+  const gm=e.target.closest('[data-goto-map]'); if(gm){ if($('#vit').open) $('#vit').close(); const ref=gm.dataset.gotoMap; setTab('m'); window.scrollTo({top:0}); requestAnimationFrame(()=>mFocus(ref)); return; }
   const o=e.target.closest('[data-own]'); if(o){ const k=o.dataset.own, id=k==='v'?Number(o.dataset.id):o.dataset.id; S[k].has(id)?S[k].delete(id):S[k].add(id); saveSet(k); render(); if(TAB==='m'&&MSEL) mInfo(MSEL); return; }
   const gv=e.target.closest('[data-goto-v]'); if(gv){ const d=V.find(x=>x.id===Number(gv.dataset.gotoV)); setTab('v'); $('#vq').value=d?d.nome:''; F.v='todos'; renderV(); window.scrollTo({top:0}); return; }
   const gu=e.target.closest('[data-goto-u]'); if(gu){ const d=V.find(x=>x.id===Number(gu.dataset.gotoU)); setTab('u'); $('#uq').value=d?d.nome:''; UCAT=''; renderU(); window.scrollTo({top:0}); return; }
@@ -1028,6 +1068,7 @@ document.addEventListener('click',e=>{
   const rv=e.target.closest('[data-reveal].spoil'); if(rv){ rv.closest('.card').querySelectorAll('.spoil').forEach(x=>x.classList.remove('spoil')); return; }
   const rd=e.target.closest('[data-rdel]'); if(rd){ delete VAL[rd.dataset.rdel]; save('val',{map:VAL}); render(); return; }
   const fl=e.target.closest('[data-flip]'); if(fl){ fl.classList.toggle('on'); return; }
+  const cp=e.target.closest('[data-cmp]'); if(cp){ cmpAdd(Number(cp.dataset.cmp)); return; }
   const vb=e.target.closest('[data-vit]'); if(vb){ vitOpen(Number(vb.dataset.vit)); return; }
   const pb=e.target.closest('[data-prints]'); if(pb){ openPrints(pb.dataset.prints,pb.dataset.title); return; }
 });
@@ -1055,7 +1096,7 @@ $('#pfile').addEventListener('change',async e=>{
 
 /* ---------- vitrine ---------- */
 let VI=0, VSIDE='g';
-function vitShow(){
+function vitShow(){ setTimeout(vitExtra,0);
   const d=LASTV[VI]; if(!d) return; const pr=(PR['v'+d.id]||[])[0];
   const k=VSIDE==='r'?d.rImg:d.gImg; const img=$('#vimg'); img.removeAttribute('src');
   $('#vlab').textContent=VSIDE==='r'?'Real: '+(d.real||'sem modelo real'):(pr?'Seu print':'No jogo');
@@ -1068,8 +1109,36 @@ function vitShow(){
   const rs=d.realSpecs||{};
   $('#vspec').innerHTML=`<table class="cmp"><tbody><tr><th scope="row">Tipo no jogo</th><td>${esc(d.carrJogo)||'—'}</td></tr>${d.resumoReal?`<tr><th scope="row">Real</th><td>${esc(d.resumoReal)}</td></tr>`:''}<tr><th scope="row">Carroceria real</th><td>${esc(rs.carroceria)||'—'}</td></tr><tr><th scope="row">Motor real</th><td>${esc(rs.motor)||'—'}</td></tr><tr><th scope="row">Tração real</th><td>${esc(rs.layout)||'—'}</td></tr><tr><th scope="row">Produção real</th><td>${esc(rs.producao)||'—'}</td></tr><tr><th scope="row">Você tem</th><td>${S.v.has(d.id)?'Sim':'Não'}</td></tr></tbody></table><p class="muted" style="font-size:12px">${VI+1} de ${LASTV.length} · use as setas do teclado ou deslize</p>`;
 }
-function vitOpen(id){ VI=Math.max(0,LASTV.findIndex(d=>d.id===id)); VSIDE='g'; $('#vit').showModal(); vitShow(); }
-const vitStep=n=>{ if(!LASTV.length) return; VI=(VI+n+LASTV.length)%LASTV.length; VSIDE='g'; vitShow(); };
+let VU=''; function setImgK(img,k){ img.removeAttribute('src'); if(k&&k in IDX) pack(IDX[k]).then(p=>{ if(p[k]) img.src=p[k]; }); }
+function vitExtra(){
+  const d=LASTV[VI]; if(!d) return; const us=d.unicas.map(k=>UBY[k]).filter(Boolean);
+  const th=$('#vthumbs'); const opts=[{k:'',n:'Modelo base',img:d.gImg,pr:(PR['v'+d.id]||[])[0]},...us.map(u=>({k:u.k,n:u.spoiler&&VU!==u.k?'🔒 História (toque)':u.n,img:d.gImg,pr:(PR['u'+u.k]||[])[0],got:S.u.has(u.k)}))];
+  th.hidden=opts.length<2;
+  th.innerHTML=opts.length<2?'':opts.map(o=>`<button data-vu="${esc(o.k)}" aria-pressed="${o.k===VU}" class="${o.got?'got':''}"><i class="ti">${o.pr&&safeUrl(o.pr.url)?`<img src="${esc(safeUrl(o.pr.url))}" alt="">`:`<img data-tk="${esc(o.img||'')}" alt="">`}</i><span>${esc(o.n)}</span></button>`).join('');
+  th.querySelectorAll('img[data-tk]').forEach(i=>setImgK(i,i.dataset.tk));
+  const u=VU&&UBY[VU]; const have=S.v.has(d.id);
+  $('#vsub').innerHTML=(d.real?'Baseado em '+esc(d.real):'Sem modelo real específico')+'<br>'+confHTML(d);
+  if(u){ $('#vnome').textContent=u.n; $('#vitfab').textContent='Versão única de '+fullName(d); $('#vlab').textContent=(PR['u'+u.k]||[]).length?'Seu print':'Foto do modelo base';
+    const pr=(PR['u'+u.k]||[])[0]; const img=$('#vimg'); if(pr&&safeUrl(pr.url)) img.src=safeUrl(pr.url); else setImgK(img,d.gImg);
+    $('#vun').innerHTML=`<div class="uhow">${esc(u.como)}</div>${u.perdivel?`<div class="uhow" style="color:#ffc75a"><b>Atenção:</b> ${esc(u.perdivel)}</div>`:''}`; }
+  const ug=u&&S.u.has(u.k);
+  $('#vact').innerHTML=u?`<button class="${ug?'on':'pri'}" data-vown-u="${esc(u.k)}">${ug?'✓ Achei':'Marcar que achei'}</button>${(u.loc||u.aloc)?`<button data-goto-map="u:${esc(u.k)}">📍 Ver no mapa</button>`:''}<button data-prints="u${esc(u.k)}" data-title="${esc(u.n)}">Prints</button>`
+    :`<button class="${have?'on':'pri'}" data-vown="${d.id}">${have?'✓ Tenho este':'Marcar que tenho'}</button><button data-cmp="${d.id}">⚔️ Comparar</button><button data-prints="v${d.id}" data-title="${esc(fullName(d))}">Prints</button>`;
+}
+$('#vthumbs').addEventListener('click',e=>{ const b=e.target.closest('[data-vu]'); if(!b) return; VU=b.dataset.vu; VSIDE='g'; vitShow(); });
+$('#vact').addEventListener('click',e=>{
+  const a=e.target.closest('[data-vown]'); if(a){ const id=Number(a.dataset.vown); S.v.has(id)?S.v.delete(id):S.v.add(id); saveSet('v'); render(); vitShow(); if(S.v.has(id)) burst(innerWidth/2,innerHeight/3); return; }
+  const b=e.target.closest('[data-vown-u]'); if(b){ const k=b.dataset.vownU; S.u.has(k)?S.u.delete(k):S.u.add(k); saveSet('u'); render(); vitShow(); return; }
+});
+let CMP=[];
+function cmpBar(){ const bar=$('#cmpbar'); if(!CMP.length){ bar.hidden=true; return; } bar.hidden=false; const a=V.find(x=>x.id===CMP[0]);
+  $('#cmptxt').textContent=CMP.length===1?`${fullName(a)} vs …? Toque em Comparar em outro`:'';
+  $('#cmpgo').hidden=CMP.length<2; }
+function cmpGo(){ const [a,b]=CMP.map(id=>V.find(x=>x.id===id)); CMP=[]; cmpBar(); if($('#vit').open) $('#vit').close(); $('#dmode').value='v'; dList(); setTab('d'); $('#da').value=fullName(a); $('#db').value=b?fullName(b):''; renderD(); window.scrollTo({top:0}); }
+function cmpAdd(id){ if(CMP[0]===id){ toast('Escolha outro veículo para comparar'); return; } CMP.push(id); if(CMP.length>=2) return cmpGo(); cmpBar(); toast('Agora toque em ⚔️ Comparar em outro veículo'); }
+$('#cmpgo').addEventListener('click',cmpGo); $('#cmpx').addEventListener('click',()=>{ CMP=[]; cmpBar(); });
+function vitOpen(id,u){ VI=Math.max(0,LASTV.findIndex(d=>d.id===id)); VSIDE='g'; VU=u||''; $('#vit').showModal(); vitShow(); }
+const vitStep=n=>{ if(!LASTV.length) return; VI=(VI+n+LASTV.length)%LASTV.length; VSIDE='g'; VU=''; vitShow(); };
 $('#vprev').addEventListener('click',()=>vitStep(-1)); $('#vnext').addEventListener('click',()=>vitStep(1));
 $('#vswap').addEventListener('click',()=>{VSIDE=VSIDE==='g'?'r':'g'; vitShow();});
 $('#vclose').addEventListener('click',()=>{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); $('#vit').close(); });
