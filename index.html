@@ -193,7 +193,7 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
 .mbg rect{fill:var(--accent);opacity:.22}
 .mlab text{font-family:var(--f-display);font-weight:700;text-transform:uppercase;fill:var(--ink);opacity:.75;paint-order:stroke;stroke:var(--panel);stroke-linejoin:round;pointer-events:none}
 .mk{cursor:pointer;stroke:var(--panel)}
-.mk.u{fill:var(--accent)} .mk.u.got{fill:#3ccf7a} .mk.w{fill:var(--teal)} .mk.w.got{fill:#3ccf7a}
+.mk.u{fill:var(--accent)} .mk.ap{fill-opacity:.25;stroke:var(--accent);stroke-dasharray:3 2} .mk.u.got{fill:#3ccf7a} .mk.w{fill:var(--teal)} .mk.w.got{fill:#3ccf7a}
 .mk.e{fill:#ffb020} .mk.e.got{fill:#3ccf7a} .mk.s{fill:var(--muted)} .mk.sel{stroke:var(--ink);stroke-width:var(--sw)}
 .mctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .mctl button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 20px var(--f-body);cursor:pointer}
@@ -288,7 +288,8 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
         <button class="chip" data-f="faltam" aria-pressed="false">Faltam</button>
         <button class="chip" data-f="perdivel" aria-pressed="false">Perdíveis</button>
         <button class="chip" data-f="edicao" aria-pressed="false">Ultimate e GTA+</button>
-        <button class="chip" data-f="mapa" aria-pressed="false">Com ponto no mapa</button>
+        <button class="chip" data-f="mapa" aria-pressed="false">Com ponto exato</button>
+        <button class="chip" data-f="semponto" aria-pressed="false">Sem ponto exato</button>
         <span class="count" id="ucount"></span>
       </div>
     </div>
@@ -364,7 +365,7 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
     <div class="mapwrap" id="mwrap">
       <svg id="msvg" role="img" aria-label="Mapa de Leonida com os pontos"><g class="mbg" id="mbg"></g><g class="mlab" id="mlab"></g><g id="mpts"></g></svg>
       <div class="mctl"><button id="mzin" aria-label="Aproximar">+</button><button id="mzout" aria-label="Afastar">−</button><button id="mreset" aria-label="Ver tudo">⟲</button></div>
-      <div class="mleg"><span><i style="background:var(--accent)"></i>Veículo único</span><span><i style="background:var(--teal)"></i>Arma única</span><span><i style="background:#ffb020"></i>Encomenda</span><span><i style="background:#3ccf7a"></i>Já achei</span><span><i style="background:var(--muted)"></i>Loja/serviço</span></div>
+      <div class="mleg"><span><i style="background:var(--accent)"></i>Veículo único</span><span><i style="border:2px dashed var(--accent)"></i>Área aproximada</span><span><i style="background:var(--teal)"></i>Arma única</span><span><i style="background:#ffb020"></i>Encomenda</span><span><i style="background:#3ccf7a"></i>Já achei</span><span><i style="background:var(--muted)"></i>Loja/serviço</span></div>
     </div>
     <div class="minfo" id="minfo"><p class="sync">Toque num ponto para ver foto, local exato e como conseguir. Arraste para mover, use dois dedos ou a roda do mouse para dar zoom.</p></div>
     <p class="sync">O desenho do mapa é feito só com os pontos conhecidos (cada pontinho rosa é um local do jogo), então mostra a forma de Leonida sem copiar o mapa oficial. Posições e descrições: <a href="https://gta6map.io/pt" target="_blank" rel="noopener">gta6map.io</a>, lidas em 29/11/2026.</p>
@@ -505,7 +506,7 @@ function renderV(){
 const MB={x0:-9400,x1:3000,y0:-8500,y1:9400};
 const pctX=x=>(100*(x-MB.x0)/(MB.x1-MB.x0)).toFixed(2)+'%', pctY=y=>(100*(MB.y1-y)/(MB.y1-MB.y0)).toFixed(2)+'%';
 function mini(loc,ref){ return loc?`<button class="mini" data-goto-map="${esc(ref)}" style="--x:${pctX(loc[0])};--y:${pctY(loc[1])}" aria-label="Abrir no mapa"><i></i><span>abrir mapa</span></button>`:''; }
-function locBlock(loc,ref,mp,spoil){ if(!loc&&!mp) return ''; return `<div class="locrow">${mini(loc,ref)||'<span></span>'}<div class="exato"><b>Local exato</b><span class="${spoil?'spoil':''}" data-reveal>${esc(mp||'Sem ponto no mapa ainda.')}</span></div></div>`; }
+function locBlock(loc,ref,mp,spoil,ap){ if(!loc&&!mp) return ''; if(ap) return `<div class="locrow">${mini(loc,ref).replace('abrir mapa','área aproximada')}<div class="exato"><b>Área aproximada</b>Ainda sem ponto exato nos mapas abertos. O ponto mostra o centro da área (${esc(ap)}). Use a dica acima e o menu Progresso do jogo.</div></div>`; return `<div class="locrow">${mini(loc,ref)||'<span></span>'}<div class="exato"><b>Local exato</b><span class="${spoil?'spoil':''}" data-reveal>${esc(mp||'Sem ponto no mapa ainda.')}</span></div></div>`; }
 function makeMapBg(){
   try{ const W0=360, H0=Math.round(W0*(MB.y1-MB.y0)/(MB.x1-MB.x0)); const c=document.createElement('canvas'); c.width=W0; c.height=H0; const g=c.getContext('2d');
     g.fillStyle='rgba(255,61,154,.55)'; const sx=W0/(MB.x1-MB.x0), sz=Math.max(2,BGG*sx*1.6);
@@ -525,7 +526,7 @@ function ucard(u){
     <div class="pics one">${p}</div>
     <div class="body">
       <div class="onde"><b>O que é e onde fica</b><span class="${u.spoiler?'spoil':''}" data-reveal>${esc(u.como)}</span></div>
-      ${locBlock(u.loc,'u:'+u.k,u.mp,u.spoiler)}
+      ${locBlock(u.loc||u.aloc,'u:'+u.k,u.mp,u.spoiler,!u.loc&&u.aloc?u.area:'')}
       ${u.perdivel?`<div class="nota"><b>Atenção:</b> ${esc(u.perdivel)}</div>`:''}
       ${u.val?`<div class="sync">Valor anotado: ${u.val.venda?'vende por '+money(u.val.venda):''}${u.val.registro?'registro '+money(u.val.registro):''} (${esc(u.val.fonte)})</div>`:''}
       ${b?`<div class="sync">Modelo base: <button class="linkbtn" data-goto-v="${b.id}">${esc(fullName(b))}</button>${b.real?' · real: '+esc(b.real):''}</div>`:''}
@@ -558,7 +559,7 @@ function renderU(){
   $('#uarea').hidden=UMODE==='w'; $('#utipo').hidden=UMODE==='w'; $$('#umode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===UMODE));
   if(UMODE==='w') return renderUW();
   const q=$('#uq').value.trim().toLowerCase(), a=$('#uarea').value, fl=F.u;
-  const base=U.filter(u=>{ if(a&&u.area!==a) return false; if(TP.utipo&&vtp(u.base)!==TP.utipo) return false; if(fl==='tenho'&&!S.u.has(u.k)) return false; if(fl==='faltam'&&S.u.has(u.k)) return false; if(fl==='perdivel'&&!u.perdivel) return false; if(fl==='edicao'&&!u.edicao) return false; if(fl==='mapa'&&!u.loc) return false;
+  const base=U.filter(u=>{ if(a&&u.area!==a) return false; if(TP.utipo&&vtp(u.base)!==TP.utipo) return false; if(fl==='tenho'&&!S.u.has(u.k)) return false; if(fl==='faltam'&&S.u.has(u.k)) return false; if(fl==='perdivel'&&!u.perdivel) return false; if(fl==='edicao'&&!u.edicao) return false; if(fl==='mapa'&&!u.loc) return false; if(fl==='semponto'&&u.loc) return false;
     if(q){ const b=V.find(d=>d.id===u.base); const h=(u.n+' '+u.cat+' '+u.area+' '+u.como+' '+(u.mp||'')+' '+(b?b.nome+' '+(b.real||''):'')).toLowerCase(); if(!q.split(/\s+/).every(t=>h.includes(t))) return false; } return true; });
   const cats=[...new Set(U.map(u=>u.cat))];
   $('#uprog').innerHTML=`<button class="pg" data-cat="" aria-pressed="${!UCAT}"><b>Todas</b><div class="sync">${U.filter(u=>S.u.has(u.k)).length} de ${U.length}</div><div class="meter"><i style="width:${100*U.filter(u=>S.u.has(u.k)).length/U.length}%"></i></div></button>`+
@@ -621,7 +622,7 @@ const ML={u:true,w:true,e:true,s:false,falta:false}; let MSEL='', MV=null, MITEM
 const SVGNS='http://www.w3.org/2000/svg';
 function mItems(){
   const L=[];
-  U.forEach(u=>{ if(u.loc) L.push({t:'u',tp:vtp(u.base),ref:'u:'+u.k,n:u.n,x:u.loc[0],y:u.loc[1],got:S.u.has(u.k),sp:u.spoiler}); });
+  U.forEach(u=>{ const lc=u.loc||u.aloc; if(lc) L.push({t:'u',ap:!u.loc,tp:vtp(u.base),ref:'u:'+u.k,n:u.n+(u.loc?'':' (área aproximada)'),x:lc[0],y:lc[1],got:S.u.has(u.k),sp:u.spoiler}); });
   W.forEach(w=>w.unicas.forEach((x,i)=>{ if(x.loc) L.push({t:'w',ref:'w:'+w.k+':'+i,n:x.n,x:x.loc[0],y:x.loc[1],got:S.w.has(w.k+':'+i),sp:x.spoiler}); }));
   E.forEach(e=>L.push({t:'e',tp:vtp(e.v),ref:'e:'+e.id,n:e.n+(e.who==='randy'?' (Randy)':' (Moses)'),x:e.loc[0],y:e.loc[1],got:S.e.has(e.id)}));
   POI.filter(p=>p.c!=='city-town').forEach((p,i)=>L.push({t:'s',ref:'s:'+i,n:p.n+' · '+(POIN[p.c]||''),x:p.x,y:p.y,got:false}));
@@ -642,7 +643,7 @@ function mDrawPts(){
   const L=MITEMS.filter(m=>ML[m.t]&&!(ML.falta&&m.got&&m.t!=='s')&&!(TP.mtipo&&(m.t==='w'||m.t==='s'||m.tp!==TP.mtipo)));
   $('#mcount').textContent=`${L.length} pontos`;
   const ord={s:0,e:1,w:2,u:3}; L.sort((a,b)=>ord[a.t]-ord[b.t]||(a.ref===MSEL)-(b.ref===MSEL));
-  $('#mpts').innerHTML=L.map(m=>`<circle class="mk ${m.t}${m.got?' got':''}${m.ref===MSEL?' sel':''}" style="--sw:${3*k}" cx="${m.x}" cy="${-m.y}" r="${(m.t==='s'?.75:1)*(m.ref===MSEL?1.7:1)*r}" stroke-width="${1.5*k}" data-mref="${esc(m.ref)}"><title>${esc(m.sp?'Versão de história (toque para ver)':m.n)}</title></circle>`).join('');
+  $('#mpts').innerHTML=L.map(m=>`<circle class="mk ${m.t}${m.ap?' ap':''}${m.got?' got':''}${m.ref===MSEL?' sel':''}" style="--sw:${3*k}" cx="${m.x}" cy="${-m.y}" r="${(m.t==='s'?.75:1)*(m.ref===MSEL?1.7:1)*r}" stroke-width="${1.5*k}" data-mref="${esc(m.ref)}"><title>${esc(m.sp?'Versão de história (toque para ver)':m.n)}</title></circle>`).join('');
 }
 function mInfo(ref){
   const box=$('#minfo'); const [t,a,b]=ref.split(':'); let html='';
