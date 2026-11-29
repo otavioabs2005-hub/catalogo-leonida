@@ -505,7 +505,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
       <div class="mctl"><button id="mzin" aria-label="Aproximar">+</button><button id="mzout" aria-label="Afastar">−</button><button id="mreset" aria-label="Ver tudo">⟲</button><button id="mme" aria-label="Marcar onde estou" title="Marcar onde estou">📍</button></div>
       <button class="legbtn" id="legbtn" aria-expanded="false">Legenda</button><div class="mleg" id="mleg" hidden><span>🚗 Veículo único</span><span>🔫 Arma única</span><span>💰 Randy</span><span>📦 Moses</span><span>🏠 Esconderijo</span><span>🅿️ Garagem</span><span>🎨 Pay 'n' Spray</span><span>🔧 Oficina</span><span>🎯 Ammu-Nation</span><span>💎 Receptador</span><span>🚙 Aluguel</span><span><b style="color:#2fb86a">●</b> Já peguei</span><span>◌ Aproximado</span></div>
     </div>
-    <div class="mymap"><button class="ghost" id="mymapbtn">🗺️ Usar print do mapa do jogo</button><button class="ghost" id="mymapdel" hidden>Voltar ao mapa desenhado</button><input type="file" id="mymapfile" accept="image/*" hidden><span class="sync" id="mymapmsg">Tire um print do mapa inteiro no jogo (de preferência sem zoom) e use aqui. Ele fica só no seu aparelho.</span></div>
+    <div class="mymap"><button class="ghost" id="mymapbtn">🗺️ Usar print do mapa do jogo</button><button class="ghost" id="mymapdel" hidden>Voltar ao mapa desenhado</button><input type="file" id="mymapfile" accept="image/*" hidden><span class="sync" id="mymapmsg">Use o arquivo leonida-mapa.jpg (já se alinha sozinho) ou um print do mapa inteiro do jogo. Fica só no seu aparelho.</span></div>
     <div id="mnear"></div>
     <div class="minfo" id="minfo"><p class="sync">Toque num ponto para ver foto, local exato e como conseguir. Arraste para mover, use dois dedos ou a roda do mouse para dar zoom.</p></div>
     <p class="sync">O mapa é desenhado aqui a partir dos locais conhecidos do jogo (não é a arte oficial da Rockstar, que tem direitos autorais). Os nomes das cidades e dos pontos famosos ajudam a se achar; aproxime para ver mais nomes. Posições: <a href="https://gta6map.io/pt" target="_blank" rel="noopener">gta6map.io</a>, lidas em 29/11/2026.</p>
@@ -698,7 +698,12 @@ async function loadMyMap(){ try{ const rec=await mydb('readonly',st=>st.get('map
   function ask(){ const r=refs[step]; $('#calibmsg').textContent=`Passo ${step+1} de 2: toque no seu print em cima de ${r.n.toUpperCase()}.`; sel.value=String(r.i); }
   $('#mymapbtn').addEventListener('click',()=>$('#mymapfile').click());
   $('#mymapdel').addEventListener('click',async()=>{ await mydb('readwrite',st=>st.delete('map')); MYMAP=null; drawMyMap(); toast('Voltei para o mapa desenhado'); });
-  $('#mymapfile').addEventListener('change',e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; blob=f; img.src=URL.createObjectURL(f);
+  $('#mymapfile').addEventListener('change',async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; blob=f; img.src=URL.createObjectURL(f);
+    try{ await img.decode(); }catch(_){}
+    const W=img.naturalWidth, H=img.naturalHeight;
+    if(W>800 && Math.abs(W/H-3328/4864)<0.004){ // mapa completo de Leonida já alinhado: calibra sozinho
+      const cal={s:13312/W,x0:-10240,y0:10240}; await mydb('readwrite',st=>st.put({blob,w:W,h:H,cal},'map'));
+      MYMAP={url:img.src,w:W,h:H,cal}; drawMyMap(); MV=mFull(); mSetVB(); toast('Mapa aplicado e alinhado sozinho! 🗺️'); return; }
     const C=POI.filter(p=>p.c==='city-town'); sel.innerHTML=C.map((p,i)=>`<option value="${i}">${esc(p.n)}</option>`).join('');
     const pick=n=>{ const i=C.findIndex(p=>p.n===n); return {i:i<0?0:i,...C[i<0?0:i]}; };
     refs=[pick('Vice City'),pick('Port Gellhorn')]; step=0; A=null; dot.hidden=true; box.hidden=false; ask(); });
