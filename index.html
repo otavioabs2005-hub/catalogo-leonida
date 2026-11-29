@@ -304,7 +304,7 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
         <li>Os itens marcados com <b>história</b> ficam borrados para não dar spoiler. Toque para revelar.</li>
         <li>O mapinha de cada ficha mostra o ponto exato. Toque nele para abrir no mapa grande.</li>
       </ul>
-      <p class="sync">Fontes: lista, coleção e área de cada versão em <a href="https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/" target="_blank" rel="noopener">AllThings.How</a> (atualizado em 26/11/2026) e <a href="https://theclick.gg/" target="_blank" rel="noopener">theclick.gg</a>; dicas resumidas em português. Ponto no mapa e "local exato": <a href="https://gta6map.io/pt" target="_blank" rel="noopener">gta6map.io</a> (158 veículos e 103 armas com posição). As fotos são do modelo base (não há fotos livres das versões únicas); seus prints substituem.</p>
+      <p class="sync">Fontes: lista, coleção e área de cada versão em <a href="https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/" target="_blank" rel="noopener">AllThings.How</a> (atualizado em 26/11/2026) e <a href="https://theclick.gg/" target="_blank" rel="noopener">theclick.gg</a>; dicas resumidas em português. Ponto no mapa e "local exato": <a href="https://gta6map.io/pt" target="_blank" rel="noopener">gta6map.io</a> (156 veículos com ponto exato). Para os outros, o ponto de referência ou a região vem das dicas de local do <a href="https://alcasthq.com/gta-6-standout-vehicles/" target="_blank" rel="noopener">AlcastHQ</a>, posicionadas pelos locais do gta6map.io. As fotos são do modelo base (não há fotos livres das versões únicas); seus prints substituem.</p>
     </details>
   </section>
 
@@ -332,7 +332,7 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
         <li>Você carrega 2 armas curtas e 2 longas. A primeira loja é a Chuck's Tackle & Shot, em Key Lento (missão Gear Up). A loja libera mais armas conforme você compra.</li>
         <li>Na loja, o dinheiro do bolso vai até $999. Armas mais caras precisam do saldo no BuckMe.</li>
       </ul>
-      <p class="sync">Fontes: <a href="https://outputlag.com/guides/gta-6-weapons-keep-guns/" target="_blank" rel="noopener">Output Lag, guia de armas</a> e <a href="https://outputlag.com/guides/gta-6-unique-weapons-locations/" target="_blank" rel="noopener">guia de armas únicas</a> (conferidos no lançamento). Lista, fotos e arma real: <a href="https://gta.wiki/w/Weapons_in_GTA_VI" target="_blank" rel="noopener">GTA Wiki</a>. Locais e descrições das 103 armas únicas no mapa: <a href="https://gta6map.io/pt" target="_blank" rel="noopener">gta6map.io</a>.</p>
+      <p class="sync">Fontes: <a href="https://outputlag.com/guides/gta-6-weapons-keep-guns/" target="_blank" rel="noopener">Output Lag, guia de armas</a> e <a href="https://outputlag.com/guides/gta-6-unique-weapons-locations/" target="_blank" rel="noopener">guia de armas únicas</a> (conferidos no lançamento). Lista, fotos e arma real: <a href="https://gta.wiki/w/Weapons_in_GTA_VI" target="_blank" rel="noopener">GTA Wiki</a>. Locais e descrições das 103 armas únicas no mapa: <a href="https://gta6map.io/pt" target="_blank" rel="noopener">gta6map.io</a>. Lista completa das 129 variantes conhecidas conferida com o <a href="https://alcasthq.com/gta-6-weapons-list/" target="_blank" rel="noopener">AlcastHQ</a> (28/11/2026); 18 ainda não têm local descoberto por ninguém.</p>
     </details>
   </section>
 
@@ -382,7 +382,7 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
         <li>Alguns só aparecem no lugar depois que o Randy dá a dica (ex.: Infernus e Tempesta). O Thrax é o último e sai de Dalton Island de balsa.</li>
         <li>Prêmio final: o <b>Tempesta do Raul</b>, e o Pay 'n' Spray passa a registrar carros com rastreador avançado.</li>
       </ul>
-      <p class="sync">Fonte das regras: <a href="https://allthings.how/gta-6-randys-wish-list-car-locations/" target="_blank" rel="noopener">AllThings.How</a>. Locais: gta6map.io. O mapa mostra 9 dos 17 carros; os outros aparecem conforme as dicas do Randy.</p>
+      <p class="sync">Fonte das regras: <a href="https://allthings.how/gta-6-randys-wish-list-car-locations/" target="_blank" rel="noopener">AllThings.How</a>. Locais: gta6map.io e <a href="https://alcasthq.com/gta-6-randys-wish-list/" target="_blank" rel="noopener">AlcastHQ</a>. Agora estão os 17 carros da lista mais os 5 extras que o Randy pede depois (D10, Windsor Drop, Mamba GT, Cypher e Thrax). Os que dependem de um ponto comum ou de horário mostram um local de referência.</p>
       <h3 class="nome" style="font-size:22px;margin:14px 0 6px">Veículos para o Moses <span class="sync" id="ecm"></span></h3>
       <ul><li>O Moses registra carros sem rastreador a partir do Cap. 2 e pede veículos específicos. Ajudar no negócio dele rende uma versão única (o nome fica escondido para não dar spoiler).</li>
       <li>Use o app WAiNK para ver o valor do carro antes de levar.</li></ul>
@@ -506,7 +506,7 @@ function renderV(){
 const MB={x0:-9400,x1:3000,y0:-8500,y1:9400};
 const pctX=x=>(100*(x-MB.x0)/(MB.x1-MB.x0)).toFixed(2)+'%', pctY=y=>(100*(MB.y1-y)/(MB.y1-MB.y0)).toFixed(2)+'%';
 function mini(loc,ref){ return loc?`<button class="mini" data-goto-map="${esc(ref)}" style="--x:${pctX(loc[0])};--y:${pctY(loc[1])}" aria-label="Abrir no mapa"><i></i><span>abrir mapa</span></button>`:''; }
-function locBlock(loc,ref,mp,spoil,ap){ if(!loc&&!mp) return ''; if(ap) return `<div class="locrow">${mini(loc,ref).replace('abrir mapa','área aproximada')}<div class="exato"><b>Área aproximada</b>Ainda sem ponto exato nos mapas abertos. O ponto mostra o centro da área (${esc(ap)}). Use a dica acima e o menu Progresso do jogo.</div></div>`; return `<div class="locrow">${mini(loc,ref)||'<span></span>'}<div class="exato"><b>Local exato</b><span class="${spoil?'spoil':''}" data-reveal>${esc(mp||'Sem ponto no mapa ainda.')}</span></div></div>`; }
+function locBlock(loc,ref,mp,spoil,ap){ if(!loc&&!mp) return ''; if(ap) return `<div class="locrow">${mini(loc,ref).replace('abrir mapa','área aproximada')}<div class="exato"><b>Área aproximada</b>Ainda sem ponto exato nos mapas abertos. O ponto marca ${esc(ap)}, não o lugar exato. Chegando lá, use a dica acima, o WAiNK e o menu Progresso do jogo.</div></div>`; return `<div class="locrow">${mini(loc,ref)||'<span></span>'}<div class="exato"><b>Local exato</b><span class="${spoil?'spoil':''}" data-reveal>${esc(mp||'Sem ponto no mapa ainda.')}</span></div></div>`; }
 function makeMapBg(){
   try{ const W0=360, H0=Math.round(W0*(MB.y1-MB.y0)/(MB.x1-MB.x0)); const c=document.createElement('canvas'); c.width=W0; c.height=H0; const g=c.getContext('2d');
     g.fillStyle='rgba(255,61,154,.55)'; const sx=W0/(MB.x1-MB.x0), sz=Math.max(2,BGG*sx*1.6);
@@ -526,7 +526,7 @@ function ucard(u){
     <div class="pics one">${p}</div>
     <div class="body">
       <div class="onde"><b>O que é e onde fica</b><span class="${u.spoiler?'spoil':''}" data-reveal>${esc(u.como)}</span></div>
-      ${locBlock(u.loc||u.aloc,'u:'+u.k,u.mp,u.spoiler,!u.loc&&u.aloc?u.area:'')}
+      ${locBlock(u.loc||u.aloc,'u:'+u.k,u.mp,u.spoiler,!u.loc&&u.aloc?(u.rref?(u.rk==='ref'?'o local de referência ('+u.rref+')':'a região de '+u.rref):'o centro da área '+u.area):'')}
       ${u.perdivel?`<div class="nota"><b>Atenção:</b> ${esc(u.perdivel)}</div>`:''}
       ${u.val?`<div class="sync">Valor anotado: ${u.val.venda?'vende por '+money(u.val.venda):''}${u.val.registro?'registro '+money(u.val.registro):''} (${esc(u.val.fonte)})</div>`:''}
       ${b?`<div class="sync">Modelo base: <button class="linkbtn" data-goto-v="${b.id}">${esc(fullName(b))}</button>${b.real?' · real: '+esc(b.real):''}</div>`:''}
@@ -536,17 +536,17 @@ function ucard(u){
 const WU=()=>W.flatMap(w=>w.unicas.map((x,i)=>({w,x,i,key:w.k+':'+i})));
 function wucard(o){
   const {w,x,key}=o, have=S.w.has(key), pk='w:'+w.k, badges=[];
-  if(have) badges.push('<span class="b own">Tenho</span>'); if(x.perdivel) badges.push('<span class="b warn">Perdível</span>'); if(x.edicao) badges.push('<span class="b">Edição</span>'); if(x.aleatorio) badges.push('<span class="b">Evento aleatório</span>');
+  if(have) badges.push('<span class="b own">Tenho</span>'); if(x.perdivel) badges.push('<span class="b warn">Perdível</span>'); if(x.edicao) badges.push('<span class="b">Edição</span>'); if(x.aleatorio) badges.push('<span class="b">Evento aleatório</span>'); if(x.nf) badges.push('<span class="b warn">Local não descoberto</span>');
   const p=printPic(pk,'Seu print')||`<div class="pic contain"><span class="lab">Arma base</span>${w.img?`<img data-k="${esc(w.img)}" alt="${esc(w.nome)}">`:'<div class="none">Sem foto da arma base</div>'}</div>`;
   return `<article class="card${have?' own':''}"><div class="head"><div><div class="fab">${esc(w.cat)} · base: ${esc(w.nome)}</div><h2 class="nome ${x.spoiler?'spoil':''}" data-reveal>${esc(x.n)}</h2></div><div class="badges">${badges.join('')}</div></div>
     <div class="pics one">${p}</div><div class="body">
     ${x.mp&&x.mp===x.t?'':`<div class="onde"><b>Como conseguir${x.cap?' · '+esc(x.cap):''}</b><span class="${x.spoiler?'spoil':''}" data-reveal>${esc(x.t)}</span></div>`}
-    ${locBlock(x.loc,'w:'+key,x.mp,x.spoiler)}
+    ${locBlock(x.loc||x.aloc,'w:'+key,x.mp,x.spoiler,!x.loc&&x.aloc?'a região de '+x.rref:'')}
     <div class="btns"><button class="own-btn" data-ownw="${esc(key)}" aria-pressed="${have}">${have?'✓ Tenho':'Marcar que tenho'}</button><button class="ghost" data-prints="${pk}" data-title="${esc(w.nome)}">Prints</button></div></div></article>`;
 }
 function renderUW(){
   const q=$('#uq').value.trim().toLowerCase(), fl=F.u, all=WU();
-  const base=all.filter(o=>{ const h=S.w.has(o.key); if(fl==='tenho'&&!h) return false; if(fl==='faltam'&&h) return false; if(fl==='perdivel'&&!o.x.perdivel) return false; if(fl==='edicao'&&!o.x.edicao) return false; if(fl==='mapa'&&!o.x.loc) return false;
+  const base=all.filter(o=>{ const h=S.w.has(o.key); if(fl==='tenho'&&!h) return false; if(fl==='faltam'&&h) return false; if(fl==='perdivel'&&!o.x.perdivel) return false; if(fl==='edicao'&&!o.x.edicao) return false; if(fl==='mapa'&&!o.x.loc) return false; if(fl==='semponto'&&o.x.loc) return false;
     if(q){ const t=(o.x.n+' '+o.w.nome+' '+o.w.cat+' '+(o.x.t||'')+' '+(o.x.mp||'')).toLowerCase(); if(!q.split(/\s+/).every(z=>t.includes(z))) return false;} return true;});
   const cats=[...new Set(all.map(o=>o.w.cat))];
   const tile=(c,L)=>{const got=L.filter(o=>S.w.has(o.key)).length; return `<button class="pg" data-cat="${esc(c)}" aria-pressed="${UCAT===c}"><b>${esc(c||'Todas')}</b><div class="sync">${got} de ${L.length}</div><div class="meter"><i style="width:${L.length?100*got/L.length:0}%"></i></div></button>`;};
@@ -622,8 +622,8 @@ const ML={u:true,w:true,e:true,s:false,falta:false}; let MSEL='', MV=null, MITEM
 const SVGNS='http://www.w3.org/2000/svg';
 function mItems(){
   const L=[];
-  U.forEach(u=>{ const lc=u.loc||u.aloc; if(lc) L.push({t:'u',ap:!u.loc,tp:vtp(u.base),ref:'u:'+u.k,n:u.n+(u.loc?'':' (área aproximada)'),x:lc[0],y:lc[1],got:S.u.has(u.k),sp:u.spoiler}); });
-  W.forEach(w=>w.unicas.forEach((x,i)=>{ if(x.loc) L.push({t:'w',ref:'w:'+w.k+':'+i,n:x.n,x:x.loc[0],y:x.loc[1],got:S.w.has(w.k+':'+i),sp:x.spoiler}); }));
+  U.forEach(u=>{ const lc=u.loc||u.aloc; if(lc) L.push({t:'u',ap:!u.loc,tp:vtp(u.base),ref:'u:'+u.k,n:u.n+(u.loc?'':' (aproximado)'),x:lc[0],y:lc[1],got:S.u.has(u.k),sp:u.spoiler}); });
+  W.forEach(w=>w.unicas.forEach((x,i)=>{ const lc=x.loc||x.aloc; if(lc) L.push({t:'w',ap:!x.loc,ref:'w:'+w.k+':'+i,n:x.n+(x.loc?'':' (aproximado)'),x:lc[0],y:lc[1],got:S.w.has(w.k+':'+i),sp:x.spoiler}); }));
   E.forEach(e=>L.push({t:'e',tp:vtp(e.v),ref:'e:'+e.id,n:e.n+(e.who==='randy'?' (Randy)':' (Moses)'),x:e.loc[0],y:e.loc[1],got:S.e.has(e.id)}));
   POI.filter(p=>p.c!=='city-town').forEach((p,i)=>L.push({t:'s',ref:'s:'+i,n:p.n+' · '+(POIN[p.c]||''),x:p.x,y:p.y,got:false}));
   return L;
