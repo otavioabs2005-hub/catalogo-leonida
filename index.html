@@ -696,12 +696,13 @@ const mydb=(mode,fn)=>MYDB.then(db=>db&&new Promise(ok=>{ const t=db.transaction
 let MYMAP=null; // {url,w,h,cal:{x0,y0,s}}
 function drawMyMap(){ const bg=$('#mbg'); if(!bg) return; if(MYMAP&&MYMAP.cal&&TAB!=='m'){ bg.innerHTML=''; } else if(MYMAP&&MYMAP.cal){ const c=MYMAP.cal; bg.innerHTML=`<image href="${MYMAP.url}" x="${c.x0}" y="${-c.y0}" width="${MYMAP.w*c.s}" height="${MYMAP.h*c.s}" preserveAspectRatio="none"/>`; } else { bg.innerHTML=''; mDrawBase(); } $('#mymapdel').hidden=!MYMAP; $('#mymapbtn').textContent=MYMAP?'🗺️ Trocar print do mapa':'🗺️ Usar print do mapa do jogo'; }
 const MYMAX=4.2e6;
+let MYCRASH=false; try{ MYCRASH=localStorage.getItem('leonida-boot')==='1'; localStorage.setItem('leonida-boot','1'); setTimeout(()=>{ try{localStorage.removeItem('leonida-boot')}catch(e){} },4000); }catch(e){}
 async function shrinkMap(blob,W,H){ if(W*H<=MYMAX) return {blob,w:W,h:H};
   const f=Math.sqrt(MYMAX/(W*H)), w=Math.round(W*f), h=Math.round(H*f);
   const url=URL.createObjectURL(blob); const im=new Image(); im.src=url; try{ await im.decode(); }catch(e){}
   const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(im,0,0,w,h); URL.revokeObjectURL(url); im.src='';
   const nb=await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.85)); c.width=c.height=1; return {blob:nb||blob,w:nb?w:W,h:nb?h:H}; }
-async function loadMyMap(){ try{ const rec=await mydb('readonly',st=>st.get('map')); if(rec&&rec.blob&&rec.cal){ if(rec.w*rec.h>MYMAX){ const r=await shrinkMap(rec.blob,rec.w,rec.h); if(r.w!==rec.w){ rec.cal={...rec.cal,s:rec.cal.s*rec.w/r.w}; rec.blob=r.blob; rec.w=r.w; rec.h=r.h; await mydb('readwrite',st=>st.put(rec,'map')); } } MYMAP={url:URL.createObjectURL(rec.blob),w:rec.w,h:rec.h,cal:rec.cal}; drawMyMap(); } }catch(e){} }
+async function loadMyMap(){ try{ const rec=await mydb('readonly',st=>st.get('map')); if(rec&&rec.blob&&rec.cal){ if(rec.w*rec.h>MYMAX||MYCRASH){ await mydb('readwrite',st=>st.delete('map')); setTimeout(()=>toast('O mapa do jogo era pesado demais e foi removido. Escolha o arquivo leve de novo na aba Mapa.'),1500); return; } MYMAP={url:URL.createObjectURL(rec.blob),w:rec.w,h:rec.h,cal:rec.cal}; drawMyMap(); } }catch(e){} }
 (function calibration(){
   const box=$('#calib'), img=$('#calibimg'), dot=$('#cdot'), sel=$('#calibsel'); let blob=null, step=0, A=null, refs=[];
   function ask(){ const r=refs[step]; $('#calibmsg').textContent=`Passo ${step+1} de 2: toque no seu print em cima de ${r.n.toUpperCase()}.`; sel.value=String(r.i); }
