@@ -694,8 +694,14 @@ function makeLand(LP){
 const MYDB=new Promise(ok=>{ try{ const r=indexedDB.open('leonida-map',1); r.onupgradeneeded=()=>r.result.createObjectStore('m'); r.onsuccess=()=>ok(r.result); r.onerror=()=>ok(null); }catch(e){ ok(null); } });
 const mydb=(mode,fn)=>MYDB.then(db=>db&&new Promise(ok=>{ const t=db.transaction('m',mode); const r=fn(t.objectStore('m')); t.oncomplete=()=>ok(r&&r.result); t.onerror=()=>ok(null); }));
 let MYMAP=null; // {url,w,h,cal:{x0,y0,s}}
-function drawMyMap(){ const bg=$('#mbg'); if(!bg) return; if(MYMAP&&MYMAP.cal){ const c=MYMAP.cal; bg.innerHTML=`<image href="${MYMAP.url}" x="${c.x0}" y="${-c.y0}" width="${MYMAP.w*c.s}" height="${MYMAP.h*c.s}" preserveAspectRatio="none"/>`; } else { bg.innerHTML=''; mDrawBase(); } $('#mymapdel').hidden=!MYMAP; $('#mymapbtn').textContent=MYMAP?'🗺️ Trocar print do mapa':'🗺️ Usar print do mapa do jogo'; }
-async function loadMyMap(){ try{ const rec=await mydb('readonly',st=>st.get('map')); if(rec&&rec.blob&&rec.cal){ MYMAP={url:URL.createObjectURL(rec.blob),w:rec.w,h:rec.h,cal:rec.cal}; drawMyMap(); } }catch(e){} }
+function drawMyMap(){ const bg=$('#mbg'); if(!bg) return; if(MYMAP&&MYMAP.cal&&TAB!=='m'){ bg.innerHTML=''; } else if(MYMAP&&MYMAP.cal){ const c=MYMAP.cal; bg.innerHTML=`<image href="${MYMAP.url}" x="${c.x0}" y="${-c.y0}" width="${MYMAP.w*c.s}" height="${MYMAP.h*c.s}" preserveAspectRatio="none"/>`; } else { bg.innerHTML=''; mDrawBase(); } $('#mymapdel').hidden=!MYMAP; $('#mymapbtn').textContent=MYMAP?'🗺️ Trocar print do mapa':'🗺️ Usar print do mapa do jogo'; }
+const MYMAX=4.2e6;
+async function shrinkMap(blob,W,H){ if(W*H<=MYMAX) return {blob,w:W,h:H};
+  const f=Math.sqrt(MYMAX/(W*H)), w=Math.round(W*f), h=Math.round(H*f);
+  const url=URL.createObjectURL(blob); const im=new Image(); im.src=url; try{ await im.decode(); }catch(e){}
+  const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(im,0,0,w,h); URL.revokeObjectURL(url); im.src='';
+  const nb=await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.85)); c.width=c.height=1; return {blob:nb||blob,w:nb?w:W,h:nb?h:H}; }
+async function loadMyMap(){ try{ const rec=await mydb('readonly',st=>st.get('map')); if(rec&&rec.blob&&rec.cal){ if(rec.w*rec.h>MYMAX){ const r=await shrinkMap(rec.blob,rec.w,rec.h); if(r.w!==rec.w){ rec.cal={...rec.cal,s:rec.cal.s*rec.w/r.w}; rec.blob=r.blob; rec.w=r.w; rec.h=r.h; await mydb('readwrite',st=>st.put(rec,'map')); } } MYMAP={url:URL.createObjectURL(rec.blob),w:rec.w,h:rec.h,cal:rec.cal}; drawMyMap(); } }catch(e){} }
 (function calibration(){
   const box=$('#calib'), img=$('#calibimg'), dot=$('#cdot'), sel=$('#calibsel'); let blob=null, step=0, A=null, refs=[];
   function ask(){ const r=refs[step]; $('#calibmsg').textContent=`Passo ${step+1} de 2: toque no seu print em cima de ${r.n.toUpperCase()}.`; sel.value=String(r.i); }
@@ -705,8 +711,8 @@ async function loadMyMap(){ try{ const rec=await mydb('readonly',st=>st.get('map
     try{ await img.decode(); }catch(_){}
     const W=img.naturalWidth, H=img.naturalHeight;
     if(W>800 && Math.abs(W/H-3328/4864)<0.004){ // mapa completo de Leonida já alinhado: calibra sozinho
-      const cal={s:13312/W,x0:-10240,y0:10240}; await mydb('readwrite',st=>st.put({blob,w:W,h:H,cal},'map'));
-      MYMAP={url:img.src,w:W,h:H,cal}; drawMyMap(); MV=mFull(); mSetVB(); toast('Mapa aplicado e alinhado sozinho! 🗺️'); return; }
+      const r=await shrinkMap(blob,W,H); const cal={s:13312/r.w,x0:-10240,y0:10240}; await mydb('readwrite',st=>st.put({blob:r.blob,w:r.w,h:r.h,cal},'map'));
+      img.src=''; MYMAP={url:URL.createObjectURL(r.blob),w:r.w,h:r.h,cal}; drawMyMap(); MV=mFull(); mSetVB(); toast('Mapa aplicado e alinhado sozinho! 🗺️'); return; }
     const C=POI.filter(p=>p.c==='city-town'); sel.innerHTML=C.map((p,i)=>`<option value="${i}">${esc(p.n)}</option>`).join('');
     const pick=n=>{ const i=C.findIndex(p=>p.n===n); return {i:i<0?0:i,...C[i<0?0:i]}; };
     refs=[pick('Vice City'),pick('Port Gellhorn')]; step=0; A=null; dot.hidden=true; box.hidden=false; ask(); });
@@ -716,9 +722,9 @@ async function loadMyMap(){ try{ const rec=await mydb('readonly',st=>st.get('map
     dot.hidden=false; dot.style.left=(e.clientX-r.left)+'px'; dot.style.top=(e.clientY-r.top+img.offsetTop)+'px';
     if(step===0){ A={px,py,g:refs[0]}; step=1; if(refs[1].n===refs[0].n){ const C=POI.filter(p=>p.c==='city-town'); const o=C.find(p=>p.n!==refs[0].n); refs[1]={i:C.indexOf(o),...o}; } ask(); return; }
     const B={px,py,g:refs[1]}; const dg=Math.hypot(B.g.x-A.g.x,B.g.y-A.g.y), dp=Math.hypot(B.px-A.px,B.py-A.py); if(dp<5){ toast('Toque em dois lugares diferentes'); return; }
-    const sc=dg/dp; const cal={s:sc,x0:A.g.x-A.px*sc,y0:A.g.y+A.py*sc};
-    await mydb('readwrite',st=>st.put({blob,w:img.naturalWidth,h:img.naturalHeight,cal},'map'));
-    MYMAP={url:img.src,w:img.naturalWidth,h:img.naturalHeight,cal}; box.hidden=true; drawMyMap(); MV=mFull(); mSetVB(); toast('Mapa do jogo aplicado! 🗺️'); });
+    const sc0=dg/dp; const rr=await shrinkMap(blob,img.naturalWidth,img.naturalHeight); const sc=sc0*img.naturalWidth/rr.w; const cal={s:sc,x0:A.g.x-A.px*sc0,y0:A.g.y+A.py*sc0};
+    await mydb('readwrite',st=>st.put({blob:rr.blob,w:rr.w,h:rr.h,cal},'map'));
+    img.src=''; MYMAP={url:URL.createObjectURL(rr.blob),w:rr.w,h:rr.h,cal}; box.hidden=true; drawMyMap(); MV=mFull(); mSetVB(); toast('Mapa do jogo aplicado! 🗺️'); });
 })();
 function makeMapBg(){ if(window.LPD) return makeLand(LPD);
   try{ const W0=360, H0=Math.round(W0*(MB.y1-MB.y0)/(MB.x1-MB.x0)); const c=document.createElement('canvas'); c.width=W0; c.height=H0; const g=c.getContext('2d');
@@ -987,7 +993,7 @@ function renderP(){
 $('#pchips').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F.p=b.dataset.f; $$('#pchips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderP();});
 const R={v:renderV,u:renderU,w:renderW,d:renderD,m:renderM,e:renderE,r:renderR,o:renderO,p:renderP};
 function render(){ stats(); R[TAB](); }
-function setTab(t){ TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['v','u','w','d','m','e','r','o','p'].forEach(x=>$('#t-'+x).hidden=x!==t); if(t==='d') dList(); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
+function setTab(t){ if(TAB==='m'&&t!=='m'&&MYMAP){ const bg=$('#mbg'); if(bg) bg.innerHTML=''; } TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['v','u','w','d','m','e','r','o','p'].forEach(x=>$('#t-'+x).hidden=x!==t); if(t==='d') dList(); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setTab(b.dataset.t);});
 function chips(id,k){ $(id).addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F[k]=b.dataset.f; $$(id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();}); }
 chips('#vchips','v'); chips('#uchips','u'); chips('#wchips','w'); chips('#echips','e');
