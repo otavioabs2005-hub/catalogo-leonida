@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
+<script>try{if(localStorage.getItem('leonida-dim')==='1'){document.documentElement.dataset.theme='dark';document.documentElement.dataset.dim='1'}}catch(e){}</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>GTA 6 Guide</title>
 <meta name="apple-mobile-web-app-title" content="GTA 6 Guide">
@@ -414,6 +415,91 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 .ps small,.pc small{font-size:12px;opacity:.7;line-height:1.35}.pc.done{border-color:#2e9e5b}.pc.done .pl span{color:#2e9e5b;opacity:1}
 /* desempenho: só desenha o que está na tela */
 .grid>article{content-visibility:auto;contain-intrinsic-size:auto 560px}.grid.small>article{contain-intrinsic-size:auto 300px}.ugal>.ut{content-visibility:auto;contain-intrinsic-size:auto 220px}
+/* ===== v11: Agora, navegação de baixo, busca única, pouco brilho ===== */
+.hsearch{position:relative;margin:14px 0 0}
+.hsearch svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.hsearch input{width:100%;font:inherit;font-size:16px;padding:13px 14px 13px 44px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.hsearch input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--glow)}
+.gres{margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gres h4{margin:0;padding:10px 14px 4px;font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.gres button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;padding:9px 14px;cursor:pointer;min-height:52px}
+.gres button:hover,.gres button:focus-visible{background:var(--chip)}
+.gres img,.gres .gi{width:56px;height:36px;object-fit:cover;border-radius:6px;background:var(--chip);flex:none;display:grid;place-items:center;font-size:18px}
+.gres span{min-width:0}.gres b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gres small{color:var(--muted)}
+.gres .none{padding:14px;color:var(--muted)}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:14px}
+.hc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.hc h3{margin:0 0 6px;font:700 20px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.03em}
+.hc p{margin:4px 0}.hc .row{margin-top:10px}
+.hc.warn{border:2px solid #ffb15c;background:var(--warn-bg)}
+.hc.ok{border-color:#2bb673}
+.hc.hero{background:linear-gradient(135deg,rgba(255,61,154,.16),rgba(138,77,255,.14) 60%,rgba(45,226,255,.12));border-color:transparent;position:relative;overflow:hidden}
+.hc .big{font:700 44px/1 var(--f-display);letter-spacing:.01em}
+.hc .big small{font-size:18px;color:var(--muted);margin-left:6px}
+.ring{--p:0;width:86px;height:86px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--chip) 0);position:relative}
+.ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--panel)}
+.ring b{position:relative;z-index:1;font:700 22px var(--f-display)}
+.hrow{display:flex;gap:14px;align-items:center}
+.hm{display:grid;gap:8px;margin-top:10px}.hm div{font-size:13px}.hm span{float:right;color:var(--muted);font-family:var(--f-mono);font-size:12px}
+.hl{list-style:none;margin:6px 0 0;padding:0}.hl li{padding:6px 0;border-top:1px solid var(--line);font-size:13.5px}.hl li:first-child{border-top:0}
+.recs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}
+.recs button{flex:none;width:132px;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;cursor:pointer;color:var(--ink);font:inherit;text-align:left}
+.recs img{display:block;width:100%;height:78px;object-fit:cover;background:#0c0616}
+.recs span{display:block;padding:6px 8px;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog2{height:8px;border-radius:4px;background:var(--chip);overflow:hidden;margin-top:8px}.prog2 i{display:block;height:100%;background:var(--sun)}
+.mnav{margin-top:8px;gap:8px}
+@media (min-width:1000px){.hc.hero{grid-column:span 2}}
+#dimtop[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+/* linha do tempo */
+#ptl{margin-top:22px}
+.tl{position:relative;margin:8px 0 0;padding-left:22px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--sun);border-radius:2px;opacity:.6}
+.tld{position:relative;margin:0 0 14px}
+.tld::before{content:"";position:absolute;left:-21px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--bg)}
+.tld h5{margin:0;font:700 15px var(--f-display);text-transform:uppercase;letter-spacing:.04em}.tld h5 small{color:var(--muted);font:500 12px var(--f-body);text-transform:none;letter-spacing:0;margin-left:6px}
+.tld ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tld li{font-size:12.5px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.tld li i{font-style:normal;color:var(--muted);margin-right:4px}
+/* capítulo */
+#capdlg{padding:0;max-width:min(520px,calc(100vw - 24px));border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink)}
+#capdlg .ux{display:flex;justify-content:flex-end;padding:8px}#capbody{padding:0 18px 18px}
+#capbody h3{margin:0 0 6px;font:700 24px var(--f-display);text-transform:uppercase}
+#capbody ul{padding-left:18px;margin:6px 0}#capbody li{margin:4px 0}
+.capstep{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+/* navegação de baixo (celular) */
+.bnav{display:none}
+@media (max-width:720px){
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;
+    padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));
+    background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--muted);font:600 11px var(--f-body);padding:6px 0 4px;cursor:pointer;border-radius:12px;min-height:52px;-webkit-tap-highlight-color:transparent}
+  .bnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .bnav button[aria-current="page"]{color:var(--accent)}
+  .bnav button[aria-current="page"] svg{filter:drop-shadow(0 0 6px var(--glow))}
+  .bnav button[aria-current="page"]::after{content:"";width:18px;height:3px;border-radius:2px;background:var(--sun);margin-top:1px}
+  body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  #totop{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .cmpbar{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+  nav.tabs,.lede,#replay,#dimtop,.bkrow{display:none!important}
+  header.top{padding-block:14px 8px;gap:8px}
+  header.top h1{font-size:34px}
+  .stats{gap:14px}
+}
+.sheet{padding:0;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);width:min(560px,calc(100vw - 16px));max-width:none}
+@media (max-width:720px){.sheet{margin:auto auto 0;border-radius:20px 20px 0 0;width:100vw;padding-bottom:env(safe-area-inset-bottom,0px)}}
+.sheet .ux{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 4px}.sheet .ux b{font-size:22px}
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:8px 14px}
+.mgrid button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--ink);font:inherit;font-size:20px;cursor:pointer;min-height:76px}
+.mgrid b{font-size:14px}.mgrid small{font-size:11.5px;color:var(--muted)}
+.mopts{display:flex;flex-direction:column;gap:8px;padding:6px 14px 16px}.mopts .ghost{text-align:left;padding:11px 12px;font-size:14px;border-radius:10px}
+#dimbtn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+/* pouco brilho */
+:root[data-dim]{--bg:#030106;--panel:#08040d;--ink:#a99db4;--muted:#6d6177;--line:#1a1124;--accent:#9c2d66;--accent-ink:#e8dbe3;--teal:#1b7f91;--warn:#a4733c;--warn-bg:#140c06;--chip:#100917;--glow:rgba(156,45,102,.18);--sky:linear-gradient(#030106,#030106);--sun:linear-gradient(90deg,#8a4a24,#8c2557 45%,#4d2c8a)}
+:root[data-dim] img,:root[data-dim] .mapwrap svg{filter:brightness(.7) saturate(.85)}
+:root[data-dim] #fx{display:none}
+:root[data-dim] *,:root[data-dim] *::before,:root[data-dim] *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}:root[data-dim] .card.rv{opacity:1;transform:none}
+:root[data-dim] h1 span{color:#8c2557;-webkit-text-fill-color:#8c2557;background:none}
 </style>
 
 </head><body>
@@ -452,11 +538,12 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
       <h1>GTA 6 <span>Guide</span></h1>
       <p class="lede">Todos os veículos e armas do GTA VI com o modelo real ao lado, as versões únicas de carros e armas marcadas no mapa, e as encomendas do Randy e do Moses. O que você marca fica salvo.</p>
     </div>
-    <div><div class="stats" id="stats"></div><button class="pkbar" id="pkbar" hidden></button><button class="replay" id="replay">▶ Ver a abertura</button></div>
+    <div><div class="stats" id="stats"></div><button class="pkbar" id="pkbar" hidden></button><button class="replay" id="replay">▶ Ver a abertura</button> <button class="replay" id="dimtop" aria-pressed="false">🌙 Pouco brilho</button></div>
   </header>
 
   <nav class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-t="v" aria-selected="true">Veículos</button>
+    <button role="tab" data-t="h" aria-selected="false">Agora</button>
+    <button role="tab" data-t="v" aria-selected="false">Veículos</button>
     <button role="tab" data-t="u" aria-selected="false">Versões únicas</button>
     <button role="tab" data-t="w" aria-selected="false">Armas</button>
     <button role="tab" data-t="d" aria-selected="false">Duelo</button>
@@ -467,7 +554,14 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
     <button role="tab" data-t="r" aria-selected="false">Investimento</button>
   </nav>
   <p class="sync" id="sync"></p>
-  <div class="row" style="margin:4px 0 0"><button class="ghost" id="bexp">Exportar backup</button><label class="ghost">Importar backup<input type="file" id="bimp" accept="application/json" hidden></label><span class="sync">Este app salva no aparelho. Exporte o backup para passar para outro aparelho.</span></div>
+  <div class="row bkrow" style="margin:4px 0 0"><button class="ghost" id="bexp">Exportar backup</button><label class="ghost">Importar backup<input type="file" id="bimp" accept="application/json" hidden></label><span class="sync">Este app salva no aparelho. Exporte o backup para passar para outro aparelho.</span></div>
+
+  <!-- AGORA -->
+  <section id="t-h" hidden>
+    <div class="hsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="gq" placeholder="Buscar carro, arma, música, lugar…" aria-label="Buscar em tudo" autocomplete="off"></div>
+    <div id="gres" class="gres" hidden></div>
+    <div id="hbody" class="hgrid"></div>
+  </section>
 
   <!-- VEÍCULOS -->
   <section id="t-v">
@@ -639,6 +733,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
     <div class="psum" id="psum"></div>
     <div class="row" id="pchips" style="margin-top:12px"><button class="chip" data-f="todos" aria-pressed="true">Todos</button><button class="chip" data-f="faltam" aria-pressed="false">Faltam</button><button class="chip" data-f="feitos" aria-pressed="false">Conquistados</button></div>
     <main class="grid small" id="pgrid"></main>
+    <div id="ptl"></div>
     <p class="sync">Lista e dicas: seu Diário de Bordo no Notion (PowerPyx e GTABase). Só os 26 troféus visíveis aparecem aqui; os 28 ocultos são da história e ficam escondidos para não dar spoiler.</p>
   </section>
 
@@ -672,6 +767,33 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
   </footer>
 </div>
 
+<nav class="bnav" id="bnav" aria-label="Navegação">
+  <button data-t="h"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span>Agora</span></button>
+  <button data-t="v"><svg viewBox="0 0 24 24"><path d="M3 16v-3.5l2.2-5h13.6l2.2 5V16z"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg><span>Veículos</span></button>
+  <button data-t="m"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Mapa</span></button>
+  <button data-t="p"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3M8 20h8"/></svg><span>Platina</span></button>
+  <button data-t="mais" id="bmais"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Mais</span></button>
+</nav>
+<dialog id="maisdlg" class="sheet" aria-label="Mais opções">
+  <div class="ux"><b class="nome">Mais</b><button class="ghost" id="maisclose">Fechar ✕</button></div>
+  <div class="mgrid">
+    <button data-go="v:garagem">🚗<b>Meus carros</b><small>Os que você tem</small></button>
+    <button data-go="u">⭐<b>Versões únicas</b><small>Achados e o que falta</small></button>
+    <button data-go="w">🔫<b>Armas</b><small>Com a arma real</small></button>
+    <button data-go="e">📦<b>Encomendas</b><small>Randy e Moses</small></button>
+    <button data-go="d">⚔️<b>Duelo</b><small>Comparar dois</small></button>
+    <button data-go="o">📻<b>Rádios</b><small>Músicas e favoritas</small></button>
+    <button data-go="r">💰<b>Investimento</b><small>O que mais rende</small></button>
+    <button data-go="tl">🗓️<b>Linha do tempo</b><small>O que você fez em cada dia</small></button>
+  </div>
+  <div class="mopts">
+    <button class="ghost" id="dimbtn" aria-pressed="false">🌙 Pouco brilho (ao lado da TV)</button>
+    <button class="ghost" id="mbk">💾 Salvar backup agora</button>
+    <label class="ghost">📂 Importar backup<input type="file" id="bimp2" accept="application/json" hidden></label>
+    <button class="ghost" id="mreplay">▶ Ver a abertura</button>
+  </div>
+</dialog>
+<dialog id="capdlg" aria-label="Capítulo"><div class="ux"><button class="ghost" id="capclose">Fechar ✕</button></div><div id="capbody"></div></dialog>
 <dialog id="vit" aria-label="Vitrine">
   <div class="stage"><span class="lab" id="vlab"></span><img id="vimg" alt=""><button class="nav p" id="vprev" aria-label="Anterior">‹</button><button class="nav n" id="vnext" aria-label="Próximo">›</button>
     <div class="ctl"><button id="vswap">↻ Jogo / real</button><button id="vfs">Tela cheia</button><button id="vclose" aria-label="Fechar">Fechar ✕</button></div></div>
@@ -687,7 +809,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 
 <script>
 const VAR={police:'Polícia',taxi:'Táxi',lifeguard:'Salva-vidas','monster truck':'Monster truck','ambulância aérea':'Ambulância aérea',civil:'Civil'};
-let CTY={},LASTV=[],V=[],U=[],W=[],IDX={},UBY={},TAB='v';
+let VTOK=0, CTY={},LASTV=[],V=[],U=[],W=[],IDX={},UBY={},TAB='v';
 const S={v:new Set(),u:new Set(),w:new Set(),e:new Set(),t:new Set(),i:new Set(),pk:new Set()}; let VAL={}, PR={}, MY={};
 const GB=s=>'https://www.gtabase.com/gta-6/vehicles/'+encodeURIComponent(s);
 const intBtn=(k,cls)=>{ const on=S.i.has(k); return `<button class="${cls===undefined?'ghost':cls} int-btn" data-int="${esc(k)}" aria-pressed="${on}" title="Salvar na lista Quero">${on?'⭐ Na lista':'☆ Quero'}</button>`; };
@@ -775,7 +897,10 @@ function renderV(){ tipoCounts();
   const pr=c=>{const i=PRI.indexOf(c);return i<0?99:i};
   L.sort((a,b)=>o==='dest'?(pr(a.classe)-pr(b.classe)||b.unicas.length-a.unicas.length||!!a.variante-!!b.variante||a.nome.localeCompare(b.nome)):o==='ano'?((a.ano||'9999').localeCompare(b.ano||'9999')||a.nome.localeCompare(b.nome)):o==='fab'?(a.fab.localeCompare(b.fab)||a.nome.localeCompare(b.nome)):o==='unicas'?(b.unicas.length-a.unicas.length||a.nome.localeCompare(b.nome)):a.nome.localeCompare(b.nome));
   LASTV=L; $('#vcount').textContent=`${L.length} de ${V.length}`;
-  const g=$('#vgrid'); g.innerHTML=L.length?L.map(vcard).join(''):'<p class="empty">Nada com esses filtros.</p>'; watchImgs(g);
+  const g=$('#vgrid'), tok=++VTOK; if(!L.length){ g.innerHTML='<p class="empty">Nada com esses filtros.</p>'; return; }
+  const n0=Math.max(24,g.children.length); g.innerHTML=L.slice(0,n0).map(vcard).join(''); watchImgs(g);
+  let i=n0; const more=()=>{ if(tok!==VTOK||i>=L.length) return; const h=L.slice(i,i+48).map(vcard).join(''); i+=48; g.insertAdjacentHTML('beforeend',h); watchImgs(g); (window.requestIdleCallback||setTimeout)(more,{timeout:200}); };
+  (window.requestIdleCallback||setTimeout)(more,{timeout:200});
 }
 
 /* ---------- versões únicas ---------- */
@@ -916,7 +1041,7 @@ function utile(u){
   const img=ik&&safeUrl(ik.url)?`<img class="on" src="${esc(safeUrl(ik.url))}" alt="">`:(k?`<img data-k="${esc(k)}" alt="" decoding="async">`:'');
   return `<div class="ut${have?' got':''}${u.spoiler?' spoil-t':''}" role="button" tabindex="0" data-uopen="${esc(u.k)}" aria-label="${esc(nm)}">${img}<span class="tg">${tg.join('')}</span><button class="ck" data-own="u" data-id="${esc(u.k)}" aria-pressed="${have}" aria-label="${have?'Desmarcar':'Marcar que achei'}">${have?'✓':''}</button><span class="cap"><b>${esc(nm)}</b><small>${esc([u.area,b&&b.nome].filter(Boolean).join(' · '))}</small></span></div>`;
 }
-let UOPEN=''; function uOpen(k){ const u=UBY[k]; if(!u) return; UOPEN=k; $('#ubody').innerHTML=ucard(u); watchImgs($('#ubody')); if(!$('#udlg').open) $('#udlg').showModal(); }
+let UOPEN=''; function uOpen(k){ const u=UBY[k]; if(!u) return; if(UOPEN!==k&&window.recPush&&!u.spoiler) recPush('u',k); UOPEN=k; $('#ubody').innerHTML=ucard(u); watchImgs($('#ubody')); if(!$('#udlg').open) $('#udlg').showModal(); }
 $('#uclose').addEventListener('click',()=>$('#udlg').close());
 $('#udlg').addEventListener('close',()=>{ UOPEN=''; });
 $('#udlg').addEventListener('click',e=>{ if(e.target===$('#udlg')) $('#udlg').close(); });
@@ -1036,7 +1161,7 @@ function mInfo(ref){
   else if(t==='w'){ const w=W.find(x=>x.k===a); const x=w&&w.unicas[+b]; if(x) html=wucard({w,x,i:+b,key:a+':'+b}); }
   else if(t==='e'){ const e=E.find(x=>x.id===a); if(e) html=ecard(e); }
   else if(t==='s'){ const p=POI.filter(p=>p.c!=='city-town')[+a]; if(p) html=`<article class="card"><div class="head"><div><div class="fab">${esc(POIN[p.c]||'')}</div><h2 class="nome">${esc(p.n)}</h2></div></div><div class="body"><div class="onde"><b>O que tem aqui</b>${esc(p.t||'Sem descrição.')}</div></div></article>`; }
-  if(html&&t!=='s'){ const lab={u:'Únicas',w:'Armas',e:'Encomendas'}[t]; html+=`<button class="ghost mopen" data-open-tab="${esc(ref)}">Abrir na aba ${lab} ↗</button>`; }
+  if(html&&t!=='s'){ const lab={u:'Únicas',w:'Armas',e:'Encomendas'}[t]; html+=`<div class="row mnav"><button class="own-btn" data-mnext="${esc(ref)}">Próximo que falta, mais perto ›</button><button class="ghost mopen" data-open-tab="${esc(ref)}">Abrir na aba ${lab} ↗</button></div>`; }
   box.innerHTML=html||'<p class="sync">Não achei esse ponto.</p>'; watchImgs(box);
 }
 function mFocus(ref){
@@ -1179,7 +1304,7 @@ const PKL=[
 ];
 const pkDone=x=>x.u?S.u.has(x.u):x.w?S.w.has(x.w):S.pk.has(x.k);
 function pkItems(){ return PKL.filter(x=>CAP&&x.cap===CAP); }
-function renderPk(){ const L=pkItems(), b=$('#pkbar'); if(!L.length){ b.hidden=true; return; }
+function renderPk(){ const L=pkItems(), b=$('#pkbar'); if(!L.length||TAB==='h'){ b.hidden=true; return; }
   const n=L.filter(pkDone).length; b.hidden=false; b.classList.toggle('ok',n===L.length);
   b.innerHTML=`<span class="pki">${n===L.length?'✅':'⚠️'}</span><span class="pkm">${n===L.length?'Tudo pronto para fechar o Cap. '+CAP:'Perdíveis antes do fim do Cap. '+CAP+': '+n+' de '+L.length+' feitos'}<small>${n===L.length?'Pode seguir com o assalto final.':'Toque para ver o que falta. Alguns somem para sempre depois do assalto final.'}</small></span><span>›</span>`;
   if($('#pkdlg').open) pkDraw(); }
@@ -1193,7 +1318,7 @@ $('#pkdlg').addEventListener('change',e=>{ const c=e.target.closest('[data-pk]')
   render(); pkDraw(); });
 const R={v:renderV,u:renderU,w:renderW,d:renderD,m:renderM,e:renderE,r:renderR,o:renderO,p:renderP};
 function render(){ stats(); renderPk(); R[TAB](); if(UOPEN&&$('#udlg').open){ const y=$('#udlg').scrollTop; uOpen(UOPEN); $('#udlg').scrollTop=y; } }
-function setTab(t){ if(TAB==='m'&&t!=='m'){ const bg=$('#mbg'); if(bg) bg.innerHTML=''; $('#mpts').innerHTML=''; } TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['v','u','w','d','m','e','r','o','p'].forEach(x=>$('#t-'+x).hidden=x!==t); if(t==='d') dList(); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
+function setTab(t){ if(TAB==='m'&&t!=='m'){ const bg=$('#mbg'); if(bg) bg.innerHTML=''; $('#mpts').innerHTML=''; } TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['h','v','u','w','d','m','e','r','o','p'].forEach(x=>$('#t-'+x).hidden=x!==t); if(window.navSync) navSync(t); if(t==='d') dList(); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setTab(b.dataset.t);});
 function chips(id,k){ $(id).addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F[k]=b.dataset.f; $$(id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();}); }
 chips('#vchips','v'); chips('#uchips','u'); chips('#wchips','w'); chips('#echips','e');
@@ -1224,7 +1349,7 @@ $('#psum').addEventListener('click',e=>{ if(e.target.closest('#pnotion')){ notio
 $('#uprog').addEventListener('click',e=>{const b=e.target.closest('.pg'); if(!b) return; UCAT=b.dataset.cat; renderU();});
 
 /* ---------- salvar ---------- */
-function keepLocal(){ try{localStorage.setItem('leonida-s2',JSON.stringify({v:[...S.v],u:[...S.u],w:[...S.w],e:[...S.e],t:[...S.t],i:[...S.i],pk:[...S.pk],my:MY,val:VAL}))}catch(e){} }
+function keepLocal(){ if(window.logDiff) logDiff(); try{localStorage.setItem('leonida-s2',JSON.stringify({v:[...S.v],u:[...S.u],w:[...S.w],e:[...S.e],t:[...S.t],i:[...S.i],pk:[...S.pk],my:MY,val:VAL}))}catch(e){} }
 const queue={};
 function save(k,data){ keepLocal(); if(k==='pr'){ try{localStorage.setItem('leonida-prints',JSON.stringify(Object.fromEntries(Object.entries(PR).map(([a,L])=>[a,L.map(p=>({id:p.id}))]))))}catch(e){} } const ref=REF[k]; if(!ref) return; queue[k]=(queue[k]||Promise.resolve()).then(()=>ref.set(data)).catch(()=>{$('#sync').textContent='Não consegui salvar online; ficou salvo neste navegador.'}); }
 const saveSet=k=>save(k,{ids:[...S[k]],atualizado:new Date().toISOString()});
@@ -1317,7 +1442,7 @@ function cmpBar(){ const bar=$('#cmpbar'); if(!CMP.length){ bar.hidden=true; ret
 function cmpGo(){ const [a,b]=CMP.map(id=>V.find(x=>x.id===id)); CMP=[]; cmpBar(); if($('#vit').open) $('#vit').close(); $('#dmode').value='v'; dList(); setTab('d'); $('#da').value=fullName(a); $('#db').value=b?fullName(b):''; renderD(); window.scrollTo({top:0}); }
 function cmpAdd(id){ if(CMP[0]===id){ toast('Escolha outro veículo para comparar'); return; } CMP.push(id); if(CMP.length>=2) return cmpGo(); cmpBar(); toast('Agora toque em ⚔️ Comparar em outro veículo'); }
 $('#cmpgo').addEventListener('click',cmpGo); $('#cmpx').addEventListener('click',()=>{ CMP=[]; cmpBar(); });
-function vitOpen(id,u){ VI=Math.max(0,LASTV.findIndex(d=>d.id===id)); VSIDE='g'; VU=u||''; $('#vit').showModal(); vitShow(); }
+function vitOpen(id,u){ if(!LASTV.some(d=>d.id===id)){ const d=V.find(x=>x.id===id); if(d) LASTV=[d]; } if(window.recPush) recPush('v',id); VI=Math.max(0,LASTV.findIndex(d=>d.id===id)); VSIDE='g'; VU=u||''; $('#vit').showModal(); vitShow(); }
 const vitStep=n=>{ if(!LASTV.length) return; VI=(VI+n+LASTV.length)%LASTV.length; VSIDE='g'; VU=''; vitShow(); };
 $('#vprev').addEventListener('click',()=>vitStep(-1)); $('#vnext').addEventListener('click',()=>vitStep(1));
 $('#vswap').addEventListener('click',()=>{VSIDE=VSIDE==='g'?'r':'g'; vitShow();});
@@ -1332,8 +1457,8 @@ const IDB=new Promise((ok,no)=>{try{const r=indexedDB.open('leonida',1);r.onupgr
 const idb=(mode,fn)=>IDB.then(db=>new Promise((ok,no)=>{const t=db.transaction('prints',mode);const st=t.objectStore('prints');const r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error);}));
 const LOCALASSETS={async upload(f){const id='p'+Date.now()+Math.random().toString(36).slice(2,7);await idb('readwrite',st=>st.put(f,id));return {id,url:URL.createObjectURL(f)};}};
 async function loadLocalPrints(){ try{ const m=JSON.parse(localStorage.getItem('leonida-prints')||'{}'); for(const k in m){ for(const p of m[k]){ const b=await idb('readonly',st=>st.get(p.id)); p.url=b?URL.createObjectURL(b):''; } m[k]=m[k].filter(p=>p.url); } PR=m; render(); }catch(e){} }
-$('#bexp').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:[...S.v],u:[...S.u],w:[...S.w],e:[...S.e],t:[...S.t],i:[...S.i],pk:[...S.pk],my:MY,val:VAL,em:new Date().toISOString()})],{type:'application/json'}));a.download='catalogo-leonida-backup.json';a.click();});
-$('#bimp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());S.v=new Set(d.v||[]);S.u=new Set(d.u||[]);S.w=new Set(d.w||[]);S.e=new Set(d.e||[]);S.t=new Set(d.t||[]);S.i=new Set(d.i||[]);S.pk=new Set(d.pk||[]);MY=d.my||{};VAL=d.val||{};keepLocal();render();$('#sync').textContent='Backup importado.';}catch(err){$('#sync').textContent='Esse arquivo não é um backup do app.';}});
+$('#bexp').addEventListener('click',()=>bkSave());
+$('#bimp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());S.v=new Set(d.v||[]);S.u=new Set(d.u||[]);S.w=new Set(d.w||[]);S.e=new Set(d.e||[]);S.t=new Set(d.t||[]);S.i=new Set(d.i||[]);S.pk=new Set(d.pk||[]);MY=d.my||{};VAL=d.val||{};if(Array.isArray(d.log)){LOG=d.log;logStore();}logInit();keepLocal();render();$('#sync').textContent='Backup importado.';toast('Backup importado');}catch(err){$('#sync').textContent='Esse arquivo não é um backup do app.';}});
 async function initDb(){
   const sync=$('#sync');
   if(!window.claude||!claude.use){ sync.textContent=''; ASSETS=LOCALASSETS; loadLocalPrints(); return; }
@@ -1363,7 +1488,7 @@ async function initDb(){
   function hideIntro(){ if(intro.hidden||intro.classList.contains('out')) return; intro.classList.add('out'); setTimeout(()=>{intro.hidden=true;},700); try{sessionStorage.setItem('leonida-intro','1')}catch(e){} }
   intro.addEventListener('click',hideIntro); addEventListener('keydown',e=>{ if(!intro.hidden&&(e.key==='Escape'||e.key==='Enter'||e.key===' ')) hideIntro(); });
   $('#replay').addEventListener('click',()=>showIntro());
-  let seen=false; try{seen=sessionStorage.getItem('leonida-intro')==='1'}catch(e){}
+  let seen=!!document.documentElement.dataset.dim||/[?&](tab|pk|q)=/.test(location.search); try{seen=seen||sessionStorage.getItem('leonida-intro')==='1'}catch(e){}
   if(!seen) showIntro();
   window.introSub=function(t){ $('#introsub').textContent=t; };
 
@@ -1393,7 +1518,7 @@ async function initDb(){
   const cv=$('#fx'), cx=cv.getContext('2d'); let P=[], raf=0;
   function size(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; } size(); addEventListener('resize',size);
   const COLS=['#ff3d9a','#2de2ff','#ffe86b','#8a4dff','#ff8a3d','#3ccf7a'];
-  window.burst=function(x,y,n){ if(RM) return; for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, v=3+Math.random()*7; P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:3+Math.random()*4,c:COLS[i%COLS.length],l:1,rot:Math.random()*6,s:Math.random()<.5}); } if(!raf) raf=requestAnimationFrame(tick); };
+  window.burst=function(x,y,n){ if(RM||document.documentElement.dataset.dim) return; for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, v=3+Math.random()*7; P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:3+Math.random()*4,c:COLS[i%COLS.length],l:1,rot:Math.random()*6,s:Math.random()<.5}); } if(!raf) raf=requestAnimationFrame(tick); };
   function tick(){ const d=devicePixelRatio; cx.clearRect(0,0,cv.width,cv.height); P=P.filter(p=>p.l>0); for(const p of P){ p.x+=p.vx; p.y+=p.vy; p.vy+=.35; p.vx*=.98; p.l-=.016; p.rot+=.2; cx.globalAlpha=Math.max(0,p.l); cx.fillStyle=p.c; cx.save(); cx.translate(p.x*d,p.y*d); cx.rotate(p.rot); if(p.s) cx.fillRect(-p.r*d,-p.r*d/2,p.r*2*d,p.r*d); else { cx.beginPath(); cx.arc(0,0,p.r*d*.7,0,7); cx.fill(); } cx.restore(); } raf=P.length?requestAnimationFrame(tick):0; if(!raf) cx.clearRect(0,0,cv.width,cv.height); }
   let tt=0; window.toast=function(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2200); };
   const MSG={own:['Pra garagem! 🚗','Mais um na coleção! 🌴','Esse é seu agora 😎'],ownw:['Arma única no arsenal! 🔫','Arsenal crescendo 💥'],owne:['Entregue! 💸','Cliente satisfeito 🤝'],ownt:['TROFÉU! 🏆','Rumo à platina! 🏆']};
@@ -1404,14 +1529,190 @@ async function initDb(){
   // voltar ao topo
   const tp=$('#totop'); addEventListener('scroll',()=>tp.classList.toggle('on',scrollY>900),{passive:true}); tp.addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
 })();
+/* ===================== v11: Agora, busca, capítulo, linha do tempo, backup, offline ===================== */
+const LSG=(k,d)=>{ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } };
+const LSS=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+const imgK=k=>k&&(k in IDX)?'img/'+k+'.webp':'';
+const DAY=864e5, RM0=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- capítulo (você marca quando avança) ---- */
+const CAPS={
+  1:{lib:['Começo da história. O app ainda não tem perdíveis confirmados para este capítulo.']},
+  2:{lib:['O Moses passa a registrar carros sem rastreador (o primeiro é grátis) e pede veículos específicos: veja na aba Encomendas.']},
+  3:{lib:['Depois do serviço do Zorrusso, o Randy te dá o Key Cloner: carros sem chave passam a poder ser levados.','A lista de desejos do Randy (17 carros) abre na aba Encomendas.']}
+};
+let CAP0=0;
+function capLoad(){ CAP0=CAP; const c=LSG('leonida-cap',null); if(c&&c.n>CAP){ CAP=c.n; CAPD=c.d||CAPD; } }
+function capSet(n){ CAP=n; CAPD=new Date().toLocaleDateString('pt-BR'); LSS('leonida-cap',{n,d:CAPD}); render(); }
+function capInfo(n){ const c=CAPS[n], pk=PKL.filter(x=>x.cap===n);
+  let h=`<h3>Capítulo ${n}</h3>`;
+  if(c&&c.lib) h+=`<p><b>O que libera</b></p><ul>${c.lib.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  if(pk.length) h+=`<p><b>⚠️ Perdíveis deste capítulo</b> (somem depois do fim do capítulo)</p><ul>${pk.map(x=>`<li>${esc(x.n)}</li>`).join('')}</ul>`;
+  if(!c&&!pk.length) h+=`<p>Ainda não tenho no app o que o Cap. ${n} libera nem os perdíveis dele confirmados em guia. Me avise no chat que eu pesquiso e coloco aqui, sem spoiler além do capítulo.</p>`;
+  else if(!pk.length) h+=`<p class="sync">Nenhum perdível confirmado para este capítulo no app.</p>`;
+  return h; }
+function capOpen(step){ const b=$('#capbody'); const pend=pkItems().filter(x=>!pkDone(x));
+  if(step==='ask'&&pend.length){ b.innerHTML=`<h3>Antes de avançar</h3><p>Ainda faltam <b>${pend.length}</b> perdíveis do Cap. ${CAP}. Alguns somem para sempre depois do fim do capítulo:</p><ul>${pend.map(x=>`<li>${esc(x.n)}</li>`).join('')}</ul><div class="capstep" style="margin-top:12px"><button class="own-btn" data-cap="go">Já passei do Cap. ${CAP}</button><button class="ghost" data-cap="pk">Ver os perdíveis</button></div>`; }
+  else if(step==='ask'||step==='go'){ const old=CAP; capSet(CAP+1); burst(innerWidth/2,innerHeight/3,40); b.innerHTML=`<p class="sync">Capítulo atualizado: ${old} → ${CAP}.</p>`+capInfo(CAP)+`<div class="capstep" style="margin-top:12px"><button class="ghost" data-cap="undo" data-old="${old}">Desfazer</button></div>`; }
+  else b.innerHTML=capInfo(CAP);
+  if(!$('#capdlg').open) $('#capdlg').showModal(); }
+$('#capclose').addEventListener('click',()=>$('#capdlg').close());
+$('#capbody').addEventListener('click',e=>{ const c=e.target.closest('[data-cap]'); if(!c) return; const a=c.dataset.cap;
+  if(a==='go') capOpen('go'); else if(a==='pk'){ $('#capdlg').close(); setTimeout(()=>{ pkDraw(); $('#pkdlg').showModal(); },50); }
+  else if(a==='undo'){ const o=+c.dataset.old; if(o<=CAP0){ try{localStorage.removeItem('leonida-cap')}catch(err){} CAP=CAP0; } else capSet(o); render(); $('#capbody').innerHTML=`<p>Voltei para o Cap. ${CAP}.</p>`; } });
+
+/* ---- linha do tempo ---- */
+let LOG=LSG('leonida-log',[]), PREV=null;
+const LOGC=['v','u','w','e','t','pk'];
+function logStore(){ if(LOG.length>4000) LOG=LOG.slice(-4000); LSS('leonida-log',LOG); }
+function logInit(){ PREV={}; LOGC.forEach(c=>PREV[c]=new Set(S[c])); }
+function logDiff(){ if(!PREV) return; let ch=false; const now=Date.now();
+  LOGC.forEach(c=>{ const P=PREV[c];
+    S[c].forEach(k=>{ if(!P.has(k)){ LOG.push([now,c,k]); ch=true; } });
+    P.forEach(k=>{ if(!S[c].has(k)){ for(let i=LOG.length-1;i>=0;i--){ if(LOG[i][1]===c&&LOG[i][2]===k){ LOG.splice(i,1); break; } } ch=true; } });
+    PREV[c]=new Set(S[c]); });
+  if(ch) logStore(); }
+function logName(c,k){
+  if(c==='v'){ const d=V.find(x=>x.id===+k); return d?['🚗',(d.fab?d.fab+' ':'')+d.nome]:null; }
+  if(c==='u'){ const u=UBY[k]; return u?['⭐',u.spoiler?'Versão de história':u.n]:null; }
+  if(c==='w'){ const [a,b]=String(k).split(':'); const w=W.find(x=>x.k===a); const x=w&&w.unicas[+b]; return x?['🔫',x.n]:null; }
+  if(c==='e'){ const e=E.find(x=>x.id===k); return e?['📦',e.n]:null; }
+  if(c==='t'){ const t=TROF.find(x=>x.k===k); return t?['🏆',t.n]:null; }
+  if(c==='pk'){ const x=PKL.find(i=>i.k===k); return x?['⚠️',x.n]:null; }
+  return null; }
+const dayKey=ts=>{ const d=new Date(ts); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); };
+let TLN=14;
+function renderTL(){ const box=$('#ptl'); if(!box) return; const G=new Map();
+  for(let i=LOG.length-1;i>=0;i--){ const [ts,c,k]=LOG[i]; const nm=logName(c,k); if(!nm) continue; const dk=dayKey(ts); if(!G.has(dk)) G.set(dk,{ts,L:[]}); G.get(dk).L.push(nm); }
+  const days=[...G.values()];
+  const hoje=dayKey(Date.now()), ontem=dayKey(Date.now()-DAY);
+  const lab=ts=>{ const k=dayKey(ts); if(k===hoje) return 'Hoje'; if(k===ontem) return 'Ontem'; return new Date(ts).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}); };
+  box.innerHTML=`<h3 class="nome" style="font-size:20px;margin:0 0 4px">Linha do tempo</h3><p class="sync" style="margin:0">Tudo o que você marca no app entra aqui com o dia. O que foi marcado antes desta versão não tem data.</p>`+
+   (days.length?`<div class="tl">${days.slice(0,TLN).map(d=>`<div class="tld"><h5>${esc(lab(d.ts))}<small>${d.L.length} ${d.L.length===1?'item':'itens'}</small></h5><ul>${d.L.map(([i,n])=>`<li><i>${i}</i>${esc(n)}</li>`).join('')}</ul></div>`).join('')}</div>${days.length>TLN?`<button class="ghost" id="tlmore">Ver dias anteriores</button>`:''}`:'<p class="empty">Ainda vazio. Marque um carro, arma, encomenda ou troféu e ele aparece aqui.</p>'); }
+document.addEventListener('click',e=>{ if(e.target.id==='tlmore'){ TLN+=14; renderTL(); } });
+
+/* ---- recentes ---- */
+let REC=LSG('leonida-rec',[]);
+function recPush(t,k){ REC=REC.filter(r=>!(r[0]===t&&r[1]===k)); REC.unshift([t,k]); REC=REC.slice(0,12); LSS('leonida-rec',REC); }
+
+/* ---- backup ---- */
+function bkData(){ return {v:[...S.v],u:[...S.u],w:[...S.w],e:[...S.e],t:[...S.t],i:[...S.i],pk:[...S.pk],my:MY,val:VAL,log:LOG,cap:LSG('leonida-cap',null),em:new Date().toISOString()}; }
+async function bkSave(){ const name='gta6guide-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  const blob=new Blob([JSON.stringify(bkData())],{type:'application/json'}); let ok=false;
+  try{ const f=new File([blob],name,{type:'application/json'}); if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){ await navigator.share({files:[f],title:'Backup do GTA 6 Guide'}); ok=true; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  if(!ok){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+  LSS('leonida-bkp',Date.now()); toast('Backup salvo'); if(TAB==='h') renderH(); }
+const bkAge=()=>{ const t=LSG('leonida-bkp',0); return t?Math.floor((Date.now()-t)/DAY):-1; };
+const hasData=()=>S.v.size+S.u.size+S.w.size+S.e.size+S.t.size+S.i.size>8;
+try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persisted().then(p=>{ if(!p) navigator.storage.persist(); }); }catch(e){}
+$('#bimp2').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; $('#maisdlg').close(); const dt=new DataTransfer(); dt.items.add(f); $('#bimp').files=dt.files; $('#bimp').dispatchEvent(new Event('change')); e.target.value=''; });
+
+/* ---- offline ---- */
+let OFF=null;
+function offList(){ const L=Object.keys(IDX).map(k=>'img/'+k+'.webp'); L.push('img/map/0.webp');
+  [[1,2],[2,1]].forEach(([lv,f])=>{ const cols=Math.ceil(Math.ceil(PM.W/f)/PM.T), rows=Math.ceil(Math.ceil(PM.H/f)/PM.T); for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) L.push(`img/map/${lv}/${r}_${c}.webp`); });
+  return L; }
+async function offRun(){ if(OFF) return; if(!navigator.serviceWorker||!navigator.serviceWorker.controller){ toast('Abra o app mais uma vez e tente de novo.'); return; }
+  const L=offList(); OFF={n:0,t:L.length,err:0}; renderH(); let i=0;
+  const worker=async()=>{ while(i<L.length){ const u=L[i++]; try{ const r=await fetch(u); if(!r.ok) OFF.err++; }catch(e){ OFF.err++; } OFF.n++; if(OFF.n%20===0||OFF.n===OFF.t) offDraw(); } };
+  await Promise.all(Array.from({length:6},worker));
+  const err=OFF.err; OFF=null; if(!err) LSS('leonida-off',Date.now()); toast(err?`Baixado, mas ${err} arquivos falharam. Tente de novo.`:'Tudo baixado para usar sem internet'); renderH(); }
+function offDraw(){ const b=$('#offbar'), t=$('#offtxt'); if(!b||!OFF) return; b.style.width=(100*OFF.n/OFF.t)+'%'; t.textContent=`Baixando… ${OFF.n} de ${OFF.t}`; }
+
+/* ---- busca única ---- */
+let GIDX=null;
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function gBuild(){ GIDX=[];
+  V.forEach(d=>GIDX.push({g:'Veículos',n:(d.fab?d.fab+' ':'')+fullName(d),s:[d.classe,d.real?'real: '+d.real:''].filter(Boolean).join(' · '),img:imgK(d.gImg),h:norm([d.fab,d.nome,d.real,d.classe].join(' ')),go:['v',d.id]}));
+  U.forEach(u=>{ if(u.spoiler) return; GIDX.push({g:'Versões únicas',n:u.n,s:[u.cat,u.area].filter(Boolean).join(' · '),img:imgK(u.img),h:norm([u.n,u.baseNome,u.area,u.cat].join(' ')),go:['u',u.k]}); });
+  W.forEach(w=>{ GIDX.push({g:'Armas',n:w.nome,s:[w.cat,w.real?'real: '+w.real:''].filter(Boolean).join(' · '),img:imgK(w.img),h:norm([w.nome,w.orig,w.real,w.cat].join(' ')),go:['w',w.k]});
+    w.unicas.forEach((x,i)=>GIDX.push({g:'Armas',n:x.n,s:'Arma única · '+w.nome,img:imgK(w.img),h:norm(x.n+' '+w.nome),go:['wu',w.k+':'+i]})); });
+  E.forEach(e=>GIDX.push({g:'Encomendas',n:e.n,s:e.who==='randy'?'Lista do Randy':'Pedido do Moses',ic:'📦',h:norm(e.n+' '+e.who),go:['e',e.id]}));
+  RADIO.forEach(st=>{ GIDX.push({g:'Rádios',n:st.n,s:st.g,ic:'📻',h:norm(st.n+' '+st.g),go:['o',st.n]}); st.s.forEach(x=>GIDX.push({g:'Músicas',n:x[0]+' – '+x[1],s:st.n,ic:'🎵',h:norm(x[0]+' '+x[1]),go:['o',x[0]]})); });
+  POI.forEach((p,i)=>GIDX.push({g:'Lugares',n:p.n,s:POIN[p.c]||'',ic:'📍',h:norm(p.n+' '+(POIN[p.c]||'')),go:['poi',i]}));
+  TROF.forEach(t=>GIDX.push({g:'Troféus',n:t.n,s:'Troféu '+t.tier,ic:'🏆',h:norm(t.n+' '+t.t),go:['t',t.k]})); }
+function gSearch(){ const q=norm($('#gq').value.trim()), box=$('#gres'); if(q.length<2){ box.hidden=true; $('#hbody').hidden=false; return; }
+  if(!GIDX) gBuild(); const ws=q.split(/\s+/);
+  const hits=GIDX.map(x=>{ const nn=norm(x.n); if(!ws.every(w=>x.h.includes(w)||nn.includes(w))) return null; return [x,(nn.startsWith(q)?0:nn.includes(q)?1:2)]; }).filter(Boolean).sort((a,b)=>a[1]-b[1]);
+  const G=new Map(); hits.forEach(([x])=>{ if(!G.has(x.g)) G.set(x.g,[]); if(G.get(x.g).length<6) G.get(x.g).push(x); });
+  window.GHITS=[]; let html='';
+  G.forEach((L,g)=>{ html+=`<h4>${esc(g)}</h4>`+L.map(x=>{ GHITS.push(x); return `<button data-gi="${GHITS.length-1}">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:`<span class="gi">${x.ic||'•'}</span>`}<span><b>${esc(x.n)}</b><small>${esc(x.s||'')}</small></span></button>`; }).join(''); });
+  box.innerHTML=html||'<p class="none">Nada encontrado. Tente outro nome.</p>'; box.hidden=false; $('#hbody').hidden=true; }
+$('#gq').addEventListener('input',gSearch);
+function goMapXY(x,y){ setTab('m'); requestAnimationFrame(()=>{ const F0=mFull(), w=F0.w/6, h=F0.h/6; MV={x:x-w/2,y:-y-h/2,w,h}; mSetVB(); }); }
+$('#gres').addEventListener('click',e=>{ const b=e.target.closest('[data-gi]'); if(!b) return; const [t,a]=GHITS[+b.dataset.gi].go; scrollTo({top:0});
+  if(t==='v') vitOpen(a);
+  else if(t==='u') uOpen(a);
+  else if(t==='w'){ const w=W.find(x=>x.k===a); setTab('w'); $('#wq').value=w?w.nome:''; renderW(); }
+  else if(t==='wu'){ const [k,i]=a.split(':'); setTab('m'); requestAnimationFrame(()=>mFocus('w:'+k+':'+i)); }
+  else if(t==='e'){ setTab('m'); requestAnimationFrame(()=>mFocus('e:'+a)); }
+  else if(t==='o'){ setTab('o'); $('#oq').value=a; $('#oq').dispatchEvent(new Event('input')); }
+  else if(t==='poi'){ const p=POI[a]; if(p) goMapXY(p.x,p.y); }
+  else if(t==='t'){ setTab('p'); requestAnimationFrame(()=>{ const c=document.querySelector(`[data-ownt="${CSS.escape(a)}"]`); if(c) c.closest('.card').scrollIntoView({block:'center'}); }); } });
+
+/* ---- tela Agora ---- */
+function renderH(){ const box=$('#hbody'); if(!box) return;
+  const ft=TROF.filter(t=>S.t.has(t.k)).length, pt=TROF.length?Math.round(100*ft/TROF.length):0;
+  const nu=U.filter(u=>S.u.has(u.k)).length, nwt=W.reduce((n,w)=>n+w.unicas.length,0);
+  const pk=pkItems(), pend=pk.filter(x=>!pkDone(x));
+  const hoje=LOG.filter(l=>dayKey(l[0])===dayKey(Date.now())).length;
+  const age=bkAge(), offT=LSG('leonida-off',0);
+  const rec=REC.map(([t,k])=>{ if(t==='v'){ const d=V.find(x=>x.id===k); return d&&{t,k,n:fullName(d),img:imgK(d.gImg)}; } const u=UBY[k]; return u&&!u.spoiler&&{t,k,n:u.n,img:imgK(u.img)}; }).filter(Boolean).slice(0,10);
+  const m=(l,n,t)=>`<div>${esc(l)}<span>${n}/${t}</span><div class="prog2"><i style="width:${t?100*n/t:0}%"></i></div></div>`;
+  let h='';
+  h+=`<div class="hc hero"><div class="hrow"><div class="ring" style="--p:${pt}"><b>${pt}%</b></div><div><h3>Rumo à platina</h3><p><b>${ft} de ${TROF.length}</b> troféus visíveis${hoje?` · <b>${hoje}</b> marcados hoje`:''}</p><p class="sync" style="margin:0">Capítulo ${CAP||'?'}${CAPD?' · atualizado em '+esc(CAPD):''}</p></div></div>
+    <div class="hm">${m('Versões únicas',nu,U.length)}${m('Armas únicas',S.w.size,nwt)}${m('Encomendas',S.e.size,E.length)}</div>
+    <div class="row"><button class="own-btn" data-h="cap">Avancei de capítulo</button><button class="ghost" data-h="capinfo">O que o Cap. ${CAP} libera</button><button class="ghost" data-h="p">Platina ›</button></div></div>`;
+  if(pk.length) h+=`<div class="hc ${pend.length?'warn':'ok'}"><h3>${pend.length?'⚠️ Perdíveis do Cap. '+CAP:'✅ Cap. '+CAP+' garantido'}</h3>${pend.length?`<p>Faltam <b>${pend.length} de ${pk.length}</b>. Faça antes do fim do capítulo:</p><ul class="hl">${pend.slice(0,4).map(x=>`<li>${esc(x.n)}</li>`).join('')}${pend.length>4?`<li class="sync">e mais ${pend.length-4}</li>`:''}</ul>`:'<p>Todos os perdíveis deste capítulo estão feitos.</p>'}<div class="row"><button class="${pend.length?'own-btn':'ghost'}" data-h="pk">Abrir a lista</button></div></div>`;
+  h+=`<div class="hc"><h3>Vistos por último</h3>${rec.length?`<div class="recs">${rec.map(r=>`<button data-hrec="${r.t}:${esc(r.k)}">${r.img?`<img src="${r.img}" alt="" loading="lazy">`:'<img alt="">'}<span>${esc(r.n)}</span></button>`).join('')}</div>`:'<p class="sync">Os carros e versões únicas que você abrir aparecem aqui.</p>'}
+    <div class="row"><button class="ghost" data-h="garagem">🚗 Meus carros (${S.v.size})</button><button class="ghost" data-h="quero">⭐ Quero (${S.i.size})</button><button class="ghost" data-h="m">🗺️ Mapa</button></div></div>`;
+  const bkWarn=hasData()&&(age<0||age>=7);
+  h+=`<div class="hc${bkWarn?' warn':''}"><h3>💾 Backup</h3><p>${age<0?'Você ainda não salvou nenhum backup.':age===0?'Último backup: hoje.':`Último backup: há ${age} ${age===1?'dia':'dias'}.`}${bkWarn?' Seu progresso fica só neste aparelho: se o navegador limpar os dados, ele some.':''}</p><p class="sync" style="margin:0">No celular dá para mandar direto para o Google Drive ou Arquivos. O app lembra você toda semana.</p><div class="row"><button class="${bkWarn?'own-btn':'ghost'}" data-h="bk">Salvar backup agora</button><label class="ghost">Importar<input type="file" accept="application/json" hidden data-h="imp"></label></div></div>`;
+  h+=`<div class="hc"><h3>📶 Usar sem internet</h3>${OFF?`<p id="offtxt">Baixando… ${OFF.n} de ${OFF.t}</p><div class="prog2"><i id="offbar" style="width:${100*OFF.n/OFF.t}%"></i></div><p class="sync">Pode continuar usando o app. Melhor no Wi-Fi.</p>`:`<p>${offT?'Tudo baixado em '+new Date(offT).toLocaleDateString('pt-BR')+'.':'Baixa todas as fotos e o mapa inteiro (uns 37 MB) para o app funcionar sem internet.'}</p><div class="row"><button class="ghost" data-h="off">${offT?'Baixar de novo':'Baixar tudo'}</button></div>`}</div>`;
+  box.innerHTML=h; }
+$('#hbody').addEventListener('click',e=>{ const r=e.target.closest('[data-hrec]'); if(r){ const [t,...k]=r.dataset.hrec.split(':'); if(t==='v') vitOpen(+k.join(':')); else uOpen(k.join(':')); return; }
+  const b=e.target.closest('[data-h]'); if(!b) return; const a=b.dataset.h;
+  if(a==='cap') capOpen('ask'); else if(a==='capinfo') capOpen('info'); else if(a==='pk'){ pkDraw(); $('#pkdlg').showModal(); }
+  else if(a==='bk') bkSave(); else if(a==='off') offRun();
+  else if(a==='garagem'||a==='quero') goChip('v',a); else if(a==='p'||a==='m'){ setTab(a); scrollTo({top:0}); } });
+$('#hbody').addEventListener('change',e=>{ if(e.target.dataset.h==='imp'){ const f=e.target.files[0]; if(!f) return; const dt=new DataTransfer(); dt.items.add(f); $('#bimp').files=dt.files; $('#bimp').dispatchEvent(new Event('change')); } });
+function goChip(t,f){ setTab(t); const c=document.querySelector(`#${t}chips .chip[data-f="${f}"]`); if(c) c.click(); scrollTo({top:0}); }
+R.h=()=>{ renderH(); };
+const _rP=renderP; renderP=function(){ _rP(); renderTL(); };
+R.p=renderP;
+
+/* ---- mapa: próximo que falta ---- */
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-mnext]'); if(!b) return; const cur=MITEMS.find(x=>x.ref===b.dataset.mnext); if(!cur) return;
+  let best=null,bd=1/0; MITEMS.forEach(m=>{ if(m.ref===cur.ref||m.got||m.sp||!'uwe'.includes(m.t)||!ML[m.t]) return; const d=Math.hypot(m.x-cur.x,m.y-cur.y); if(d<bd){bd=d;best=m;} });
+  if(best){ mFocus(best.ref); $('#msvg').scrollIntoView({behavior:RM0?'auto':'smooth',block:'start'}); } else toast('Não falta mais nada nas camadas ligadas.'); });
+
+/* ---- navegação de baixo + Mais ---- */
+function navSync(t){ $$('#bnav button').forEach(b=>{ const on=b.dataset.t===t||(b.dataset.t==='mais'&&!'hvmp'.includes(t)); on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'); }); }
+$('#bnav').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.t==='mais'){ $('#dimbtn').setAttribute('aria-pressed',!!document.documentElement.dataset.dim); $('#maisdlg').showModal(); return; } if(b.dataset.t===TAB){ scrollTo({top:0,behavior:RM0?'auto':'smooth'}); return; } setTab(b.dataset.t); scrollTo({top:0}); });
+$('#maisclose').addEventListener('click',()=>$('#maisdlg').close());
+$('#maisdlg').addEventListener('click',e=>{ if(e.target===$('#maisdlg')){ $('#maisdlg').close(); return; } const g=e.target.closest('[data-go]'); if(!g) return; const [t,f]=g.dataset.go.split(':'); $('#maisdlg').close();
+  if(t==='tl'){ setTab('p'); requestAnimationFrame(()=>$('#ptl').scrollIntoView({block:'start'})); return; }
+  if(f) goChip(t,f); else { setTab(t); scrollTo({top:0}); } });
+$('#mbk').addEventListener('click',()=>{ $('#maisdlg').close(); bkSave(); });
+$('#mreplay').addEventListener('click',()=>{ $('#maisdlg').close(); showIntro(); });
+function dimSet(on){ const r=document.documentElement; if(on){ r.dataset.theme='dark'; r.dataset.dim='1'; } else { delete r.dataset.dim; delete r.dataset.theme; } try{localStorage.setItem('leonida-dim',on?'1':'0')}catch(e){} $('#dimbtn').setAttribute('aria-pressed',on); $('#dimtop').setAttribute('aria-pressed',on); const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=on?'#030106':'#0c0616'; if(TAB==='m') mSetVB(); }
+$('#dimbtn').addEventListener('click',()=>dimSet(!document.documentElement.dataset.dim));
+$('#dimtop').addEventListener('click',()=>dimSet(!document.documentElement.dataset.dim)); $('#dimtop').setAttribute('aria-pressed',!!document.documentElement.dataset.dim);
+
+/* ---- abrir na tela certa (atalhos do ícone) ---- */
+function bootTab(){ const q=new URLSearchParams(location.search); let t=q.get('tab')||'h'; if(!R[t]) t='h'; setTab(t);
+  if(q.get('pk')){ setTab('h'); setTimeout(()=>{ pkDraw(); $('#pkdlg').showModal(); },300); }
+  if(q.get('q')) setTimeout(()=>$('#gq').focus(),300);
+  if(q.toString()) history.replaceState(null,'',location.pathname);
+  const age=bkAge(); if(hasData()&&(age<0||age>=7)){ const w=LSG('leonida-bkw',0); if(Date.now()-w>DAY){ LSS('leonida-bkw',Date.now()); setTimeout(()=>toast(age<0?'Dica: salve um backup do seu progresso na tela Agora':'Faz '+age+' dias do último backup. Salve na tela Agora.'),2500); } } }
 const loadData=(n=0)=>fetch('data.json',{cache:n?'reload':'default'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ if(n<2) return new Promise(ok=>setTimeout(ok,800*(n+1))).then(()=>loadData(n+1)); throw e; });
 loadData().then(D=>{
-  V=D.v; U=D.u; CTY=D.cty||{}; W=D.w; IDX=D.idx; E=D.enc||[]; RADIO=D.radio||[]; TROF=D.trof||[]; introSub(`${(D.v||[]).length} veículos · ${(D.u||[]).length} versões únicas · ${(D.w||[]).reduce((n,w)=>n+w.unicas.length,0)} armas únicas · ${(D.radio||[]).reduce((n,r)=>n+r.s.length,0)} músicas`); CAP=D.cap||0; CAPD=D.capData||''; POI=D.poi||[]; POIN=D.poiNames||{}; BG=D.bg||[]; BGG=D.bgG||55; window.LPD=D.lp||null; makeMapBg(); loadMyMap(); U.forEach(u=>UBY[u.k]=u);
+  V=D.v; U=D.u; CTY=D.cty||{}; W=D.w; IDX=D.idx; E=D.enc||[]; RADIO=D.radio||[]; TROF=D.trof||[]; introSub(`${(D.v||[]).length} veículos · ${(D.u||[]).length} versões únicas · ${(D.w||[]).reduce((n,w)=>n+w.unicas.length,0)} armas únicas · ${(D.radio||[]).reduce((n,r)=>n+r.s.length,0)} músicas`); CAP=D.cap||0; CAPD=D.capData||''; capLoad(); POI=D.poi||[]; POIN=D.poiNames||{}; BG=D.bg||[]; BGG=D.bgG||55; window.LPD=D.lp||null; makeMapBg(); loadMyMap(); U.forEach(u=>UBY[u.k]=u);
   const opt=(sel,L)=>$(sel).insertAdjacentHTML('beforeend',L.map(x=>`<option>${esc(x)}</option>`).join(''));
   opt('#vcls',[...new Set(V.map(d=>d.classe))].sort()); opt('#vfab',[...new Set(V.map(d=>d.fab).filter(Boolean))].sort((a,b)=>a.localeCompare(b)));
   opt('#uarea',[...new Set(U.map(u=>u.area).filter(Boolean))].sort()); opt('#wcat',[...new Set(W.map(w=>w.cat))]);
   try{const s=JSON.parse(localStorage.getItem('leonida-s2')||'null'); if(s){S.v=new Set(s.v||[]);S.u=new Set(s.u||[]);S.w=new Set(s.w||[]);S.e=new Set(s.e||[]);S.t=new Set(s.t||[]);S.i=new Set(s.i||[]);S.pk=new Set(s.pk||[]);MY=s.my||{};VAL=s.val||{};} else {const o=JSON.parse(localStorage.getItem('leonida-own')||'null'); if(Array.isArray(o)) S.v=new Set(o); else {S.v=new Set([22,49,85,86,89,164,192]);S.u=new Set(['monarch-avarus']);}}}catch(e){}
-  let t='v'; try{t=localStorage.getItem('leonida-tab')||'v'}catch(e){} setTab(R[t]?t:'v'); initDb();
+  logInit(); bootTab(); initDb();
 }).catch(()=>{$('#vgrid').innerHTML='<p class="empty">Não consegui carregar o catálogo. Recarregue a página.</p>'});
 </script>
 <script>(function(){ const D=[...document.querySelectorAll('dialog')]; let mine=0, skip=false;
