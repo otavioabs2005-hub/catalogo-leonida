@@ -609,7 +609,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
   </section>
 
   <footer>
-    <p><b>Fontes.</b> Veículos, armas, modelo real e fotos do jogo: <a href="https://gta.wiki/w/Vehicles_in_GTA_VI" target="_blank" rel="noopener">GTA Wiki</a> (CC BY-NC-SA 3.0), 28/11/2026. Fotos reais e fichas técnicas: Wikipedia e Wikimedia Commons, com autor e licença em cada ficha. Versões únicas: AllThings.How e theclick.gg (resumidas). Fotos das versões únicas, parte das fotos do jogo e links de stats: <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase</a> (uso pessoal autorizado; cada foto indica a fonte e leva à página de origem). Armas únicas: Output Lag. Mapa, locais exatos e encomendas: gta6map.io. Notas pessoais: seu Diário de Bordo no Notion.</p>
+    <p><b>Fontes.</b> Veículos, armas, modelo real e fotos do jogo: <a href="https://gta.wiki/w/Vehicles_in_GTA_VI" target="_blank" rel="noopener">GTA Wiki</a> (CC BY-NC-SA 3.0), 28/11/2026. Fotos reais e fichas técnicas: Wikipedia e Wikimedia Commons, com autor e licença em cada ficha. Versões únicas: AllThings.How e theclick.gg (resumidas). Fotos das versões únicas, parte das fotos do jogo e links de stats: <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase</a> (uso pessoal autorizado; cada foto indica a fonte e leva à página de origem). Algumas fotos que faltavam: <a href="https://metaforge.app/gta-6/database/vehicles" target="_blank" rel="noopener">MetaForge</a> (uso pessoal autorizado). Armas únicas: Output Lag. Mapa, locais exatos e encomendas: gta6map.io. Notas pessoais: seu Diário de Bordo no Notion.</p>
     <p>Quando a GTA Wiki ainda descreve a versão de jogos anteriores, a ficha avisa. Algumas fotos do jogo ainda são pequenas na fonte (a GTA Wiki não tem versão maior); seus prints substituem a foto do jogo quando você adiciona.</p>
   </footer>
 </div>
@@ -794,7 +794,7 @@ function ucard(u){
   if(u.edicao) badges.push('<span class="b">Edição</span>');
   if(u.spoiler) badges.push('<span class="b">História</span>');
   if(S.i.has(key)) badges.push('<span class="b want">⭐ Quero</span>');
-  const ik=u.img||(b&&b.gImg), il=u.img?'GTABase':(b?'Modelo base':'Jogo');
+  const ik=u.img||(b&&b.gImg), il=u.img?(u.imgSrc||'GTABase'):(b?'Modelo base':'Jogo');
   const p=printPic(key,'Seu print')||`<div class="pic game${u.spoiler?' spoil':''}"${u.spoiler?' data-reveal':''}><span class="lab">${il}</span>${ik?`<img data-k="${esc(ik)}" alt="${esc(u.spoiler?'Versão única da história':u.n)}" decoding="async">`:'<div class="none">Sem foto</div>'}</div>`;
   const np=(PR[key]||[]).length;
   return `<article class="card${have?' own':''}">
@@ -1133,7 +1133,7 @@ function vitExtra(){
   th.querySelectorAll('img[data-tk]').forEach(i=>setImgK(i,i.dataset.tk));
   const u=VU&&UBY[VU]; const have=S.v.has(d.id);
   $('#vsub').innerHTML=(d.real?'Baseado em '+esc(d.real):'Sem modelo real específico')+'<br>'+confHTML(d);
-  if(u){ $('#vnome').textContent=u.n; $('#vitfab').textContent='Versão única de '+fullName(d); $('#vlab').textContent=(PR['u'+u.k]||[]).length?'Seu print':(u.img?'Foto: GTABase':'Foto do modelo base');
+  if(u){ $('#vnome').textContent=u.n; $('#vitfab').textContent='Versão única de '+fullName(d); $('#vlab').textContent=(PR['u'+u.k]||[]).length?'Seu print':(u.img?'Foto: '+(u.imgSrc||'GTABase'):'Foto do modelo base');
     const pr=(PR['u'+u.k]||[])[0]; const img=$('#vimg'); if(pr&&safeUrl(pr.url)) img.src=safeUrl(pr.url); else setImgK(img,u.img||d.gImg);
     $('#vun').innerHTML=`<div class="uhow">${esc(u.como)}</div>${u.perdivel?`<div class="uhow" style="color:#ffc75a"><b>Atenção:</b> ${esc(u.perdivel)}</div>`:''}`; }
   const ug=u&&S.u.has(u.k);
