@@ -91,7 +91,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .int-btn[aria-pressed="true"]{background:#ffd34d;color:#3a2600;border-color:#e0b020}
 a.ghost.lnk{display:inline-flex;align-items:center;text-decoration:none}
 .pic.spoil{filter:none}.pic.spoil img{filter:blur(22px) saturate(.6)}.pic.spoil::after{content:"🔒 História: toque para ver";position:absolute;inset:auto 0 8px 0;text-align:center;font:600 12px var(--f-body);color:#fff;text-shadow:0 1px 3px #000}
-#vmy{margin-top:12px}#vmy label{display:block;font:600 13px var(--f-body);margin-bottom:6px;opacity:.85}
+#vmy{margin-top:12px}.ureal{border:1px solid var(--line,rgba(255,255,255,.15));border-radius:8px;padding:6px 10px}.ureal summary{cursor:pointer;font-weight:600}.ureal .pic{margin:8px 0}.ureal .pic img{width:100%;height:auto;border-radius:6px;display:block}.ureal table{margin-top:6px}#vmy label{display:block;font:600 13px var(--f-body);margin-bottom:6px;opacity:.85}
 #vmyt{width:100%;min-height:74px;box-sizing:border-box;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:14px var(--f-body);padding:8px 10px;resize:vertical}
 #vmy small{display:block;opacity:.7;margin-top:4px}
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
@@ -797,7 +797,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 <dialog id="vit" aria-label="Vitrine">
   <div class="stage"><span class="lab" id="vlab"></span><img id="vimg" alt=""><button class="nav p" id="vprev" aria-label="Anterior">‹</button><button class="nav n" id="vnext" aria-label="Próximo">›</button>
     <div class="ctl"><button id="vswap">↻ Jogo / real</button><button id="vfs">Tela cheia</button><button id="vclose" aria-label="Fechar">Fechar ✕</button></div></div>
-  <div class="info"><div><div class="fab muted" id="vitfab"></div><h2 class="nome" id="vnome"></h2><div class="muted" id="vsub"></div><div id="vun" style="margin-top:8px"></div><div id="vthumbs" role="group" aria-label="Modelo base e versões únicas"></div><div id="vact"></div></div><div><div id="vspec"></div><div id="vmy" hidden><label for="vmyt">🚗 Meu carro (cor, upgrades, specs)</label><textarea id="vmyt" placeholder="Ex.: preto fosco, motor nível 4, turbo, rodas cromadas, placa LENDA"></textarea><small>Fica salvo neste aparelho e entra no backup. Use “Fotos do meu carro” para guardar a foto.</small></div></div></div>
+  <div class="info"><div><div class="fab muted" id="vitfab"></div><h2 class="nome" id="vnome"></h2><div class="muted" id="vsub"></div><div id="vun" style="margin-top:8px"></div><div id="vthumbs" role="group" aria-label="Modelo base e versões únicas"></div><div id="vact"></div></div><div><div id="vspec"></div><div id="vmy" hidden><label for="vmyt" id="vmyl">🚗 Meu carro (cor, upgrades, specs, observações)</label><textarea id="vmyt" placeholder="Ex.: preto fosco, motor nível 4, turbo, rodas cromadas, placa LENDA"></textarea><small>Fica salvo neste aparelho e entra no backup. Use “Fotos do meu carro” para guardar a foto.</small></div></div></div>
 </dialog>
 <dialog id="udlg" aria-label="Versão única"><div class="ux"><button class="ghost" id="uclose">Fechar ✕</button></div><div id="ubody"></div></dialog>
 <dialog id="pkdlg" aria-label="Perdíveis do capítulo"><div class="ux"><button class="ghost" id="pkclose">Fechar ✕</button></div><div id="pkbody"></div></dialog>
@@ -862,7 +862,7 @@ function vcard(d){
   const us=d.unicas.map(k=>UBY[k]).filter(Boolean);
   const un=us.length?`<div class="unicas"><h4>Versões únicas</h4>${us.slice(0,6).map(u=>`<div class="un">${S.u.has(u.k)?'✓ ':''}<b class="${u.spoiler?'spoil':''}">${esc(u.n)}</b>${u.perdivel?' <span class="b warn">Perdível</span>':''}<br><span class="sync ${u.spoiler?'spoil':''}">${esc(u.como)}</span>${(u.loc||u.aloc)?` <button class="linkbtn" data-goto-map="u:${esc(u.k)}">📍 Ver no mapa</button>`:''}</div>`).join('')}${us.length>6?`<div class="sync">e mais ${us.length-6}</div>`:''}<button class="linkbtn" data-goto-u="${d.id}">Ver na aba Versões únicas</button></div>`:'';
   const notes=[];
-  if(MY[d.id]) notes.push(`<b>Meu carro:</b> ${esc(MY[d.id])}`); if(d.garagem&&d.garagem.n) notes.push(`<b>Seu Diário:</b> ${esc(d.garagem.n)}`);
+  if(MY[d.id]) notes.push(`<b>Meu carro:</b> ${esc(MY[d.id])}`); us.forEach(u=>{ if(MY['u'+u.k]&&S.u.has(u.k)) notes.push(`<b>${esc(u.n)}:</b> ${esc(MY['u'+u.k])}`); }); if(d.garagem&&d.garagem.n) notes.push(`<b>Seu Diário:</b> ${esc(d.garagem.n)}`);
   if(d.nota) notes.push(`<b>Fontes:</b> ${esc(d.nota)}`);
   if(d.escopo!=='VI'&&d.real) notes.push(`<b>Atenção:</b> a GTA Wiki descreve este a partir de jogos anteriores; no VI pode ter mudanças.`);
   const onde=(d.onde||d.mf)?`<div class="onde"><b>Como conseguir</b>${d.onde?esc(d.onde)+' <span class="sync">(GTA Wiki)</span>':''}${d.mf?`${d.onde?'<br>':''}<a href="https://metaforge.app/gta-6/database/vehicles/${esc(d.mf)}" target="_blank" rel="noopener">📊 Velocidade, preço e onde achar (Metaforge) ↗</a>`:''}${d.gb?`<br><a href="${GB(d.gb)}" target="_blank" rel="noopener">🏁 Stats e fotos no GTABase ↗</a>`:''}</div>`:(d.gb?`<div class="onde"><b>Como conseguir</b><a href="${GB(d.gb)}" target="_blank" rel="noopener">🏁 Stats e fotos no GTABase ↗</a></div>`:'');
@@ -972,6 +972,15 @@ function makeMapBg(){ if(window.LPD) return makeLand(LPD);
     for(let i=0;i<BG.length;i+=2){ const x=BG[i]*BGG, y=BG[i+1]*BGG; g.fillRect((x-MB.x0)*sx-sz/2,(MB.y1-y)*sx-sz/2,sz,sz); }
     document.documentElement.style.setProperty('--mapbg',`url(${c.toDataURL()})`); }catch(e){}
 }
+function ureal(u){ const r=u.real; if(!r) return ''; const sp=r.specs||{}, c=r.cred;
+  const ph=r.img&&r.img in IDX?`<div class="pic real"><span class="lab">Real: ${esc(r.n)}</span><img data-k="${esc(r.img)}" alt="${esc(r.n)}" loading="lazy" decoding="async"></div>`:'';
+  return `<details class="ureal"><summary>🚘 Comparar com o carro real</summary>${ph}<table class="cmp"><thead><tr><th></th><th>No jogo</th><th>Real</th></tr></thead><tbody>
+    <tr><th scope="row">Modelo</th><td>${esc(r.jogo&&r.jogo.modelo||u.n)}</td><td>${esc(r.n)}</td></tr>
+    <tr><th scope="row">Carroceria</th><td>${esc(r.jogo&&r.jogo.carroceria||'—')}</td><td>${esc(sp.carroceria||'—')}</td></tr>
+    <tr><th scope="row">Motor</th><td>${esc(r.jogo&&r.jogo.motor||'—')}</td><td>${esc(sp.motor||'—')}</td></tr>
+    <tr><th scope="row">Tração</th><td>${esc(r.jogo&&r.jogo.tracao||'—')}</td><td>${esc(sp.layout||'—')}</td></tr>
+    <tr><th scope="row">Época</th><td>${esc(r.jogo&&r.jogo.ano||'—')}</td><td>${esc(sp.producao||'—')}</td></tr></tbody></table>
+    ${r.obs?`<div class="sync">${esc(r.obs)}</div>`:''}${c?`<div class="sync">Foto real: ${esc(c.autor||'autor não informado')}, ${esc(c.lic||'licença não informada')} (<a href="${esc(safeUrl(c.page))}" target="_blank" rel="noopener">Commons</a>). Dados do jogo: GTABase.</div>`:''}</details>`; }
 function ucard(u){
   const have=S.u.has(u.k), b=V.find(d=>d.id===u.base), key='u'+u.k, badges=[];
   if(have) badges.push('<span class="b own">Achei</span>');
@@ -989,6 +998,8 @@ function ucard(u){
       <div class="onde"><b>O que é e onde fica</b><span class="${u.spoiler?'spoil':''}" data-reveal>${esc(u.como)}</span></div>
       ${locBlock(u.loc||u.aloc,'u:'+u.k,u.mp,u.spoiler,!u.loc&&u.aloc?(u.rref?(u.rk==='ref'?'o local de referência ('+u.rref+')':'a região de '+u.rref):'o centro da área '+u.area):'')}
       ${u.perdivel?`<div class="nota"><b>Atenção:</b> ${esc(u.perdivel)}</div>`:''}
+      ${MY[key]?`<div class="nota"><b>📝 Observação:</b> ${esc(MY[key])}</div>`:''}
+      ${ureal(u)}
       ${u.val?`<div class="sync">Valor anotado: ${u.val.venda?'vende por '+money(u.val.venda):''}${u.val.registro?'registro '+money(u.val.registro):''} (${esc(u.val.fonte)})</div>`:''}
       ${b?`<div class="sync">Modelo base: <button class="linkbtn" data-goto-v="${b.id}">${esc(fullName(b))}</button>${b.real?' · real: '+esc(b.real):''}</div>`:''}
       <div class="btns"><button class="own-btn" data-own="u" data-id="${esc(u.k)}" aria-pressed="${have}">${have?'✓ Achei':'Marcar que achei'}</button>${intBtn(key)}<button class="ghost" data-prints="${key}" data-title="${esc(u.n)}">Prints${np?` (${np})`:''}</button>${u.gb?`<a class="ghost lnk" href="${GB(u.gb)}" target="_blank" rel="noopener">GTABase ↗</a>`:''}</div>
@@ -1426,7 +1437,7 @@ function vitExtra(){
   const ug=u&&S.u.has(u.k);
   $('#vact').innerHTML=u?`<button class="${ug?'on':'pri'}" data-vown-u="${esc(u.k)}">${ug?'✓ Achei':'Marcar que achei'}</button>${(u.loc||u.aloc)?`<button data-goto-map="u:${esc(u.k)}">📍 Ver no mapa</button>`:''}${intBtn('u'+u.k,'')}<button data-prints="u${esc(u.k)}" data-title="${esc(u.n)}">Prints</button>${u.gb?`<a href="${GB(u.gb)}" target="_blank" rel="noopener">🏁 GTABase ↗</a>`:''}`
     :`<button class="${have?'on':'pri'}" data-vown="${d.id}">${have?'✓ Tenho este':'Marcar que tenho'}</button><button data-cmp="${d.id}">⚔️ Comparar</button>${d.mf?`<a href="https://metaforge.app/gta-6/database/vehicles/${esc(d.mf)}" target="_blank" rel="noopener">📊 Desempenho ↗</a>`:''}${intBtn('v'+d.id,'')}<button data-prints="v${d.id}" data-title="${esc(fullName(d))}">📷 Fotos do meu carro</button>${d.gb?`<a href="${GB(d.gb)}" target="_blank" rel="noopener">🏁 GTABase ↗</a>`:''}`;
-  $('#vmy').hidden=!!u; if(!u){ const ta=$('#vmyt'); if(document.activeElement!==ta) ta.value=MY[d.id]||''; ta.dataset.id=d.id; }
+  { const ta=$('#vmyt'), mk=u?'u'+u.k:String(d.id); $('#vmy').hidden=false; $('#vmyl').textContent=u?'📝 Observação sobre esta versão':'🚗 Meu carro (cor, upgrades, specs, observações)'; ta.placeholder=u?'Ex.: presente do Moses, guardado na garagem de Ambrosia':'Ex.: preto fosco, motor nível 4, turbo, rodas cromadas, placa LENDA'; if(document.activeElement!==ta||ta.dataset.id!==mk) ta.value=MY[mk]||''; ta.dataset.id=mk; }
 }
 let MYT=0; $('#vmyt').addEventListener('input',e=>{ const id=e.target.dataset.id, v=e.target.value.trim(); if(!id) return; if(v) MY[id]=v; else delete MY[id]; clearTimeout(MYT); MYT=setTimeout(()=>{ keepLocal(); render(); },500); });
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-int]'); if(!b) return; e.preventDefault(); const k=b.dataset.int; S.i.has(k)?S.i.delete(k):S.i.add(k); keepLocal(); const on=S.i.has(k); document.querySelectorAll('[data-int="'+CSS.escape(k)+'"]').forEach(x=>{ x.setAttribute('aria-pressed',on); x.textContent=on?'⭐ Na lista':'☆ Quero'; }); toast(on?'Salvo na lista ⭐ Quero':'Removido da lista Quero'); if(F.v==='quero'||F.u==='quero') render(); });
@@ -1530,6 +1541,9 @@ async function initDb(){
   const tp=$('#totop'); addEventListener('scroll',()=>tp.classList.toggle('on',scrollY>900),{passive:true}); tp.addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
 })();
 /* ===================== v11: Agora, busca, capítulo, linha do tempo, backup, offline ===================== */
+function applySeed(L){ if(!Array.isArray(L)||!L.length) return; let done=LSG('leonida-seed',[]); if(!Array.isArray(done)) done=[]; const ks=new Set();
+  L.forEach(x=>{ if(!x||!x.id||done.includes(x.id)) return; (x.v||[]).forEach(id=>{S.v.add(id);ks.add('v');}); (x.u||[]).forEach(k=>{S.u.add(k);ks.add('u');}); Object.entries(x.my||{}).forEach(([k,t])=>{ if(!MY[k]) MY[k]=t; }); done.push(x.id); ks.add('my'); if(x.msg) setTimeout(()=>window.toast&&toast(x.msg),1800); });
+  if(!ks.size) return; try{localStorage.setItem('leonida-seed',JSON.stringify(done))}catch(e){} if(ks.has('v')) saveSet('v'); if(ks.has('u')) saveSet('u'); if(!ks.has('v')&&!ks.has('u')) keepLocal(); render(); }
 const LSG=(k,d)=>{ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } };
 const LSS=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
 const imgK=k=>k&&(k in IDX)?'img/'+k+'.webp':'';
@@ -1712,7 +1726,7 @@ loadData().then(D=>{
   opt('#vcls',[...new Set(V.map(d=>d.classe))].sort()); opt('#vfab',[...new Set(V.map(d=>d.fab).filter(Boolean))].sort((a,b)=>a.localeCompare(b)));
   opt('#uarea',[...new Set(U.map(u=>u.area).filter(Boolean))].sort()); opt('#wcat',[...new Set(W.map(w=>w.cat))]);
   try{const s=JSON.parse(localStorage.getItem('leonida-s2')||'null'); if(s){S.v=new Set(s.v||[]);S.u=new Set(s.u||[]);S.w=new Set(s.w||[]);S.e=new Set(s.e||[]);S.t=new Set(s.t||[]);S.i=new Set(s.i||[]);S.pk=new Set(s.pk||[]);MY=s.my||{};VAL=s.val||{};} else {const o=JSON.parse(localStorage.getItem('leonida-own')||'null'); if(Array.isArray(o)) S.v=new Set(o); else {S.v=new Set([22,49,85,86,89,164,192]);S.u=new Set(['monarch-avarus']);}}}catch(e){}
-  logInit(); bootTab(); initDb();
+  logInit(); applySeed(D.seed); bootTab(); initDb();
 }).catch(()=>{$('#vgrid').innerHTML='<p class="empty">Não consegui carregar o catálogo. Recarregue a página.</p>'});
 </script>
 <script>(function(){ const D=[...document.querySelectorAll('dialog')]; let mine=0, skip=false;
