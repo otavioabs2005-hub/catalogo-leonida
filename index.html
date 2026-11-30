@@ -140,6 +140,33 @@ a{color:var(--accent)}
 .pg b{font-family:var(--f-display);font-size:16px;text-transform:uppercase}
 .meter{height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin-top:6px}
 .meter i{display:block;height:100%;background:var(--accent)}
+.prog.ustrip{display:flex;overflow-x:auto;gap:8px;scroll-snap-type:x proximity;padding:12px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.ustrip .pg{flex:0 0 auto;width:150px;scroll-snap-align:start;padding:0;overflow:hidden;position:relative}
+.ustrip .pg .pth{display:block;height:64px;background:var(--chip) center/cover no-repeat}
+.ustrip .pg .pin{display:block;padding:6px 8px 8px}
+.ustrip .pg b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ustrip .pg.done{border-color:#2bb673}.ustrip .pg.done .meter i{background:#2bb673}
+.ugal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:10px;padding-top:12px}
+.ut{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:var(--chip);border:2px solid var(--line);cursor:pointer;padding:0;font:inherit;color:#fff;text-align:left;display:block;width:100%}
+.ut img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.ut img.on{opacity:1}
+.ut.spoil-t img{filter:blur(16px) saturate(.6)}
+.ut .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 6px;background:linear-gradient(transparent,rgba(10,3,20,.88))}
+.ut .cap b{display:block;font:700 13px/1.15 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.ut .cap small{display:block;font-size:11px;opacity:.8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ut .tg{position:absolute;top:6px;left:6px;display:flex;gap:4px;flex-wrap:wrap}
+.ut .tg span{font:700 10px var(--f-body);padding:2px 6px;border-radius:999px;background:rgba(10,3,20,.7);color:#fff}
+.ut .tg .w{background:#ffb15c;color:#3a2000}.ut .tg .q{background:#ffd34d;color:#3a2600}
+.ut .ck{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:rgba(10,3,20,.45);color:#fff;font:700 15px var(--f-body);display:grid;place-items:center;cursor:pointer}
+.ut.got{border-color:#2bb673}.ut.got .ck{background:#2bb673;border-color:#2bb673}
+#udlg{padding:0;max-width:min(560px,calc(100vw - 24px))}#udlg .card{border:0;margin:0}#udlg .ux{position:sticky;top:0;display:flex;justify-content:flex-end;padding:8px;background:var(--panel);z-index:2}
+.pkbar{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 4px;padding:12px 14px;border-radius:12px;border:2px solid #ffb15c;background:var(--warn-bg);color:var(--ink);font:600 14px var(--f-body);text-align:left;cursor:pointer}
+.pkbar .pki{font-size:22px}.pkbar .pkm{flex:1}.pkbar small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
+.pkbar.ok{border-color:#2bb673;background:transparent}
+#pkdlg{max-width:min(620px,calc(100vw - 24px))}#pkdlg .ux{display:flex;justify-content:flex-end}
+.pkl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.pkl li{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px}
+.pkl li.done{opacity:.6}.pkl li.done b{text-decoration:line-through}.pkl input{width:22px;height:22px;margin-top:2px;accent-color:#2bb673;flex:none}
+.pkl small{display:block;color:var(--muted);margin-top:2px}.pkl .dica{border-color:#ffb15c}
+.uhead{display:flex;align-items:center;gap:10px;padding-top:10px;font-size:13px;color:var(--muted)}.uhead b{color:var(--ink)}
 .duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:16px}
 .duel .card .pic{aspect-ratio:16/10}
 .dtable{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -368,6 +395,10 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
   background:linear-gradient(var(--accent),var(--accent)) 0 100%/3px 40% no-repeat,linear-gradient(var(--accent),var(--accent)) 5px 100%/3px 90% no-repeat,linear-gradient(var(--accent),var(--accent)) 10px 100%/3px 60% no-repeat;animation:eq .8s steps(4) infinite}
 @keyframes eq{25%{background-size:3px 90%,3px 30%,3px 80%}50%{background-size:3px 60%,3px 100%,3px 30%}75%{background-size:3px 100%,3px 50%,3px 70%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.card.rv{opacity:1;transform:none}}
+.psg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.psc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.ps,.pc{display:flex;flex-direction:column;gap:6px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:inherit;font:inherit;cursor:pointer}
+.ps .pl,.pc .pl{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ps .pl span,.pc .pl span{font-size:13px;opacity:.75;white-space:nowrap}
+.ps small,.pc small{font-size:12px;opacity:.7;line-height:1.35}.pc.done{border-color:#2e9e5b}.pc.done .pl span{color:#2e9e5b;opacity:1}
 </style>
 
 </head><body>
@@ -397,7 +428,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
       <h1>Catálogo <span>Leonida</span></h1>
       <p class="lede">Todos os veículos e armas do GTA VI com o modelo real ao lado, as versões únicas de carros e armas marcadas no mapa, e as encomendas do Randy e do Moses. O que você marca fica salvo.</p>
     </div>
-    <div><div class="stats" id="stats"></div><button class="replay" id="replay">▶ Ver a abertura</button></div>
+    <div><div class="stats" id="stats"></div><button class="pkbar" id="pkbar" hidden></button><button class="replay" id="replay">▶ Ver a abertura</button></div>
   </header>
 
   <nav class="tabs" role="tablist" id="tabs">
@@ -471,7 +502,8 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
         <span class="count" id="ucount"></span>
       </div>
     </div>
-    <div class="prog" id="uprog"></div>
+    <div class="prog ustrip" id="uprog"></div>
+    <div class="uhead" id="uhead"></div>
     <main class="grid small" id="ugrid"></main>
     <details class="guia"><summary>Como funcionam as versões únicas</summary>
       <ul>
@@ -537,6 +569,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
         <button class="chip" data-l="e" aria-pressed="true">Encomendas</button>
         <button class="chip" data-l="s" aria-pressed="false">Lojas e serviços</button>
         <button class="chip" data-l="falta" aria-pressed="false">Só o que falta</button>
+        <button class="chip" data-l="quero" aria-pressed="false">⭐ Rota dos Quero</button>
         <span class="count" id="mcount"></span>
       </div>
     </div>
@@ -579,6 +612,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
   <!-- PLATINA -->
   <section id="t-p" hidden>
     <div class="regras" id="pcap"></div>
+    <div class="psum" id="psum"></div>
     <div class="row" id="pchips" style="margin-top:12px"><button class="chip" data-f="todos" aria-pressed="true">Todos</button><button class="chip" data-f="faltam" aria-pressed="false">Faltam</button><button class="chip" data-f="feitos" aria-pressed="false">Conquistados</button></div>
     <main class="grid small" id="pgrid"></main>
     <p class="sync">Lista e dicas: seu Diário de Bordo no Notion (PowerPyx e GTABase). Só os 26 troféus visíveis aparecem aqui; os 28 ocultos são da história e ficam escondidos para não dar spoiler.</p>
@@ -619,6 +653,8 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
     <div class="ctl"><button id="vswap">↻ Jogo / real</button><button id="vfs">Tela cheia</button><button id="vclose">Fechar</button></div></div>
   <div class="info"><div><div class="fab muted" id="vitfab"></div><h2 class="nome" id="vnome"></h2><div class="muted" id="vsub"></div><div id="vun" style="margin-top:8px"></div><div id="vthumbs" role="group" aria-label="Modelo base e versões únicas"></div><div id="vact"></div></div><div><div id="vspec"></div><div id="vmy" hidden><label for="vmyt">🚗 Meu carro (cor, upgrades, specs)</label><textarea id="vmyt" placeholder="Ex.: preto fosco, motor nível 4, turbo, rodas cromadas, placa LENDA"></textarea><small>Fica salvo neste aparelho e entra no backup. Use “Fotos do meu carro” para guardar a foto.</small></div></div></div>
 </dialog>
+<dialog id="udlg" aria-label="Versão única"><div class="ux"><button class="ghost" id="uclose">Fechar ✕</button></div><div id="ubody"></div></dialog>
+<dialog id="pkdlg" aria-label="Perdíveis do capítulo"><div class="ux"><button class="ghost" id="pkclose">Fechar ✕</button></div><div id="pkbody"></div></dialog>
 <dialog id="pdlg">
   <div class="row" style="justify-content:space-between"><h3 class="nome" id="ptitle" style="font-size:22px"></h3><button class="ghost" id="pclose">Fechar</button></div>
   <div class="gal" id="pgal"></div>
@@ -628,7 +664,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 <script>
 const VAR={police:'Polícia',taxi:'Táxi',lifeguard:'Salva-vidas','monster truck':'Monster truck','ambulância aérea':'Ambulância aérea',civil:'Civil'};
 let CTY={},LASTV=[],V=[],U=[],W=[],IDX={},UBY={},TAB='v';
-const S={v:new Set(),u:new Set(),w:new Set(),e:new Set(),t:new Set(),i:new Set()}; let VAL={}, PR={}, MY={};
+const S={v:new Set(),u:new Set(),w:new Set(),e:new Set(),t:new Set(),i:new Set(),pk:new Set()}; let VAL={}, PR={}, MY={};
 const GB=s=>'https://www.gtabase.com/gta-6/vehicles/'+encodeURIComponent(s);
 const intBtn=(k,cls)=>{ const on=S.i.has(k); return `<button class="${cls===undefined?'ghost':cls} int-btn" data-int="${esc(k)}" aria-pressed="${on}" title="Salvar na lista Quero">${on?'⭐ Na lista':'☆ Quero'}</button>`; };
 const REF={}; const DOCS={v:'colecao/tenho',u:'colecao/unicas',w:'colecao/armas',val:'colecao/valores',pr:'colecao/prints',e:'colecao/encomendas',t:'colecao/trofeus'};
@@ -829,21 +865,39 @@ function renderUW(){
   $('#uprog').innerHTML=tile('',all)+cats.map(c=>tile(c,all.filter(o=>o.w.cat===c))).join('');
   const L=base.filter(o=>!UCAT||o.w.cat===UCAT).sort((a,b)=>(S.w.has(a.key)-S.w.has(b.key))||a.x.n.localeCompare(b.x.n));
   $('#ucount').textContent=`${L.length} de ${all.length}`;
-  const g=$('#ugrid'); g.innerHTML=L.length?L.map(wucard).join(''):'<p class="empty">Nada com esses filtros.</p>'; watchImgs(g);
+  const g=$('#ugrid'); g.className='grid small'; $('#uhead').innerHTML=''; $('#uprog').classList.remove('ustrip'); g.innerHTML=L.length?L.map(wucard).join(''):'<p class="empty">Nada com esses filtros.</p>'; watchImgs(g);
 }
 function renderU(){
   $('#uarea').hidden=UMODE==='w'; $('#utipo').hidden=UMODE==='w'; $$('#umode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===UMODE));
-  if(UMODE==='w') return renderUW();
+  if(UMODE==='w') return renderUW(); $('#uprog').classList.add('ustrip');
   const q=$('#uq').value.trim().toLowerCase(), a=$('#uarea').value, fl=F.u;
   const base=U.filter(u=>{ if(a&&u.area!==a) return false; if(TP.utipo&&vtp(u.base)!==TP.utipo) return false; if(fl==='tenho'&&!S.u.has(u.k)) return false; if(fl==='quero'&&!S.i.has('u'+u.k)) return false; if(fl==='faltam'&&S.u.has(u.k)) return false; if(fl==='perdivel'&&!u.perdivel) return false; if(fl==='edicao'&&!u.edicao) return false; if(fl==='mapa'&&!u.loc) return false; if(fl==='semponto'&&u.loc) return false;
     if(q){ const b=V.find(d=>d.id===u.base); const h=(u.n+' '+u.cat+' '+u.area+' '+u.como+' '+(u.mp||'')+' '+(b?b.nome+' '+(b.real||''):'')).toLowerCase(); if(!q.split(/\s+/).every(t=>h.includes(t))) return false; } return true; });
-  const cats=[...new Set(U.map(u=>u.cat))];
-  $('#uprog').innerHTML=`<button class="pg" data-cat="" aria-pressed="${!UCAT}"><b>Todas</b><div class="sync">${U.filter(u=>S.u.has(u.k)).length} de ${U.length}</div><div class="meter"><i style="width:${100*U.filter(u=>S.u.has(u.k)).length/U.length}%"></i></div></button>`+
-    cats.map(c=>{const all=U.filter(u=>u.cat===c), got=all.filter(u=>S.u.has(u.k)).length; return `<button class="pg" data-cat="${esc(c)}" aria-pressed="${UCAT===c}"><b>${esc(c)}</b><div class="sync">${got} de ${all.length}</div><div class="meter"><i style="width:${100*got/all.length}%"></i></div></button>`}).join('');
-  const L=base.filter(u=>!UCAT||u.cat===UCAT).sort((x,y)=>(S.u.has(x.k)-S.u.has(y.k))||x.n.localeCompare(y.n));
+  const cats=[...new Set(U.map(u=>u.cat))].map(c=>{ const all=U.filter(u=>u.cat===c); return {c,all,got:all.filter(u=>S.u.has(u.k)).length}; }).sort((a,b)=>((a.got===a.all.length)-(b.got===b.all.length))||(b.got/b.all.length-a.got/a.all.length)||a.c.localeCompare(b.c));
+  const pth=L=>{ const u=L.find(x=>x.img&&!x.spoiler); return u?` style="background-image:url('img/${esc(u.img)}.webp')"`:''; };
+  const tot=U.filter(u=>S.u.has(u.k)).length;
+  $('#uprog').innerHTML=`<button class="pg" data-cat="" aria-pressed="${!UCAT}"><span class="pth"${pth(U)}></span><span class="pin"><b>Todas</b><span class="sync">${tot} de ${U.length}</span><span class="meter"><i style="width:${100*tot/U.length}%"></i></span></span></button>`+
+    cats.map(({c,all,got})=>`<button class="pg${got===all.length?' done':''}" data-cat="${esc(c)}" aria-pressed="${UCAT===c}"><span class="pth"${pth(all)}></span><span class="pin"><b>${esc(c)}</b><span class="sync">${got===all.length?'✓ Completa':got+' de '+all.length}</span><span class="meter"><i style="width:${100*got/all.length}%"></i></span></span></button>`).join('');
+  const L=base.filter(u=>!UCAT||u.cat===UCAT).sort((x,y)=>(S.u.has(x.k)-S.u.has(y.k))||((y.perdivel?1:0)-(x.perdivel?1:0))||x.n.localeCompare(y.n));
   $('#ucount').textContent=`${L.length} de ${U.length}`;
-  const g=$('#ugrid'); g.innerHTML=L.length?L.map(ucard).join(''):'<p class="empty">Nada com esses filtros.</p>'; watchImgs(g);
+  const cg=UCAT?U.filter(u=>u.cat===UCAT):null;
+  $('#uhead').innerHTML=UCAT?`<b>${esc(UCAT)}</b> · ${cg.filter(u=>S.u.has(u.k)).length} de ${cg.length} achadas <button class="linkbtn" data-cat-clear>ver todas</button>`:'Toque numa foto para ver onde fica. O ✓ marca que você achou.';
+  const g=$('#ugrid'); g.className='ugal'; g.innerHTML=L.length?L.map(utile).join(''):'<p class="empty">Nada com esses filtros.</p>'; watchImgs(g);
 }
+function utile(u){
+  const b=V.find(d=>d.id===u.base), have=S.u.has(u.k), ik=(PR['u'+u.k]||[])[0];
+  const k=u.img||(b&&b.gImg), tg=[];
+  if(u.perdivel) tg.push('<span class="w">Perdível</span>'); if(S.i.has('u'+u.k)) tg.push('<span class="q">⭐</span>'); if(u.edicao) tg.push('<span>Edição</span>');
+  const nm=u.spoiler?'🔒 Versão da história':u.n;
+  const img=ik&&safeUrl(ik.url)?`<img class="on" src="${esc(safeUrl(ik.url))}" alt="">`:(k?`<img data-k="${esc(k)}" alt="" decoding="async">`:'');
+  return `<div class="ut${have?' got':''}${u.spoiler?' spoil-t':''}" role="button" tabindex="0" data-uopen="${esc(u.k)}" aria-label="${esc(nm)}">${img}<span class="tg">${tg.join('')}</span><button class="ck" data-own="u" data-id="${esc(u.k)}" aria-pressed="${have}" aria-label="${have?'Desmarcar':'Marcar que achei'}">${have?'✓':''}</button><span class="cap"><b>${esc(nm)}</b><small>${esc([u.area,b&&b.nome].filter(Boolean).join(' · '))}</small></span></div>`;
+}
+let UOPEN=''; function uOpen(k){ const u=UBY[k]; if(!u) return; UOPEN=k; $('#ubody').innerHTML=ucard(u); watchImgs($('#ubody')); if(!$('#udlg').open) $('#udlg').showModal(); }
+$('#uclose').addEventListener('click',()=>$('#udlg').close());
+$('#udlg').addEventListener('close',()=>{ UOPEN=''; });
+$('#udlg').addEventListener('click',e=>{ if(e.target===$('#udlg')) $('#udlg').close(); });
+document.addEventListener('click',e=>{ if(e.target.closest('.ck')) return; const t=e.target.closest('[data-uopen]'); if(t){ uOpen(t.dataset.uopen); return; } if(e.target.closest('[data-cat-clear]')){ UCAT=''; renderU(); } });
+document.addEventListener('keydown',e=>{ const t=e.target.closest&&e.target.closest('[data-uopen]'); if(t&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); uOpen(t.dataset.uopen); } });
 
 /* ---------- armas ---------- */
 function wcard(w){
@@ -894,14 +948,14 @@ function renderD(){
 }
 
 /* ---------- mapa ---------- */
-const ML={u:true,w:true,e:true,s:false,falta:false}; let MSEL='', MV=null, MITEMS=[];
+const ML={u:true,w:true,e:true,s:false,falta:false,quero:false}; let MSEL='', MV=null, MITEMS=[];
 try{ const sv=JSON.parse(localStorage.getItem('leonida-mf')||'null'); if(sv){ Object.assign(ML,sv.ml||{}); if(sv.mv&&sv.mv.w>0) MV=sv.mv; if(sv.tp) setTimeout(()=>{ TP.mtipo=sv.tp; $$('#mtipo .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tp===sv.tp)); },0); } }catch(e){}
 setTimeout(()=>$$('#mchips .chip').forEach(c=>c.setAttribute('aria-pressed',!!ML[c.dataset.l])),0);
 function mSave(){ try{ localStorage.setItem('leonida-mf',JSON.stringify({ml:ML,mv:MV,tp:TP.mtipo||''})); }catch(e){} }
 const SVGNS='http://www.w3.org/2000/svg';
 function mItems(){
   const L=[];
-  U.forEach(u=>{ const lc=u.loc||u.aloc; if(lc) L.push({t:'u',ap:!u.loc,tp:vtp(u.base),ref:'u:'+u.k,n:u.n+(u.loc?'':' (aproximado)'),x:lc[0],y:lc[1],got:S.u.has(u.k),sp:u.spoiler}); });
+  U.forEach(u=>{ const lc=u.loc||u.aloc; if(lc) L.push({q:S.i.has('u'+u.k),t:'u',ap:!u.loc,tp:vtp(u.base),ref:'u:'+u.k,n:u.n+(u.loc?'':' (aproximado)'),x:lc[0],y:lc[1],got:S.u.has(u.k),sp:u.spoiler}); });
   W.forEach(w=>w.unicas.forEach((x,i)=>{ const lc=x.loc||x.aloc; if(lc) L.push({t:'w',melee:/corpo|faca|taco|melee/i.test(w.cat+' '+w.nome),ap:!x.loc,ref:'w:'+w.k+':'+i,n:x.n+(x.loc?'':' (aproximado)'),x:lc[0],y:lc[1],got:S.w.has(w.k+':'+i),sp:x.spoiler}); }));
   E.forEach(e=>L.push({t:'e',who:e.who,tp:vtp(e.v),ref:'e:'+e.id,n:e.n+(e.who==='randy'?' (Randy)':' (Moses)'),x:e.loc[0],y:e.loc[1],got:S.e.has(e.id)}));
   POI.filter(p=>p.c!=='city-town').forEach((p,i)=>p.c!=='landmark'&&L.push({t:'s',c:p.c,ref:'s:'+i,n:p.n+' · '+(POIN[p.c]||''),x:p.x,y:p.y,got:false}));
@@ -922,7 +976,7 @@ function mDrawPts(){
   if(!MV) return; const k=mScale(), r=Math.max(5.5*k,8), fs=13*k;
   const zoomed=MV.w<mFull().w/2.6;
   $('#mlab').innerHTML=POI.filter(p=>p.c==='city-town'||(zoomed&&p.c==='landmark')).map(p=>p.c==='landmark'?`<text class="lm" x="${p.x}" y="${-p.y+18*k}" font-size="${10.5*k}" stroke-width="${2.5*k}" text-anchor="middle">${esc(p.n)}</text>`:`<text x="${p.x}" y="${-p.y}" font-size="${fs*1.15}" stroke-width="${3.5*k}" text-anchor="middle">${esc(p.n)}</text>`).join('');
-  const L=MITEMS.filter(m=>ML[m.t]&&!(ML.falta&&m.got&&m.t!=='s')&&!(TP.mtipo&&(m.t==='w'||m.t==='s'||m.tp!==TP.mtipo)));
+  const L=MITEMS.filter(m=>(ML.quero?m.q:ML[m.t])&&!(ML.falta&&m.got&&m.t!=='s')&&!(TP.mtipo&&(m.t==='w'||m.t==='s'||m.tp!==TP.mtipo)));
   $('#mcount').textContent=`${L.length} pontos`;
   const ord={s:0,e:1,w:2,u:3}; L.sort((a,b)=>ord[a.t]-ord[b.t]||(a.ref===MSEL)-(b.ref===MSEL));
   const zf0=Math.min(1,Math.max(.55,mFull().w/MV.w/4)), cs=30*k*zf0*1.25, groups=new Map(), single=[];
@@ -947,9 +1001,14 @@ function mFocus(ref){
   const F0=mFull(), w=F0.w/6, h=F0.h/6; MV={x:m.x-w/2,y:-m.y-h/2,w,h}; mSetVB(); mInfo(ref);
 }
 let ME=null, MPICK=false; try{ME=JSON.parse(localStorage.getItem('leonida-me')||'null')}catch(e){}
-function mDrawMe(){ const g=$('#mmeg'); if(!ME||!MV){ g.innerHTML=''; return; } const k=mScale(); g.innerHTML=`<circle cx="${ME[0]}" cy="${-ME[1]}" r="${16*k}" fill="none" stroke="#2b7fff" stroke-width="${3*k}"/><circle cx="${ME[0]}" cy="${-ME[1]}" r="${6*k}" fill="#2b7fff"/>`; }
+function qRoute(){ const L=MITEMS.filter(m=>m.q&&!m.got); if(!L.length) return []; let cur=ME||[L[0].x,L[0].y]; const out=[], left=[...L]; while(left.length){ let bi=0,bd=1/0; left.forEach((m,i)=>{ const d=Math.hypot(m.x-cur[0],m.y-cur[1]); if(d<bd){bd=d;bi=i;} }); const m=left.splice(bi,1)[0]; out.push(m); cur=[m.x,m.y]; } return out; }
+function mDrawMe(){ const g=$('#mmeg'); if(!MV){ g.innerHTML=''; return; } const k=mScale(); let rt='';
+  if(ML.quero){ const R=qRoute(); const pts=(ME?[ME]:[]).concat(R.map(m=>[m.x,m.y])); if(pts.length>1) rt=`<polyline points="${pts.map(p=>p[0]+','+(-p[1])).join(' ')}" fill="none" stroke="#ffb020" stroke-width="${3*k}" stroke-dasharray="${8*k} ${6*k}" stroke-linecap="round" opacity=".9"/>`+R.map((m,i)=>`<text x="${m.x+16*k}" y="${-m.y-12*k}" font-size="${13*k}" font-weight="700" fill="#ffb020" stroke="#000" stroke-width="${3*k}" paint-order="stroke">${i+1}</text>`).join(''); }
+  if(!ME){ g.innerHTML=rt; return; } g.innerHTML=rt+`<circle cx="${ME[0]}" cy="${-ME[1]}" r="${16*k}" fill="none" stroke="#2b7fff" stroke-width="${3*k}"/><circle cx="${ME[0]}" cy="${-ME[1]}" r="${6*k}" fill="#2b7fff"/>`; }
 function renderNear(){
-  const box=$('#mnear'); if(!ME){ box.innerHTML='<p class="sync">Dica: toque em 📍 e depois no mapa onde você está para ver o que falta pegar por perto.</p>'; return; }
+  const box=$('#mnear');
+  if(ML.quero){ const R=qRoute(); box.innerHTML=`<h3 class="nome" style="font-size:18px;margin:12px 0 0">⭐ Rota dos Quero</h3>${R.length?`<ol class="near">${R.map((m,i)=>`<li><i style="background:#ffb020"></i><span>${i+1}. ${esc(m.sp?'Versão da história':m.n)}</span><button class="ghost" data-mgo="${esc(m.ref)}">Ver</button></li>`).join('')}</ol><p class="sync">Ordem pelo ponto mais próximo ${ME?'de onde você marcou que está':'do primeiro da lista (toque em 📍 para começar de onde você está)'}, em linha reta. Só entram versões únicas com ponto no mapa.</p>`:'<p class="sync">Nenhum item da lista ⭐ Quero com ponto no mapa. Marque ☆ Quero nas versões únicas que você quer buscar.</p>'}`; return; }
+  if(!ME){ box.innerHTML='<p class="sync">Dica: toque em 📍 e depois no mapa onde você está para ver o que falta pegar por perto.</p>'; return; }
   const col={u:'var(--accent)',w:'var(--teal)',e:'#ffb020'};
   const L=MITEMS.filter(m=>m.t!=='s'&&!m.got&&!m.sp&&(!TP.mtipo||m.tp===TP.mtipo)).map(m=>({m,d:Math.hypot(m.x-ME[0],m.y-ME[1])})).sort((a,b)=>a.d-b.d).slice(0,10);
   box.innerHTML=`<h3 class="nome" style="font-size:18px;margin:12px 0 0">O que falta perto de você</h3><ul class="near">${L.map((o,i)=>`<li><i style="background:${col[o.m.t]}"></i><span>${i+1}. ${esc(o.m.n)}</span><button class="ghost" data-mgo="${esc(o.m.ref)}">Ver</button></li>`).join('')||'<li>Você já pegou tudo que tem ponto no mapa. 🎉</li>'}</ul><p class="sync">Ordem pela distância em linha reta. <button class="linkbtn" id="mmeclr">Apagar minha posição</button></p>`;
@@ -975,7 +1034,7 @@ function renderM(){
   $('#legbtn').addEventListener('click',()=>{ const l=$('#mleg'); l.hidden=!l.hidden; $('#legbtn').setAttribute('aria-expanded',!l.hidden); $('#legbtn').textContent=l.hidden?'Legenda':'Fechar legenda'; });
   $('#mme').addEventListener('click',()=>{ MPICK=!MPICK; $('#mme').setAttribute('aria-pressed',MPICK); $('#mhint').hidden=!MPICK; });
   $('#mnear').addEventListener('click',e=>{ const g=e.target.closest('[data-mgo]'); if(g){ mFocus(g.dataset.mgo); $('#minfo').scrollIntoView({behavior:'smooth',block:'nearest'}); } if(e.target.id==='mmeclr'){ ME=null; try{localStorage.removeItem('leonida-me')}catch(err){} mDrawMe(); renderNear(); } });
-  $('#mchips').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; ML[b.dataset.l]=!ML[b.dataset.l]; b.setAttribute('aria-pressed',ML[b.dataset.l]); mDrawPts(); renderNear(); mSave(); });
+  $('#mchips').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; ML[b.dataset.l]=!ML[b.dataset.l]; b.setAttribute('aria-pressed',ML[b.dataset.l]); mDrawPts(); mDrawMe(); renderNear(); mSave(); });
   $('#mq').addEventListener('change',()=>{ const v=$('#mq').value.trim().toLowerCase(); const m=MITEMS.find(x=>x.n.toLowerCase()===v)||MITEMS.find(x=>x.n.toLowerCase().includes(v)); if(m) mFocus(m.ref); });
   addEventListener('resize',()=>{ if(TAB==='m') mDrawPts(); });
 })();
@@ -1043,13 +1102,54 @@ function renderP(){
     <p style="margin:8px 0 0"><b>${feitos} de ${TROF.length}</b> troféus visíveis marcados. O jogo tem ${tot} no total: ${TROF.length} visíveis, 28 ocultos da história e a platina.</p>
     ${CAP?`<p style="margin:6px 0 0">Você está no <b>Capítulo ${CAP}</b> (atualizado em ${esc(CAPD)}). Me avise quando avançar que eu atualizo as dicas e os perdíveis.</p>`:''}
     <p class="sync" style="margin:6px 0 0">No catálogo: ${nu}/${U.length} versões únicas, ${nw} armas únicas e ${ne} encomendas entregues.</p>`;
+  { const bar=(l,n,t,go,sub)=>`<button class="ps"${go?` data-psgo="${go}"`:''}><span class="pl"><b>${esc(l)}</b><span>${n} de ${t}${t?` · ${Math.round(100*n/t)}%`:''}</span></span><span class="meter"><i style="width:${t?100*n/t:0}%"></i></span>${sub?`<small>${sub}</small>`:''}</button>`;
+    const pk=pkItems(), npk=pk.filter(pkDone).length;
+    const nwt=W.reduce((n,w)=>n+w.unicas.length,0), qv=[...S.i].filter(k=>k[0]==='v'&&!S.v.has(+k.slice(1))).length, qu=[...S.i].filter(k=>k[0]==='u'&&!S.u.has(k.slice(1))).length;
+    const cats={}; U.forEach(u=>{ if(!u.cat) return; const c=cats[u.cat]||(cats[u.cat]={t:0,n:0,f:[]}); c.t++; if(S.u.has(u.k)) c.n++; else if(!u.spoiler) c.f.push(u.n); });
+    const cl=Object.entries(cats).sort((a,b)=>(b[1].n/b[1].t-a[1].n/a[1].t)||a[0].localeCompare(b[0]));
+    $('#psum').innerHTML=`<h3 class="nome" style="font-size:20px;margin:16px 0 8px">Resumo do progresso</h3><div class="psg">
+      ${(pk.length?bar('Perdíveis do Cap. '+CAP,npk,pk.length,'pk',npk<pk.length?'Faça antes do assalto final':'Tudo garantido'):'')}
+      ${bar('Troféus visíveis',TROF.filter(t=>S.t.has(t.k)).length,TROF.length,'')}
+      ${bar('Versões únicas',U.filter(u=>S.u.has(u.k)).length,U.length,'u')}
+      ${bar('Armas únicas',S.w.size,nwt,'w')}
+      ${bar('Encomendas',S.e.size,E.length,'e')}
+      ${bar('Veículos na garagem',S.v.size,V.length,'v')}
+    </div>${qv+qu?`<p class="sync" style="margin:8px 0 0">⭐ Na sua lista "Quero" faltam ${qv} veículos e ${qu} versões únicas. Use a "Rota dos Quero" no mapa.</p>`:''}
+    <div class="row" style="margin-top:10px"><button class="ghost" id="pnotion">📋 Copiar resumo para o Notion</button></div>
+    <h4 style="margin:16px 0 6px">Coleções de versões únicas</h4><div class="psc">${cl.map(([c,o])=>`<button class="pc${o.n===o.t?' done':''}" data-pscat="${esc(c)}"><span class="pl"><b>${esc(c)}</b><span>${o.n===o.t?'✓ Completa':o.n+' de '+o.t}</span></span><span class="meter"><i style="width:${100*o.n/o.t}%"></i></span>${o.n<o.t&&o.f.length?`<small>Faltam: ${esc(o.f.slice(0,4).join(', '))}${o.f.length>4?' e mais '+(o.f.length-4):''}</small>`:''}</button>`).join('')}</div>`; }
   const L=TROF.filter(t=>{const h=S.t.has(t.k); return F.p==='faltam'?!h:F.p==='feitos'?h:true;});
   $('#pgrid').innerHTML=L.map(t=>{ const h=S.t.has(t.k); return `<article class="card${h?' own':''}"><div class="head"><div><div class="fab">Troféu ${esc(t.tier)}</div><h2 class="nome">${esc(t.n)}</h2></div><div class="badges">${h?'<span class="b own">Conquistado</span>':''}${t.warn?'<span class="b warn">Atenção</span>':''}</div></div>
     <div class="body"><div class="onde"><b>Como conseguir</b>${esc(t.t)}</div><div class="btns"><button class="own-btn" data-ownt="${esc(t.k)}" aria-pressed="${h}">${h?'✓ Conquistado':'Marcar como conquistado'}</button></div></div></article>`; }).join('')||'<p class="empty">Nada aqui.</p>';
 }
 $('#pchips').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F.p=b.dataset.f; $$('#pchips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderP();});
+
+/* ---------- perdíveis do capítulo ---------- */
+const PKL=[
+ {k:'cp-caixas',cap:3,n:'Company Property: entregar todas as caixas',d:'Missão do Cap. 3.'},
+ {k:'sw-kalinga',cap:3,n:'Safe Word: escolher "praticar agora" e pegar a Kalinga .50',d:'É a Gil’s Kalinga .50 da aba Armas.',w:'wfairview-kalinga-50:2'},
+ {k:'ml-interrogado',cap:3,n:'The Missing Link: conseguir "Totalmente interrogado"',d:'Missão do Cap. 3.'},
+ {k:'ml-monty',cap:3,n:'The Missing Link: pegar a pistola do Monty',d:'Pegue durante a missão.'},
+ {k:'hc-torres',cap:3,n:'Hidden Charges: armar as 3 torres',d:'Missão do Cap. 3.'},
+ {k:'u-growler',cap:3,n:'Vanessa’s Growler',d:'Garagem atrás do Auntie’s Place; o código está no notebook de Bayside.',u:'vanessa-s-growler'},
+ {k:'save-slot',cap:3,n:'Salvar em outro slot antes do assalto final',d:'O assalto final não tem replay.',dica:1},
+ {k:'heist-dica',cap:3,n:'No assalto: nocautear o segurança só depois do "Alarme desativado" e pegar primeiro os 10 pacotes do meio',d:'Dica do seu Diário.',dica:1}
+];
+const pkDone=x=>x.u?S.u.has(x.u):x.w?S.w.has(x.w):S.pk.has(x.k);
+function pkItems(){ return PKL.filter(x=>CAP&&x.cap===CAP); }
+function renderPk(){ const L=pkItems(), b=$('#pkbar'); if(!L.length){ b.hidden=true; return; }
+  const n=L.filter(pkDone).length; b.hidden=false; b.classList.toggle('ok',n===L.length);
+  b.innerHTML=`<span class="pki">${n===L.length?'✅':'⚠️'}</span><span class="pkm">${n===L.length?'Tudo pronto para fechar o Cap. '+CAP:'Perdíveis antes do fim do Cap. '+CAP+': '+n+' de '+L.length+' feitos'}<small>${n===L.length?'Pode seguir com o assalto final.':'Toque para ver o que falta. Alguns somem para sempre depois do assalto final.'}</small></span><span>›</span>`;
+  if($('#pkdlg').open) pkDraw(); }
+function pkDraw(){ const L=pkItems();
+  $('#pkbody').innerHTML=`<h3 class="nome" style="font-size:22px;margin:0 0 4px">Antes do fim do Cap. ${CAP}</h3><p class="sync" style="margin:0">Fonte: seu Diário de Bordo. Itens com ✓ automático são marcados quando você marca a versão única ou a arma no app.</p>
+  <ul class="pkl">${L.map(x=>{ const d=pkDone(x); return `<li class="${d?'done':''}${x.dica?' dica':''}"><input type="checkbox" data-pk="${esc(x.k)}" ${d?'checked':''} aria-label="${esc(x.n)}"><span><b>${esc(x.n)}</b><small>${esc(x.d)}${x.u?' · aparece na aba Versões únicas':''}${x.w?' · marcado junto com a aba Armas':''}</small></span></li>`; }).join('')}</ul>`; }
+$('#pkbar').addEventListener('click',()=>{ pkDraw(); $('#pkdlg').showModal(); });
+$('#pkclose').addEventListener('click',()=>$('#pkdlg').close());
+$('#pkdlg').addEventListener('change',e=>{ const c=e.target.closest('[data-pk]'); if(!c) return; const x=PKL.find(i=>i.k===c.dataset.pk); if(!x) return;
+  if(x.u){ c.checked?S.u.add(x.u):S.u.delete(x.u); saveSet('u'); } else if(x.w){ c.checked?S.w.add(x.w):S.w.delete(x.w); saveSet('w'); } else { c.checked?S.pk.add(x.k):S.pk.delete(x.k); keepLocal(); }
+  render(); pkDraw(); });
 const R={v:renderV,u:renderU,w:renderW,d:renderD,m:renderM,e:renderE,r:renderR,o:renderO,p:renderP};
-function render(){ stats(); R[TAB](); }
+function render(){ stats(); renderPk(); R[TAB](); if(UOPEN&&$('#udlg').open){ const y=$('#udlg').scrollTop; uOpen(UOPEN); $('#udlg').scrollTop=y; } }
 function setTab(t){ if(TAB==='m'&&t!=='m'){ const bg=$('#mbg'); if(bg) bg.innerHTML=''; $('#mpts').innerHTML=''; } TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['v','u','w','d','m','e','r','o','p'].forEach(x=>$('#t-'+x).hidden=x!==t); if(t==='d') dList(); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setTab(b.dataset.t);});
 function chips(id,k){ $(id).addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F[k]=b.dataset.f; $$(id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();}); }
@@ -1059,10 +1159,29 @@ $('#umode').addEventListener('click',e=>{const b=e.target.closest('button'); if(
 ['#vq','#uq','#wq'].forEach(s=>$(s).addEventListener('input',render));
 ['#vcls','#vfab','#vord','#uarea','#wcat'].forEach(s=>$(s).addEventListener('change',render));
 ['#da','#db'].forEach(s=>$(s).addEventListener('input',renderD)); $('#dmode').addEventListener('change',()=>{$('#da').value='';$('#db').value='';dList();renderD();});
+function notionCopy(){
+  const hoje=new Date().toLocaleDateString('pt-BR'), L=[];
+  const nm=k=>{ if(k[0]==='v'){ const x=V.find(v=>v.id===+k.slice(1)); return x?(x.fab?x.fab+' ':'')+x.nome:null; } const u=UBY[k.slice(1)]; return u?u.n:null; };
+  L.push('## Progresso no Catálogo Leonida ('+hoje+')');
+  if(CAP) L.push('Capítulo atual: '+CAP);
+  L.push('- Troféus visíveis: '+TROF.filter(t=>S.t.has(t.k)).length+'/'+TROF.length);
+  L.push('- Versões únicas: '+U.filter(u=>S.u.has(u.k)).length+'/'+U.length);
+  L.push('- Armas únicas: '+S.w.size+'/'+W.reduce((n,w)=>n+w.unicas.length,0));
+  L.push('- Encomendas: '+S.e.size+'/'+E.length);
+  L.push('- Veículos na garagem: '+S.v.size);
+  const pk=pkItems(); if(pk.length) L.push('','### Perdíveis do Cap. '+CAP); pk.forEach(x=>L.push('- ['+(pkDone(x)?'x':' ')+'] '+x.n));
+  const q=[...S.i].map(nm).filter(Boolean); if(q.length){ L.push('','### Lista Quero'); q.forEach(n=>L.push('- '+n)); }
+  const g=[...S.v].map(id=>nm('v'+id)).filter(Boolean); if(g.length){ L.push('','### Minha garagem'); g.forEach(n=>L.push('- '+n)); }
+  const t=L.join('\n');
+  const ok=()=>{ $('#sync').textContent='Resumo copiado. Cole numa página do seu hub GTA VI no Notion.'; toast('Resumo copiado para colar no Notion'); };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,()=>prompt('Copie o resumo:',t)); else prompt('Copie o resumo:',t);
+}
+$('#psum').addEventListener('click',e=>{ if(e.target.closest('#pnotion')){ notionCopy(); return; } const c=e.target.closest('[data-pscat]'); if(c){ setTab('u'); UMODE='v'; UCAT=c.dataset.pscat; $('#uq').value=''; renderU(); window.scrollTo({top:0}); return; }
+  const g=e.target.closest('[data-psgo]'); if(!g) return; const t=g.dataset.psgo; if(t==='pk'){ $('#pkbar').click(); return; } setTab(t); window.scrollTo({top:0}); });
 $('#uprog').addEventListener('click',e=>{const b=e.target.closest('.pg'); if(!b) return; UCAT=b.dataset.cat; renderU();});
 
 /* ---------- salvar ---------- */
-function keepLocal(){ try{localStorage.setItem('leonida-s2',JSON.stringify({v:[...S.v],u:[...S.u],w:[...S.w],e:[...S.e],t:[...S.t],i:[...S.i],my:MY,val:VAL}))}catch(e){} }
+function keepLocal(){ try{localStorage.setItem('leonida-s2',JSON.stringify({v:[...S.v],u:[...S.u],w:[...S.w],e:[...S.e],t:[...S.t],i:[...S.i],pk:[...S.pk],my:MY,val:VAL}))}catch(e){} }
 const queue={};
 function save(k,data){ keepLocal(); if(k==='pr'){ try{localStorage.setItem('leonida-prints',JSON.stringify(Object.fromEntries(Object.entries(PR).map(([a,L])=>[a,L.map(p=>({id:p.id}))]))))}catch(e){} } const ref=REF[k]; if(!ref) return; queue[k]=(queue[k]||Promise.resolve()).then(()=>ref.set(data)).catch(()=>{$('#sync').textContent='Não consegui salvar online; ficou salvo neste navegador.'}); }
 const saveSet=k=>save(k,{ids:[...S[k]],atualizado:new Date().toISOString()});
@@ -1075,7 +1194,7 @@ document.addEventListener('click',e=>{
     else if(t==='w'){ const w=W.find(x=>x.k===a); setTab('w'); $('#wq').value=w?w.nome:''; renderW(); }
     else if(t==='e'){ setTab('e'); }
     window.scrollTo({top:0}); return; }
-  const gm=e.target.closest('[data-goto-map]'); if(gm){ if($('#vit').open) $('#vit').close(); const ref=gm.dataset.gotoMap; setTab('m'); window.scrollTo({top:0}); requestAnimationFrame(()=>mFocus(ref)); return; }
+  const gm=e.target.closest('[data-goto-map]'); if(gm){ if($('#vit').open) $('#vit').close(); if($('#udlg').open) $('#udlg').close(); const ref=gm.dataset.gotoMap; setTab('m'); window.scrollTo({top:0}); requestAnimationFrame(()=>mFocus(ref)); return; }
   const o=e.target.closest('[data-own]'); if(o){ const k=o.dataset.own, id=k==='v'?Number(o.dataset.id):o.dataset.id; S[k].has(id)?S[k].delete(id):S[k].add(id); saveSet(k); render(); if(TAB==='m'&&MSEL) mInfo(MSEL); return; }
   const gv=e.target.closest('[data-goto-v]'); if(gv){ const d=V.find(x=>x.id===Number(gv.dataset.gotoV)); setTab('v'); $('#vq').value=d?d.nome:''; F.v='todos'; renderV(); window.scrollTo({top:0}); return; }
   const gu=e.target.closest('[data-goto-u]'); if(gu){ const d=V.find(x=>x.id===Number(gu.dataset.gotoU)); setTab('u'); $('#uq').value=d?d.nome:''; UCAT=''; renderU(); window.scrollTo({top:0}); return; }
@@ -1170,8 +1289,8 @@ const IDB=new Promise((ok,no)=>{try{const r=indexedDB.open('leonida',1);r.onupgr
 const idb=(mode,fn)=>IDB.then(db=>new Promise((ok,no)=>{const t=db.transaction('prints',mode);const st=t.objectStore('prints');const r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error);}));
 const LOCALASSETS={async upload(f){const id='p'+Date.now()+Math.random().toString(36).slice(2,7);await idb('readwrite',st=>st.put(f,id));return {id,url:URL.createObjectURL(f)};}};
 async function loadLocalPrints(){ try{ const m=JSON.parse(localStorage.getItem('leonida-prints')||'{}'); for(const k in m){ for(const p of m[k]){ const b=await idb('readonly',st=>st.get(p.id)); p.url=b?URL.createObjectURL(b):''; } m[k]=m[k].filter(p=>p.url); } PR=m; render(); }catch(e){} }
-$('#bexp').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:[...S.v],u:[...S.u],w:[...S.w],e:[...S.e],t:[...S.t],i:[...S.i],my:MY,val:VAL,em:new Date().toISOString()})],{type:'application/json'}));a.download='catalogo-leonida-backup.json';a.click();});
-$('#bimp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());S.v=new Set(d.v||[]);S.u=new Set(d.u||[]);S.w=new Set(d.w||[]);S.e=new Set(d.e||[]);S.t=new Set(d.t||[]);S.i=new Set(d.i||[]);MY=d.my||{};VAL=d.val||{};keepLocal();render();$('#sync').textContent='Backup importado.';}catch(err){$('#sync').textContent='Esse arquivo não é um backup do Catálogo.';}});
+$('#bexp').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:[...S.v],u:[...S.u],w:[...S.w],e:[...S.e],t:[...S.t],i:[...S.i],pk:[...S.pk],my:MY,val:VAL,em:new Date().toISOString()})],{type:'application/json'}));a.download='catalogo-leonida-backup.json';a.click();});
+$('#bimp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());S.v=new Set(d.v||[]);S.u=new Set(d.u||[]);S.w=new Set(d.w||[]);S.e=new Set(d.e||[]);S.t=new Set(d.t||[]);S.i=new Set(d.i||[]);S.pk=new Set(d.pk||[]);MY=d.my||{};VAL=d.val||{};keepLocal();render();$('#sync').textContent='Backup importado.';}catch(err){$('#sync').textContent='Esse arquivo não é um backup do Catálogo.';}});
 async function initDb(){
   const sync=$('#sync');
   if(!window.claude||!claude.use){ sync.textContent=''; ASSETS=LOCALASSETS; loadLocalPrints(); return; }
@@ -1248,7 +1367,7 @@ loadData().then(D=>{
   const opt=(sel,L)=>$(sel).insertAdjacentHTML('beforeend',L.map(x=>`<option>${esc(x)}</option>`).join(''));
   opt('#vcls',[...new Set(V.map(d=>d.classe))].sort()); opt('#vfab',[...new Set(V.map(d=>d.fab).filter(Boolean))].sort((a,b)=>a.localeCompare(b)));
   opt('#uarea',[...new Set(U.map(u=>u.area).filter(Boolean))].sort()); opt('#wcat',[...new Set(W.map(w=>w.cat))]);
-  try{const s=JSON.parse(localStorage.getItem('leonida-s2')||'null'); if(s){S.v=new Set(s.v||[]);S.u=new Set(s.u||[]);S.w=new Set(s.w||[]);S.e=new Set(s.e||[]);S.t=new Set(s.t||[]);S.i=new Set(s.i||[]);MY=s.my||{};VAL=s.val||{};} else {const o=JSON.parse(localStorage.getItem('leonida-own')||'null'); if(Array.isArray(o)) S.v=new Set(o); else {S.v=new Set([22,49,85,86,89,164,192]);S.u=new Set(['monarch-avarus']);}}}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem('leonida-s2')||'null'); if(s){S.v=new Set(s.v||[]);S.u=new Set(s.u||[]);S.w=new Set(s.w||[]);S.e=new Set(s.e||[]);S.t=new Set(s.t||[]);S.i=new Set(s.i||[]);S.pk=new Set(s.pk||[]);MY=s.my||{};VAL=s.val||{};} else {const o=JSON.parse(localStorage.getItem('leonida-own')||'null'); if(Array.isArray(o)) S.v=new Set(o); else {S.v=new Set([22,49,85,86,89,164,192]);S.u=new Set(['monarch-avarus']);}}}catch(e){}
   let t='v'; try{t=localStorage.getItem('leonida-tab')||'v'}catch(e){} setTab(R[t]?t:'v'); initDb();
 }).catch(()=>{$('#vgrid').innerHTML='<p class="empty">Não consegui carregar o catálogo. Recarregue a página.</p>'});
 </script>
