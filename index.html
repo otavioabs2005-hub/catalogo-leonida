@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>GTA 6 Guide</title>
 <meta name="apple-mobile-web-app-title" content="GTA 6 Guide">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -337,14 +337,18 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
   animation:road 1s linear infinite}
 #intro svg.palms{position:absolute;bottom:22%;width:100%;height:42%;left:0;fill:#12041f}
 #intro .ttl{position:relative;text-align:center;color:#fff;margin-top:-6vh;padding:0 16px}
-#intro .ttl small{display:block;font:600 clamp(13px,2.4vw,18px) var(--f-mono);letter-spacing:.5em;text-transform:uppercase;color:#ffe3f1;opacity:0;animation:fadeup .8s .9s both}
+#intro .ttl small{display:block;font:600 clamp(13px,2.4vw,18px) var(--f-mono);letter-spacing:.5em;text-transform:uppercase;color:#ffe3f1;opacity:0;animation:fadeup .8s 1.5s both}
 #intro .ttl h2{margin:.1em 0 0;font:700 clamp(54px,13vw,128px)/.85 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
 #intro .ttl h2 span{display:inline-block;opacity:0;animation:neonin .5s both;
   color:#fff;text-shadow:0 0 6px #fff,0 0 18px #ff3d9a,0 0 42px #ff3d9a,0 0 80px #8a4dff}
 #intro .ttl h2 .b2 span{color:#2de2ff;text-shadow:0 0 6px #fff,0 0 18px #2de2ff,0 0 42px #2de2ff,0 0 80px #0a7f9e}
-#intro .ttl p{font:500 14px var(--f-body);color:#ffe3f1;margin:14px 0 0;opacity:0;animation:fadeup .8s 1.6s both}
-#intro .go{margin-top:22px;font:700 16px var(--f-display);letter-spacing:.2em;text-transform:uppercase;color:#fff;background:transparent;border:2px solid #fff;border-radius:999px;padding:10px 28px;cursor:pointer;opacity:0;animation:fadeup .6s 2s both,pulse 1.8s 2.6s infinite;box-shadow:0 0 20px rgba(255,255,255,.35)}
+#intro .ttl p{font:500 14px var(--f-body);color:#ffe3f1;margin:14px 0 0;opacity:0;animation:fadeup .8s 2.1s both}
+#intro .go{margin-top:22px;font:700 16px var(--f-display);letter-spacing:.2em;text-transform:uppercase;color:#fff;background:transparent;border:2px solid #fff;border-radius:999px;padding:10px 28px;cursor:pointer;opacity:0;animation:fadeup .6s 2.4s both,pulse 1.8s 3s infinite;box-shadow:0 0 20px rgba(255,255,255,.35)}
 #intro[hidden]{display:none}
+#intro .car{position:absolute;bottom:calc(22% - 2px);left:0;width:min(46vw,300px);transform:translateX(-110%);animation:drive 1.5s .15s cubic-bezier(.45,.05,.55,.95) both;filter:drop-shadow(0 0 10px rgba(255,61,154,.8))}
+#intro .car .beam{animation:flick .15s 4 alternate}
+@keyframes drive{0%{transform:translateX(-110%)}100%{transform:translateX(calc(100vw + 10%))}}
+@keyframes flick{to{opacity:.55}}
 #intro.out{animation:introout .7s cubic-bezier(.7,0,.3,1) forwards}
 @keyframes sunrise{from{transform:translate(-50%,10%) scale(.85);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
 @keyframes road{to{background-position:0 42px,0 0}}
@@ -419,6 +423,15 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
     <path d="M120 400 C125 300 135 220 150 150 C110 140 70 150 40 175 C75 140 115 128 150 135 C120 100 85 90 50 95 C95 80 135 95 158 125 C160 90 150 60 130 40 C165 60 175 95 168 130 C195 100 230 92 265 100 C225 105 195 120 175 145 C210 140 245 150 270 175 C235 160 200 158 172 160 C160 230 152 310 150 400Z"/>
     <path d="M1040 400 C1036 320 1030 250 1018 190 C985 182 950 190 925 212 C955 180 990 170 1018 176 C995 148 965 140 935 145 C972 128 1005 140 1025 166 C1026 136 1018 110 1000 92 C1030 108 1040 138 1034 170 C1058 145 1090 138 1120 145 C1085 150 1058 163 1040 185 C1072 180 1102 190 1124 212 C1092 200 1062 198 1038 200 C1046 270 1052 340 1055 400Z"/>
     <path d="M0 400 L0 360 Q300 330 600 352 T1200 340 L1200 400Z"/>
+  </svg>
+  <svg class="car" viewBox="0 0 300 80" aria-hidden="true">
+    <defs><linearGradient id="ibeam" x1="0" x2="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient></defs>
+    <path class="beam" d="M232 47 L300 34 L300 66 Z" fill="url(#ibeam)"/>
+    <path d="M6 58 L8 46 Q12 38 40 35 L74 32 Q94 16 128 14 Q164 13 186 30 L218 35 Q232 38 234 48 L234 58 Z" fill="#12041f" stroke="#ff3d9a" stroke-width="2.5"/>
+    <path d="M84 32 Q100 20 126 19 Q150 19 168 31 Z" fill="#2de2ff" opacity=".55"/>
+    <rect x="6" y="44" width="10" height="5" rx="2" fill="#ff2a4a"/><rect x="224" y="43" width="10" height="5" rx="2" fill="#fff6c8"/>
+    <line x1="30" y1="64" x2="210" y2="64" stroke="#ff3d9a" stroke-width="3" opacity=".7"/>
+    <circle cx="62" cy="58" r="13" fill="#0c0616" stroke="#2de2ff" stroke-width="3"/><circle cx="190" cy="58" r="13" fill="#0c0616" stroke="#2de2ff" stroke-width="3"/>
   </svg>
   <div class="grid3d"></div>
   <div class="ttl">
@@ -1344,8 +1357,8 @@ async function initDb(){
   function letters(el,txt,d0){ el.innerHTML=[...txt].map((c,i)=>`<span style="animation-delay:${(d0+i*.07).toFixed(2)}s">${c===' '?'&nbsp;':esc(c)}</span>`).join(''); }
   let itimer=null;
   window.showIntro=function(){
-    letters(intro.querySelector('.b1'),'GTA 6',.25); letters(intro.querySelector('.b2'),'Guide',.65);
-    intro.classList.remove('out'); intro.hidden=false; clearTimeout(itimer); itimer=setTimeout(hideIntro,RM?600:5200);
+    letters(intro.querySelector('.b1'),'GTA 6',1.1); letters(intro.querySelector('.b2'),'Guide',1.45);
+    intro.classList.remove('out'); intro.hidden=false; clearTimeout(itimer); itimer=setTimeout(hideIntro,RM?600:6000);
   };
   function hideIntro(){ if(intro.hidden||intro.classList.contains('out')) return; intro.classList.add('out'); setTimeout(()=>{intro.hidden=true;},700); try{sessionStorage.setItem('leonida-intro','1')}catch(e){} }
   intro.addEventListener('click',hideIntro); addEventListener('keydown',e=>{ if(!intro.hidden&&(e.key==='Escape'||e.key==='Enter'||e.key===' ')) hideIntro(); });
