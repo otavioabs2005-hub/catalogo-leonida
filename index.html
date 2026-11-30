@@ -283,13 +283,17 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
 .mlab text{fill:#2a1a10;stroke:rgba(255,248,230,.92)}
 .mlab text.lm{font-family:var(--f-body);font-weight:600;text-transform:none;opacity:.85}
 .pin{cursor:pointer}
-.pin .pb{stroke:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.pin .pb{stroke:#fff}
 .pin.u .pb{fill:#e4237f}.pin.w .pb{fill:#0a86a6}.pin.e .pb{fill:#f2a200}.pin.s .pb{fill:#fffaf2;stroke:#6e5a78}
 .pin.ap .pb{fill-opacity:.55;stroke-dasharray:3 2}
 .pin.got .pb{fill:#2fb86a}
 .pin.clu .pb{fill:#5b2a86;stroke:#fff}.pin.clu text{fill:#fff;font-weight:800;font-family:var(--f-body)}
 .pin.clu.allgot .pb{fill:#2fb86a}
 .mopen{margin-top:8px}
+.pin .gl,.lg svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.pin .gl .f,.lg svg .f,#mdefs .f{fill:#fff;stroke:none}
+.pin.s .gl{stroke:#5b2a86}.pin.s .gl .f{fill:#5b2a86}
+.mleg i.lg,.lg{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;margin-right:6px;vertical-align:-5px;border:1.5px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.35)}.lg svg{width:14px;height:14px}
+.lg.u{background:#e4237f}.lg.w{background:#0a86a6}.lg.e{background:#f2a200}.lg.s{background:#fffaf2;border-color:#6e5a78}.lg.s svg{stroke:#5b2a86}.lg.s svg .f{fill:#5b2a86}.lg.got{background:#2fb86a}.lg.ap{background:rgba(228,35,127,.5);border-style:dashed}
 .pin text{pointer-events:none;dominant-baseline:central;text-anchor:middle}
 .pin .ok{fill:#fff;font-weight:700}
 .pin.sel .pb{stroke:#24132f;stroke-width:3}
@@ -302,7 +306,7 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
 .mctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .mctl button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 20px var(--f-body);cursor:pointer}
 .mleg{position:absolute;left:10px;bottom:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;display:flex;flex-wrap:wrap;gap:4px 12px;max-width:calc(100% - 20px)}
-.mleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.mleg i:not(.lg){display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 .minfo{margin-top:12px}
 .minfo .card{flex-direction:row;flex-wrap:wrap}
 .minfo .pics{flex:1 1 260px} .minfo .body{flex:2 1 300px}
@@ -403,6 +407,8 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 .ps,.pc{display:flex;flex-direction:column;gap:6px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:inherit;font:inherit;cursor:pointer}
 .ps .pl,.pc .pl{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ps .pl span,.pc .pl span{font-size:13px;opacity:.75;white-space:nowrap}
 .ps small,.pc small{font-size:12px;opacity:.7;line-height:1.35}.pc.done{border-color:#2e9e5b}.pc.done .pl span{color:#2e9e5b;opacity:1}
+/* desempenho: só desenha o que está na tela */
+.grid>article{content-visibility:auto;contain-intrinsic-size:auto 560px}.grid.small>article{contain-intrinsic-size:auto 300px}.ugal>.ut{content-visibility:auto;contain-intrinsic-size:auto 220px}
 </style>
 
 </head><body>
@@ -578,9 +584,9 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
       </div>
     </div>
     <div class="mapwrap" id="mwrap">
-      <svg id="msvg" role="img" aria-label="Mapa de Leonida com os pontos"><g class="mbg" id="mbg"></g><g id="mpts"></g><g class="mlab" id="mlab"></g><g id="mmeg"></g></svg><div class="mhint" id="mhint" hidden>Toque no mapa onde você está no jogo</div>
+      <svg id="msvg" role="img" aria-label="Mapa de Leonida com os pontos"><defs id="mdefs"><symbol id="i-car" viewBox="-12 -12 24 24" overflow="visible"><path d="M-8 3v-3l2.2-4.5h11.6L8 0v3z"/><circle cx="-4.5" cy="4.5" r="1.8" class="f"/><circle cx="4.5" cy="4.5" r="1.8" class="f"/></symbol><symbol id="i-moto" viewBox="-12 -12 24 24" overflow="visible"><circle cx="-6" cy="3" r="3"/><circle cx="6" cy="3" r="3"/><path d="M-6 3l4-6h4l4 6M2-3l1-3h2"/></symbol><symbol id="i-bike" viewBox="-12 -12 24 24" overflow="visible"><circle cx="-6" cy="3" r="3.2"/><circle cx="6" cy="3" r="3.2"/><path d="M-6 3l3-6h7l2 6M-3-3l3 6l4-6M3-5h2"/></symbol><symbol id="i-truck" viewBox="-12 -12 24 24" overflow="visible"><path d="M-9-5h10v9h-10zM1-2h4l3 3v3h-7"/><circle cx="-5" cy="6" r="1.8" class="f"/><circle cx="5" cy="6" r="1.8" class="f"/></symbol><symbol id="i-boat" viewBox="-12 -12 24 24" overflow="visible"><path d="M-9 1h18l-3 5h-12zM-1 1v-8l6 7"/></symbol><symbol id="i-heli" viewBox="-12 -12 24 24" overflow="visible"><path d="M-9-7h16M-1-7v3M-6-4h7a4 4 0 0 1 0 8h-5a2 2 0 0 1-2-2zM5 0h5M-5 7h8"/></symbol><symbol id="i-plane" viewBox="-12 -12 24 24" overflow="visible"><path d="M0-9v17M-9 2l9-4 9 4M-4 9l4-2 4 2"/></symbol><symbol id="i-star" viewBox="-12 -12 24 24" overflow="visible"><path class="f" d="M0-8l2.4 5 5.4.6-4 3.7 1.1 5.4L0 4l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></symbol><symbol id="i-gun" viewBox="-12 -12 24 24" overflow="visible"><path class="f" d="M-9-5h17v4h-9l-2.5 7h-4l2-7h-3.5z"/></symbol><symbol id="i-knife" viewBox="-12 -12 24 24" overflow="visible"><path d="M-7 7l3-3M-4 4l10-10-1 5-7 7z"/></symbol><symbol id="i-money" viewBox="-12 -12 24 24" overflow="visible"><path d="M4-5c-1-2-7-2-7 1s7 2 7 5-6 3-7 1M0-8v16"/></symbol><symbol id="i-box" viewBox="-12 -12 24 24" overflow="visible"><path d="M-7-3l7-4 7 4v8l-7 4-7-4zM-7-3l7 4 7-4M0 1v8"/></symbol><symbol id="i-home" viewBox="-12 -12 24 24" overflow="visible"><path d="M-8 0l8-7 8 7M-5.5-2v9h11v-9"/></symbol><symbol id="i-park" viewBox="-12 -12 24 24" overflow="visible"><path d="M-3 7v-14h4a4 4 0 0 1 0 8h-4"/></symbol><symbol id="i-spray" viewBox="-12 -12 24 24" overflow="visible"><path d="M-3-3h6v10h-6zM-1.5-6h3v3M5-7h1M5-4h1M7-5.5h1"/></symbol><symbol id="i-wrench" viewBox="-12 -12 24 24" overflow="visible"><path d="M-7 7l7-7M2.5-2.5a4.5 4.5 0 1 1 4-6l-3 3 1 2 2 1 3-3a4.5 4.5 0 0 1-6 4"/></symbol><symbol id="i-gem" viewBox="-12 -12 24 24" overflow="visible"><path d="M-8-3l4-4h8l4 4-8 10zM-8-3h16M-3-7l3 14 3-14"/></symbol><symbol id="i-key" viewBox="-12 -12 24 24" overflow="visible"><circle cx="-4" cy="0" r="3.5"/><path d="M-.5 0H8M5 0v3M8 0v3"/></symbol><symbol id="i-target" viewBox="-12 -12 24 24" overflow="visible"><circle r="7"/><circle r="3"/><circle r=".9" class="f"/></symbol><symbol id="i-dot" viewBox="-12 -12 24 24" overflow="visible"><circle r="3" class="f"/></symbol><symbol id="i-ok" viewBox="-12 -12 24 24" overflow="visible"><path d="M-6 0l4 4 8-9" stroke-width="2.6"/></symbol></defs><g class="mbg" id="mbg"></g><g id="mpts"></g><g class="mlab" id="mlab"></g><g id="mmeg"></g></svg><div class="mhint" id="mhint" hidden>Toque no mapa onde você está no jogo</div>
       <div class="mctl"><button id="mzin" aria-label="Aproximar">+</button><button id="mzout" aria-label="Afastar">−</button><button id="mreset" aria-label="Ver tudo">⟲</button><button id="mme" aria-label="Marcar onde estou" title="Marcar onde estou">📍</button></div>
-      <button class="legbtn" id="legbtn" aria-expanded="false">Legenda</button><div class="mleg" id="mleg" hidden><span>🚗 Veículo único</span><span>🔫 Arma única</span><span>💰 Randy</span><span>📦 Moses</span><span>🏠 Esconderijo</span><span>🅿️ Garagem</span><span>🎨 Pay 'n' Spray</span><span>🔧 Oficina</span><span>🎯 Ammu-Nation</span><span>💎 Receptador</span><span>🚙 Aluguel</span><span><b style="color:#2fb86a">●</b> Já peguei</span><span>◌ Aproximado</span></div>
+      <button class="legbtn" id="legbtn" aria-expanded="false">Legenda</button><div class="mleg" id="mleg" hidden><span><i class="lg u"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-car"/></svg></i>Veículo único</span><span><i class="lg w"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-gun"/></svg></i>Arma única</span><span><i class="lg e"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-money"/></svg></i>Randy</span><span><i class="lg e"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-box"/></svg></i>Moses</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-home"/></svg></i>Esconderijo</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-park"/></svg></i>Garagem</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-spray"/></svg></i>Pay 'n' Spray</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-wrench"/></svg></i>Oficina</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-target"/></svg></i>Ammu-Nation</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-gem"/></svg></i>Receptador</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-key"/></svg></i>Aluguel</span><span><i class="lg got"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-ok"/></svg></i>Já peguei</span><span><i class="lg ap"></i>Aproximado</span></div>
     </div>
     <div class="mymap"><button class="ghost" id="mymapbtn">🗺️ Usar print do mapa do jogo</button><button class="ghost" id="mymapdel" hidden>Voltar ao mapa desenhado</button><input type="file" id="mymapfile" accept="image/*" hidden><span class="sync" id="mymapmsg">Use o arquivo leonida-mapa.jpg (já se alinha sozinho) ou um print do mapa inteiro do jogo. Fica só no seu aparelho.</span></div>
     <div id="mnear"></div>
@@ -955,7 +961,8 @@ function renderD(){
 const ML={u:true,w:true,e:true,s:false,falta:false,quero:false}; let MSEL='', MV=null, MITEMS=[];
 try{ const sv=JSON.parse(localStorage.getItem('leonida-mf')||'null'); if(sv){ Object.assign(ML,sv.ml||{}); if(sv.mv&&sv.mv.w>0) MV=sv.mv; if(sv.tp) setTimeout(()=>{ TP.mtipo=sv.tp; $$('#mtipo .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tp===sv.tp)); },0); } }catch(e){}
 setTimeout(()=>$$('#mchips .chip').forEach(c=>c.setAttribute('aria-pressed',!!ML[c.dataset.l])),0);
-function mSave(){ try{ localStorage.setItem('leonida-mf',JSON.stringify({ml:ML,mv:MV,tp:TP.mtipo||''})); }catch(e){} }
+let MST=0; function mSave(){ clearTimeout(MST); MST=setTimeout(mSave0,400); }
+function mSave0(){ try{ localStorage.setItem('leonida-mf',JSON.stringify({ml:ML,mv:MV,tp:TP.mtipo||''})); }catch(e){} }
 const SVGNS='http://www.w3.org/2000/svg';
 function mItems(){
   const L=[];
@@ -968,14 +975,16 @@ function mItems(){
 function mFull(){ return {x:MB.x0,y:-MB.y1,w:MB.x1-MB.x0,h:MB.y1-MB.y0}; }
 function mScale(){ const svg=$('#msvg'); const r=svg.getBoundingClientRect(); return Math.max(MV.w/(r.width||1),MV.h/(r.height||1)); }
 function mSetVB(){ $('#msvg').setAttribute('viewBox',`${MV.x} ${MV.y} ${MV.w} ${MV.h}`); mDrawPts(); mDrawMe(); mSave(); }
-function mZoom(f,cx,cy){ const F0=mFull(); const nw=Math.min(F0.w*1.6,Math.max(250,MV.w*f)); f=nw/MV.w; if(cx==null){cx=MV.x+MV.w/2;cy=MV.y+MV.h/2;} MV={x:cx-(cx-MV.x)*f,y:cy-(cy-MV.y)*f,w:MV.w*f,h:MV.h*f}; mSetVB(); }
+function mZoom(f,cx,cy,live){ const F0=mFull(); const nw=Math.min(F0.w*1.6,Math.max(250,MV.w*f)); f=nw/MV.w; if(cx==null){cx=MV.x+MV.w/2;cy=MV.y+MV.h/2;} MV={x:cx-(cx-MV.x)*f,y:cy-(cy-MV.y)*f,w:MV.w*f,h:MV.h*f}; if(live) mVBlive(); else mSetVB(); }
+let MVRAF=0, MVT=0; function mVBlive(){ if(!MVRAF) MVRAF=requestAnimationFrame(()=>{ MVRAF=0; $('#msvg').setAttribute('viewBox',`${MV.x} ${MV.y} ${MV.w} ${MV.h}`); }); clearTimeout(MVT); MVT=setTimeout(()=>{ if(!$('#msvg').classList.contains('drag')) mSetVB(); },220); }
 function mDrawBase(){
   const bg=$('#mbg'); if(bg.childElementCount||!LAND) return;
   bg.innerHTML=`<image href="${LAND}" x="${MB.x0}" y="${-MB.y1}" width="${MB.x1-MB.x0}" height="${MB.y1-MB.y0}" preserveAspectRatio="none"/>`;
 }
-const ICON_TP={carro:'🚗',moto:'🏍️',bike:'🚲',pesado:'🚚',barco:'🚤',heli:'🚁',aviao:'✈️'};
-const ICON_S={safehouse:'🏠',garage:'🅿️','pay-n-spray':'🎨','vehicle-mod-shop':'🔧',fence:'💎','vehicle-rental':'🚙'};
-function mIcon(m){ if(m.t==='u') return ICON_TP[m.tp]||'⭐'; if(m.t==='w') return m.melee?'🔪':'🔫'; if(m.t==='e') return m.who==='randy'?'💰':'📦'; return ICON_S[m.c]||(String(m.c).startsWith('ammu')?'🎯':'📍'); }
+const ICON_TP={carro:'car',moto:'moto',bike:'bike',pesado:'truck',barco:'boat',heli:'heli',aviao:'plane'};
+const ICON_S={safehouse:'home',garage:'park','pay-n-spray':'spray','vehicle-mod-shop':'wrench',fence:'gem','vehicle-rental':'key'};
+function mIcon(m){ if(m.t==='u') return ICON_TP[m.tp]||'star'; if(m.t==='w') return m.melee?'knife':'gun'; if(m.t==='e') return m.who==='randy'?'money':'box'; return ICON_S[m.c]||(String(m.c).startsWith('ammu')?'target':'dot'); }
+const ico=(n,c='')=>`<svg class="ico ${c}" viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-${n}"/></svg>`;
 function mDrawPts(){
   if(!MV) return; const k=mScale(), r=Math.max(5.5*k,8), fs=13*k;
   const zoomed=MV.w<mFull().w/2.6;
@@ -989,7 +998,7 @@ function mDrawPts(){
   const clu=[...groups.values()].filter(g=>g.length>1).map(g=>{ const cx=g.reduce((a,m)=>a+m.x,0)/g.length, cy=g.reduce((a,m)=>a+m.y,0)/g.length, all=g.every(m=>m.got||m.t==='s'); const sc=k*zf0*Math.min(1.35,1+g.length/40);
     return `<g class="pin clu${all?' allgot':''}" transform="translate(${cx} ${-cy}) scale(${sc})" data-mclu="${cx},${-cy}"><title>${g.length} pontos aqui (toque para aproximar)</title><circle class="pb" r="14" stroke-width="2.5"/><text font-size="${g.length>99?11:13}" y="1">${g.length}</text></g>`; }).join('');
   L.length=0; L.push(...single);
-  $('#mpts').innerHTML=clu+L.map(m=>{ const zf=Math.min(1,Math.max(.55,mFull().w/MV.w/4)); const sc=k*zf*(m.t==='s'?.8:1)*(m.ref===MSEL?1.45:1); return `<g class="pin ${m.t}${m.ap?' ap':''}${m.got?' got':''}${m.ref===MSEL?' sel':''}" transform="translate(${m.x} ${-m.y}) scale(${sc})" data-mref="${esc(m.ref)}"><title>${esc(m.sp?'Versão de história (toque para ver)':m.n)}</title><circle class="pb" r="13" stroke-width="2"/><text font-size="14" y="1">${m.got?'✓':mIcon(m)}</text></g>`; }).join('');
+  $('#mpts').innerHTML=clu+L.map(m=>{ const zf=Math.min(1,Math.max(.55,mFull().w/MV.w/4)); const sc=k*zf*(m.t==='s'?.8:1)*(m.ref===MSEL?1.45:1); return `<g class="pin ${m.t}${m.ap?' ap':''}${m.got?' got':''}${m.ref===MSEL?' sel':''}" transform="translate(${m.x} ${-m.y}) scale(${sc})" data-mref="${esc(m.ref)}"><title>${esc(m.sp?'Versão de história (toque para ver)':m.n)}</title><circle class="pb" r="13" stroke-width="2"/><use href="#i-${m.got?'ok':mIcon(m)}" class="gl" x="-9" y="-9" width="18" height="18"/></g>`; }).join('');
 }
 function mInfo(ref){
   const box=$('#minfo'); const [t,a,b]=ref.split(':'); let html='';
@@ -1027,13 +1036,13 @@ function renderM(){
   const toSvg=(cx,cy)=>{ const r=svg.getBoundingClientRect(), k=mScale(); const ox=(r.width*k-MV.w)/2, oy=(r.height*k-MV.h)/2; return [MV.x-ox+(cx-r.left)*k, MV.y-oy+(cy-r.top)*k]; };
   svg.addEventListener('pointerdown',e=>{ svg.setPointerCapture(e.pointerId); P.set(e.pointerId,[e.clientX,e.clientY]); moved=0; svg.classList.add('drag'); });
   svg.addEventListener('pointermove',e=>{ if(!P.has(e.pointerId)||!MV) return; const prev=P.get(e.pointerId); P.set(e.pointerId,[e.clientX,e.clientY]);
-    if(P.size===1){ const k=mScale(); const dx=e.clientX-prev[0], dy=e.clientY-prev[1]; moved+=Math.abs(dx)+Math.abs(dy); MV.x-=dx*k; MV.y-=dy*k; $('#msvg').setAttribute('viewBox',`${MV.x} ${MV.y} ${MV.w} ${MV.h}`); }
-    else if(P.size===2){ const [p1,p2]=[...P.values()]; const d=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]); if(last){ const c=toSvg((p1[0]+p2[0])/2,(p1[1]+p2[1])/2); mZoom(last/d,c[0],c[1]); } last=d; moved+=10; } });
-  const up=e=>{ P.delete(e.pointerId); if(P.size<2) last=null; if(!P.size){ svg.classList.remove('drag'); mDrawPts(); } };
+    if(P.size===1){ const k=mScale(); const dx=e.clientX-prev[0], dy=e.clientY-prev[1]; moved+=Math.abs(dx)+Math.abs(dy); MV.x-=dx*k; MV.y-=dy*k; if(!MVRAF) MVRAF=requestAnimationFrame(()=>{ MVRAF=0; $('#msvg').setAttribute('viewBox',`${MV.x} ${MV.y} ${MV.w} ${MV.h}`); }); }
+    else if(P.size===2){ const [p1,p2]=[...P.values()]; const d=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]); if(last){ const c=toSvg((p1[0]+p2[0])/2,(p1[1]+p2[1])/2); mZoom(last/d,c[0],c[1],true); } last=d; moved+=10; } });
+  const up=e=>{ P.delete(e.pointerId); if(P.size<2) last=null; if(!P.size){ svg.classList.remove('drag'); mSetVB(); } };
   svg.addEventListener('pointerup',e=>{ const tgt=document.elementFromPoint(e.clientX,e.clientY); up(e); if(moved<8&&MPICK){ const p=toSvg(e.clientX,e.clientY); ME=[Math.round(p[0]),Math.round(-p[1])]; try{localStorage.setItem('leonida-me',JSON.stringify(ME))}catch(err){} MPICK=false; $('#mme').setAttribute('aria-pressed','false'); $('#mhint').hidden=true; mDrawMe(); renderNear(); $('#mnear').scrollIntoView({behavior:'smooth',block:'nearest'}); return; }
     if(moved<8){ const cl=tgt&&tgt.closest&&tgt.closest('[data-mclu]'); if(cl){ const [cx,cy]=cl.dataset.mclu.split(',').map(Number); const nw=Math.max(400,MV.w*0.35), nh=MV.h*nw/MV.w; MV={x:cx-nw/2,y:cy-nh/2,w:nw,h:nh}; mSetVB(); return; } const c=tgt&&tgt.closest&&tgt.closest('[data-mref]'); if(c){ MSEL=c.dataset.mref; mDrawPts(); mInfo(MSEL); $('#minfo').scrollIntoView({behavior:'smooth',block:'nearest'}); } } });
   svg.addEventListener('pointercancel',up);
-  svg.addEventListener('wheel',e=>{ e.preventDefault(); const c=toSvg(e.clientX,e.clientY); mZoom(e.deltaY>0?1.25:0.8,c[0],c[1]); },{passive:false});
+  svg.addEventListener('wheel',e=>{ e.preventDefault(); const c=toSvg(e.clientX,e.clientY); mZoom(e.deltaY>0?1.25:0.8,c[0],c[1],true); },{passive:false});
   $('#mzin').addEventListener('click',()=>mZoom(0.6)); $('#mzout').addEventListener('click',()=>mZoom(1.6)); $('#mreset').addEventListener('click',()=>{MV=mFull(); mSetVB();});
   $('#legbtn').addEventListener('click',()=>{ const l=$('#mleg'); l.hidden=!l.hidden; $('#legbtn').setAttribute('aria-expanded',!l.hidden); $('#legbtn').textContent=l.hidden?'Legenda':'Fechar legenda'; });
   $('#mme').addEventListener('click',()=>{ MPICK=!MPICK; $('#mme').setAttribute('aria-pressed',MPICK); $('#mhint').hidden=!MPICK; });
