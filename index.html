@@ -8,7 +8,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Catálogo Leonida</title>
+<title>GTA 6 Guide</title>
+<meta name="apple-mobile-web-app-title" content="GTA 6 Guide">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -201,14 +202,17 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 @media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
 .flip .hint{position:absolute;right:6px;bottom:6px;z-index:2;font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;background:var(--shade);color:#fff;padding:2px 6px;border-radius:3px;pointer-events:none}
 /* vitrine */
-#vit{max-width:none;width:100vw;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;padding:0;background:#07030d;color:#f7eefc}
+#vit{max-width:none;width:100vw;overflow-x:hidden;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;padding:0;background:#07030d;color:#f7eefc}
 #vit .stage{position:relative;height:68dvh;background:#000;display:grid;place-items:center;overflow:hidden}
 #vit .stage img{max-width:100%;max-height:100%;object-fit:contain}
 #vit .stage .lab{position:absolute;left:12px;top:12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:4px}
 #vit .info{padding:14px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 28px;max-width:1200px;margin:0 auto}
 #vit .nome{font-size:clamp(28px,5vw,48px);background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
 #vit .cmp th,#vit .cmp td{border-color:#2e1d45}
-#vit .ctl{position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:2}
+#vit .ctl{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));display:flex;gap:6px;z-index:5}
+#vit .ctl #vclose{background:#e0267d;border-color:#e0267d;font-size:15px;padding:9px 14px}
+#vit .stage .lab{top:calc(12px + env(safe-area-inset-top,0px))}
+dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 #vit .ctl button,#vit .nav{font:600 14px var(--f-body);background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 12px;cursor:pointer}
 #vit .nav{position:absolute;top:50%;transform:translateY(-50%);font-size:22px;padding:10px 14px}
 #vit .nav.p{left:10px} #vit .nav.n{right:10px}
@@ -240,7 +244,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .cmpbar[hidden]{display:none}
 .cmpbar button{font:700 13px var(--f-body);border:0;border-radius:999px;padding:8px 12px;cursor:pointer;background:#3a2352;color:#fff}
 .cmpbar .go{background:linear-gradient(90deg,#ff3d9a,#ffb020);color:#1b0b25}
-@media (max-width:700px){#vit .info{grid-template-columns:1fr}#vit .stage{height:52dvh}}
+@media (max-width:700px){#vit .info{grid-template-columns:minmax(0,1fr)}#vit .stage{height:52dvh}}
 
 .board{display:grid;grid-template-columns:repeat(6,1fr);grid-template-areas:"lu lu lu lu lu lu" "ke ke ke le le le" "ma ma ma vd vd vd" "ou ou ou ou ou ou";gap:10px;padding-top:12px}
 .county{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;position:relative;overflow:hidden}
@@ -411,7 +415,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
   </svg>
   <div class="grid3d"></div>
   <div class="ttl">
-    <small>GTA VI · Leonida</small>
+    <small>Seu guia de Leonida</small>
     <h2><span class="b1"></span><br><span class="b2"></span></h2>
     <p id="introsub"></p>
     <button class="go" id="introgo">Entrar</button>
@@ -425,7 +429,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 <div class="wrap">
   <header class="top">
     <div>
-      <h1>Catálogo <span>Leonida</span></h1>
+      <h1>GTA 6 <span>Guide</span></h1>
       <p class="lede">Todos os veículos e armas do GTA VI com o modelo real ao lado, as versões únicas de carros e armas marcadas no mapa, e as encomendas do Randy e do Moses. O que você marca fica salvo.</p>
     </div>
     <div><div class="stats" id="stats"></div><button class="pkbar" id="pkbar" hidden></button><button class="replay" id="replay">▶ Ver a abertura</button></div>
@@ -650,7 +654,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 
 <dialog id="vit" aria-label="Vitrine">
   <div class="stage"><span class="lab" id="vlab"></span><img id="vimg" alt=""><button class="nav p" id="vprev" aria-label="Anterior">‹</button><button class="nav n" id="vnext" aria-label="Próximo">›</button>
-    <div class="ctl"><button id="vswap">↻ Jogo / real</button><button id="vfs">Tela cheia</button><button id="vclose">Fechar</button></div></div>
+    <div class="ctl"><button id="vswap">↻ Jogo / real</button><button id="vfs">Tela cheia</button><button id="vclose" aria-label="Fechar">Fechar ✕</button></div></div>
   <div class="info"><div><div class="fab muted" id="vitfab"></div><h2 class="nome" id="vnome"></h2><div class="muted" id="vsub"></div><div id="vun" style="margin-top:8px"></div><div id="vthumbs" role="group" aria-label="Modelo base e versões únicas"></div><div id="vact"></div></div><div><div id="vspec"></div><div id="vmy" hidden><label for="vmyt">🚗 Meu carro (cor, upgrades, specs)</label><textarea id="vmyt" placeholder="Ex.: preto fosco, motor nível 4, turbo, rodas cromadas, placa LENDA"></textarea><small>Fica salvo neste aparelho e entra no backup. Use “Fotos do meu carro” para guardar a foto.</small></div></div></div>
 </dialog>
 <dialog id="udlg" aria-label="Versão única"><div class="ux"><button class="ghost" id="uclose">Fechar ✕</button></div><div id="ubody"></div></dialog>
@@ -1162,7 +1166,7 @@ $('#umode').addEventListener('click',e=>{const b=e.target.closest('button'); if(
 function notionCopy(){
   const hoje=new Date().toLocaleDateString('pt-BR'), L=[];
   const nm=k=>{ if(k[0]==='v'){ const x=V.find(v=>v.id===+k.slice(1)); return x?(x.fab?x.fab+' ':'')+x.nome:null; } const u=UBY[k.slice(1)]; return u?u.n:null; };
-  L.push('## Progresso no Catálogo Leonida ('+hoje+')');
+  L.push('## Progresso no GTA 6 Guide ('+hoje+')');
   if(CAP) L.push('Capítulo atual: '+CAP);
   L.push('- Troféus visíveis: '+TROF.filter(t=>S.t.has(t.k)).length+'/'+TROF.length);
   L.push('- Versões únicas: '+U.filter(u=>S.u.has(u.k)).length+'/'+U.length);
@@ -1290,7 +1294,7 @@ const idb=(mode,fn)=>IDB.then(db=>new Promise((ok,no)=>{const t=db.transaction('
 const LOCALASSETS={async upload(f){const id='p'+Date.now()+Math.random().toString(36).slice(2,7);await idb('readwrite',st=>st.put(f,id));return {id,url:URL.createObjectURL(f)};}};
 async function loadLocalPrints(){ try{ const m=JSON.parse(localStorage.getItem('leonida-prints')||'{}'); for(const k in m){ for(const p of m[k]){ const b=await idb('readonly',st=>st.get(p.id)); p.url=b?URL.createObjectURL(b):''; } m[k]=m[k].filter(p=>p.url); } PR=m; render(); }catch(e){} }
 $('#bexp').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:[...S.v],u:[...S.u],w:[...S.w],e:[...S.e],t:[...S.t],i:[...S.i],pk:[...S.pk],my:MY,val:VAL,em:new Date().toISOString()})],{type:'application/json'}));a.download='catalogo-leonida-backup.json';a.click();});
-$('#bimp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());S.v=new Set(d.v||[]);S.u=new Set(d.u||[]);S.w=new Set(d.w||[]);S.e=new Set(d.e||[]);S.t=new Set(d.t||[]);S.i=new Set(d.i||[]);S.pk=new Set(d.pk||[]);MY=d.my||{};VAL=d.val||{};keepLocal();render();$('#sync').textContent='Backup importado.';}catch(err){$('#sync').textContent='Esse arquivo não é um backup do Catálogo.';}});
+$('#bimp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());S.v=new Set(d.v||[]);S.u=new Set(d.u||[]);S.w=new Set(d.w||[]);S.e=new Set(d.e||[]);S.t=new Set(d.t||[]);S.i=new Set(d.i||[]);S.pk=new Set(d.pk||[]);MY=d.my||{};VAL=d.val||{};keepLocal();render();$('#sync').textContent='Backup importado.';}catch(err){$('#sync').textContent='Esse arquivo não é um backup do app.';}});
 async function initDb(){
   const sync=$('#sync');
   if(!window.claude||!claude.use){ sync.textContent=''; ASSETS=LOCALASSETS; loadLocalPrints(); return; }
@@ -1314,7 +1318,7 @@ async function initDb(){
   function letters(el,txt,d0){ el.innerHTML=[...txt].map((c,i)=>`<span style="animation-delay:${(d0+i*.07).toFixed(2)}s">${c===' '?'&nbsp;':esc(c)}</span>`).join(''); }
   let itimer=null;
   window.showIntro=function(){
-    letters(intro.querySelector('.b1'),'Catálogo',.25); letters(intro.querySelector('.b2'),'Leonida',.85);
+    letters(intro.querySelector('.b1'),'GTA 6',.25); letters(intro.querySelector('.b2'),'Guide',.65);
     intro.classList.remove('out'); intro.hidden=false; clearTimeout(itimer); itimer=setTimeout(hideIntro,RM?600:5200);
   };
   function hideIntro(){ if(intro.hidden||intro.classList.contains('out')) return; intro.classList.add('out'); setTimeout(()=>{intro.hidden=true;},700); try{sessionStorage.setItem('leonida-intro','1')}catch(e){} }
@@ -1371,5 +1375,10 @@ loadData().then(D=>{
   let t='v'; try{t=localStorage.getItem('leonida-tab')||'v'}catch(e){} setTab(R[t]?t:'v'); initDb();
 }).catch(()=>{$('#vgrid').innerHTML='<p class="empty">Não consegui carregar o catálogo. Recarregue a página.</p>'});
 </script>
-<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>(function(){ const D=[...document.querySelectorAll('dialog')]; let mine=0, skip=false;
+  D.forEach(d=>{ const o=d.showModal.bind(d); d.showModal=function(){ if(!d.open){ try{ history.pushState({dlg:d.id},''); mine++; }catch(e){} } return o(); };
+    d.addEventListener('close',()=>{ if(mine>0 && history.state && history.state.dlg===d.id){ mine--; skip=true; history.back(); } }); });
+  addEventListener('popstate',()=>{ if(skip){ skip=false; return; } const op=D.filter(d=>d.open); if(op.length){ mine=Math.max(0,mine-1); const d=op[op.length-1]; if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); d.close(); } });
+})();</script>
+<script>if('serviceWorker' in navigator){ let rl=!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(rl) return; rl=true; location.reload(); }); addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').then(r=>{ r.update(); setInterval(()=>r.update(),30*60*1000); }).catch(()=>{}); }); }</script>
 </body></html>
