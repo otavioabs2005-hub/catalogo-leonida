@@ -2,4 +2,4 @@
 
 Catálogo pessoal dos veículos, versões únicas e armas do GTA VI, com o modelo real ao lado. Funciona no celular e pode ser instalado ("Adicionar à tela inicial"). As marcações ficam salvas no aparelho; use Exportar/Importar backup para levar para outro aparelho.
 
-Créditos: fotos e dados do jogo da GTA Wiki (gta.wiki, CC BY-NC-SA 3.0); fotos dos carros reais do Wikimedia Commons (autores e licenças indicados em cada card); lista de versões únicas resumida de guias do AllThings.How e Output Lag; locais no mapa, armas únicas e encomendas do gta6map.io. Projeto de fã, sem fins comerciais, sem ligação com a Rockstar Games.
+Créditos: fotos e dados do jogo da GTA Wiki (gta.wiki, CC BY-NC-SA 3.0); fotos das versões únicas, parte das fotos do jogo e links de stats do GTABase (gtabase.com, uso pessoal autorizado, com link para a página de origem em cada ficha); fotos dos carros reais do Wikimedia Commons (autores e licenças indicados em cada card); lista de versões únicas resumida de guias do AllThings.How e Output Lag; locais no mapa, armas únicas e encomendas do gta6map.io. Projeto de fã, sem fins comerciais, sem ligação com a Rockstar Games.
