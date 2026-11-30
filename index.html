@@ -271,6 +271,7 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mapwrap{--sea1:#14476b;--sea2:#0a2740}}
 :root[data-theme="dark"] .mapwrap{--sea1:#14476b;--sea2:#0a2740}
 .mbg image{pointer-events:none}
+.mapwrap{--sea1:#1db8d1!important;--sea2:#1db8d1!important}
 .mymap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 #calib{position:fixed;inset:0;z-index:95;background:rgba(8,2,16,.92);display:flex;flex-direction:column;padding:12px max(16px,env(safe-area-inset-left,0px)) 16px;gap:10px}
 #calib[hidden]{display:none}
@@ -588,10 +589,10 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
       <div class="mctl"><button id="mzin" aria-label="Aproximar">+</button><button id="mzout" aria-label="Afastar">−</button><button id="mreset" aria-label="Ver tudo">⟲</button><button id="mme" aria-label="Marcar onde estou" title="Marcar onde estou">📍</button></div>
       <button class="legbtn" id="legbtn" aria-expanded="false">Legenda</button><div class="mleg" id="mleg" hidden><span><i class="lg u"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-car"/></svg></i>Veículo único</span><span><i class="lg w"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-gun"/></svg></i>Arma única</span><span><i class="lg e"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-money"/></svg></i>Randy</span><span><i class="lg e"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-box"/></svg></i>Moses</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-home"/></svg></i>Esconderijo</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-park"/></svg></i>Garagem</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-spray"/></svg></i>Pay 'n' Spray</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-wrench"/></svg></i>Oficina</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-target"/></svg></i>Ammu-Nation</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-gem"/></svg></i>Receptador</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-key"/></svg></i>Aluguel</span><span><i class="lg got"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-ok"/></svg></i>Já peguei</span><span><i class="lg ap"></i>Aproximado</span></div>
     </div>
-    <div class="mymap"><button class="ghost" id="mymapbtn">🗺️ Usar print do mapa do jogo</button><button class="ghost" id="mymapdel" hidden>Voltar ao mapa desenhado</button><input type="file" id="mymapfile" accept="image/*" hidden><span class="sync" id="mymapmsg">Use o arquivo leonida-mapa.jpg (já se alinha sozinho) ou um print do mapa inteiro do jogo. Fica só no seu aparelho.</span></div>
+    <div class="mymap"><button class="ghost" id="mymapbtn">🗺️ Usar print do mapa do jogo</button><button class="ghost" id="mymapdel" hidden>Voltar ao mapa oficial</button><input type="file" id="mymapfile" accept="image/*" hidden><span class="sync" id="mymapmsg">Use o arquivo leonida-mapa.jpg (já se alinha sozinho) ou um print do mapa inteiro do jogo. Fica só no seu aparelho.</span></div>
     <div id="mnear"></div>
     <div class="minfo" id="minfo"><p class="sync">Toque num ponto para ver foto, local exato e como conseguir. Arraste para mover, use dois dedos ou a roda do mouse para dar zoom.</p></div>
-    <p class="sync">O mapa é desenhado aqui a partir dos locais conhecidos do jogo (não é a arte oficial da Rockstar, que tem direitos autorais). Os nomes das cidades e dos pontos famosos ajudam a se achar; aproxime para ver mais nomes. Posições: <a href="https://gta6map.io/pt" target="_blank" rel="noopener">gta6map.io</a>, lidas em 29/11/2026.</p>
+    <p class="sync">Mapa base: pôster oficial "The Great State of Leonida" da Rockstar Games (arte da Rockstar, usada aqui para uso pessoal), sem a legenda e o selo, alinhado com os pontos. Aproxime para ver as ruas com mais detalhe. Posições: <a href="https://gta6map.io/pt" target="_blank" rel="noopener">gta6map.io</a>, lidas em 29/11/2026.</p>
   </section>
 
   <!-- ENCOMENDAS -->
@@ -807,7 +808,7 @@ async function loadMyMap(){ try{ const rec=await mydb('readonly',st=>st.get('map
   const box=$('#calib'), img=$('#calibimg'), dot=$('#cdot'), sel=$('#calibsel'); let blob=null, step=0, A=null, refs=[];
   function ask(){ const r=refs[step]; $('#calibmsg').textContent=`Passo ${step+1} de 2: toque no seu print em cima de ${r.n.toUpperCase()}.`; sel.value=String(r.i); }
   $('#mymapbtn').addEventListener('click',()=>$('#mymapfile').click());
-  $('#mymapdel').addEventListener('click',async()=>{ await mydb('readwrite',st=>st.delete('map')); MYMAP=null; drawMyMap(); toast('Voltei para o mapa desenhado'); });
+  $('#mymapdel').addEventListener('click',async()=>{ await mydb('readwrite',st=>st.delete('map')); MYMAP=null; drawMyMap(); toast('Voltei para o mapa oficial'); });
   $('#mymapfile').addEventListener('change',async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; blob=f; img.src=URL.createObjectURL(f);
     try{ await img.decode(); }catch(_){}
     const W=img.naturalWidth, H=img.naturalHeight;
@@ -974,12 +975,28 @@ function mItems(){
 }
 function mFull(){ return {x:MB.x0,y:-MB.y1,w:MB.x1-MB.x0,h:MB.y1-MB.y0}; }
 function mScale(){ const svg=$('#msvg'); const r=svg.getBoundingClientRect(); return Math.max(MV.w/(r.width||1),MV.h/(r.height||1)); }
-function mSetVB(){ $('#msvg').setAttribute('viewBox',`${MV.x} ${MV.y} ${MV.w} ${MV.h}`); mDrawPts(); mDrawMe(); mSave(); }
-function mZoom(f,cx,cy,live){ const F0=mFull(); const nw=Math.min(F0.w*1.6,Math.max(250,MV.w*f)); f=nw/MV.w; if(cx==null){cx=MV.x+MV.w/2;cy=MV.y+MV.h/2;} MV={x:cx-(cx-MV.x)*f,y:cy-(cy-MV.y)*f,w:MV.w*f,h:MV.h*f}; if(live) mVBlive(); else mSetVB(); }
+function mSetVB(){ $('#msvg').setAttribute('viewBox',`${MV.x} ${MV.y} ${MV.w} ${MV.h}`); mTiles(); mDrawPts(); mDrawMe(); mSave(); }
+function mZoom(f,cx,cy,live){ const F0=mFull(); const nw=Math.min(F0.w*1.6,Math.max(600,MV.w*f)); f=nw/MV.w; if(cx==null){cx=MV.x+MV.w/2;cy=MV.y+MV.h/2;} MV={x:cx-(cx-MV.x)*f,y:cy-(cy-MV.y)*f,w:MV.w*f,h:MV.h*f}; if(live) mVBlive(); else mSetVB(); }
 let MVRAF=0, MVT=0; function mVBlive(){ if(!MVRAF) MVRAF=requestAnimationFrame(()=>{ MVRAF=0; $('#msvg').setAttribute('viewBox',`${MV.x} ${MV.y} ${MV.w} ${MV.h}`); }); clearTimeout(MVT); MVT=setTimeout(()=>{ if(!$('#msvg').classList.contains('drag')) mSetVB(); },220); }
+const PM={x:-10766.7,y:-10675.1,k:2.66238,ky:2.66219,W:5384,H:7416,T:512};
 function mDrawBase(){
-  const bg=$('#mbg'); if(bg.childElementCount||!LAND) return;
-  bg.innerHTML=`<image href="${LAND}" x="${MB.x0}" y="${-MB.y1}" width="${MB.x1-MB.x0}" height="${MB.y1-MB.y0}" preserveAspectRatio="none"/>`;
+  const bg=$('#mbg'); if(MYMAP) return;
+  if(!bg.querySelector('.pm0')) bg.innerHTML=`<image class="pm0" href="img/map/0.webp" x="${PM.x}" y="${PM.y}" width="${PM.W*PM.k}" height="${PM.H*PM.ky}" preserveAspectRatio="none"/><g id="mtl"></g>`;
+  mTiles();
+}
+function mTiles(){
+  const g=$('#mtl'); if(!g||MYMAP||!MV) return;
+  const r=$('#msvg').getBoundingClientRect(); if(!r.width) return; const k=mScale(), upp=k/Math.min(2,devicePixelRatio||1);
+  const L=upp<PM.k*1.4?2:upp<PM.k*2.8?1:0; if(!L){ g.innerHTML=''; return; }
+  const f=L===2?1:2, Wl=Math.ceil(PM.W/f), Hl=Math.ceil(PM.H/f), cols=Math.ceil(Wl/PM.T), rows=Math.ceil(Hl/PM.T), tx=PM.T*f*PM.k, ty=PM.T*f*PM.ky;
+  const cx=MV.x+MV.w/2, cy=MV.y+MV.h/2, hw=r.width*k/2, hh=r.height*k/2;
+  const c0=Math.max(0,Math.floor((cx-hw-PM.x)/tx)), c1=Math.min(cols-1,Math.floor((cx+hw-PM.x)/tx)), r0=Math.max(0,Math.floor((cy-hh-PM.y)/ty)), r1=Math.min(rows-1,Math.floor((cy+hh-PM.y)/ty));
+  const want=new Set(); let add='';
+  for(let rr=r0;rr<=r1;rr++) for(let cc=c0;cc<=c1;cc++){ const id=`t${L}_${rr}_${cc}`; want.add(id); if(g.querySelector('#'+id)) continue;
+    const pw=Math.min(PM.T,Wl-cc*PM.T), ph=Math.min(PM.T,Hl-rr*PM.T);
+    add+=`<image id="${id}" href="img/map/${L}/${rr}_${cc}.webp" x="${PM.x+cc*tx}" y="${PM.y+rr*ty}" width="${pw*f*PM.k+.6}" height="${ph*f*PM.ky+.6}" preserveAspectRatio="none"/>`; }
+  [...g.children].forEach(n=>{ if(!want.has(n.id)) n.remove(); });
+  if(add) g.insertAdjacentHTML('beforeend',add);
 }
 const ICON_TP={carro:'car',moto:'moto',bike:'bike',pesado:'truck',barco:'boat',heli:'heli',aviao:'plane'};
 const ICON_S={safehouse:'home',garage:'park','pay-n-spray':'spray','vehicle-mod-shop':'wrench',fence:'gem','vehicle-rental':'key'};
@@ -988,7 +1005,7 @@ const ico=(n,c='')=>`<svg class="ico ${c}" viewBox="-12 -12 24 24" aria-hidden="
 function mDrawPts(){
   if(!MV) return; const k=mScale(), r=Math.max(5.5*k,8), fs=13*k;
   const zoomed=MV.w<mFull().w/2.6;
-  $('#mlab').innerHTML=POI.filter(p=>p.c==='city-town'||(zoomed&&p.c==='landmark')).map(p=>p.c==='landmark'?`<text class="lm" x="${p.x}" y="${-p.y+18*k}" font-size="${10.5*k}" stroke-width="${2.5*k}" text-anchor="middle">${esc(p.n)}</text>`:`<text x="${p.x}" y="${-p.y}" font-size="${fs*1.15}" stroke-width="${3.5*k}" text-anchor="middle">${esc(p.n)}</text>`).join('');
+  $('#mlab').innerHTML=POI.filter(p=>MYMAP&&(p.c==='city-town'||(zoomed&&p.c==='landmark'))).map(p=>p.c==='landmark'?`<text class="lm" x="${p.x}" y="${-p.y+18*k}" font-size="${10.5*k}" stroke-width="${2.5*k}" text-anchor="middle">${esc(p.n)}</text>`:`<text x="${p.x}" y="${-p.y}" font-size="${fs*1.15}" stroke-width="${3.5*k}" text-anchor="middle">${esc(p.n)}</text>`).join('');
   const L=MITEMS.filter(m=>(ML.quero?m.q:ML[m.t])&&!(ML.falta&&m.got&&m.t!=='s')&&!(TP.mtipo&&(m.t==='w'||m.t==='s'||m.tp!==TP.mtipo)));
   $('#mcount').textContent=`${L.length} pontos`;
   const ord={s:0,e:1,w:2,u:3}; L.sort((a,b)=>ord[a.t]-ord[b.t]||(a.ref===MSEL)-(b.ref===MSEL));
