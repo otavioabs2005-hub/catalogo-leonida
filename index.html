@@ -16,11 +16,12 @@
 <style>
 /* Layout: pátio de leilão noturno — abas no topo, fichas com foto grande do jogo e do real lado a lado */
 :root{
-  --bg:#fff5ef; --panel:#ffffff; --ink:#24132f; --muted:#6e5a78; --line:#efd9e2;
-  --accent:#d61f7a; --accent-ink:#ffffff; --teal:#0a7f9e; --warn:#b35c00; --warn-bg:#fff0dc;
-  --chip:#f8e6ee; --shade:rgba(20,6,30,.68); --glow:rgba(214,31,122,.18);
+  --bg:#f6f4f9; --panel:#ffffff; --ink:#1b1126; --muted:#5f546b; --line:#e5dfeb;
+  --accent:#d0136c; --accent-ink:#ffffff; --teal:#08799a; --warn:#a85400; --warn-bg:#fff3e2;
+  --chip:#efebf4; --shade:rgba(20,6,30,.68); --glow:rgba(208,19,108,.16);
   --sun:linear-gradient(90deg,#ff8a3d,#ff3d9a 45%,#8a4dff);
-  --sky:linear-gradient(180deg,#ffe3d3 0%,#fff5ef 340px);
+  --sky:linear-gradient(180deg,#ffe4d8 0%,#fbeef4 110px,#f6f4f9 300px);
+  --shadow:0 1px 2px rgba(27,17,38,.05),0 8px 24px -14px rgba(27,17,38,.22);
   --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
@@ -29,12 +30,12 @@
   --bg:#0c0616; --panel:#170d26; --ink:#f7eefc; --muted:#b4a3c4; --line:#2e1d45;
   --accent:#ff3d9a; --accent-ink:#1a0610; --teal:#2de2ff; --warn:#ffb15c; --warn-bg:#3a2214;
   --chip:#241539; --shade:rgba(8,2,16,.7); --glow:rgba(255,61,154,.35);
-  --sky:linear-gradient(180deg,#2a0f3d 0%,#0c0616 380px); color-scheme:dark}}
+  --sky:linear-gradient(180deg,#2a0f3d 0%,#0c0616 380px); --shadow:0 12px 32px -18px rgba(0,0,0,.9); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0c0616; --panel:#170d26; --ink:#f7eefc; --muted:#b4a3c4; --line:#2e1d45;
   --accent:#ff3d9a; --accent-ink:#1a0610; --teal:#2de2ff; --warn:#ffb15c; --warn-bg:#3a2214;
   --chip:#241539; --shade:rgba(8,2,16,.7); --glow:rgba(255,61,154,.35);
-  --sky:linear-gradient(180deg,#2a0f3d 0%,#0c0616 380px); color-scheme:dark}
+  --sky:linear-gradient(180deg,#2a0f3d 0%,#0c0616 380px); --shadow:0 12px 32px -18px rgba(0,0,0,.9); color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--sky),var(--bg);background-repeat:no-repeat;color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;margin:0;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px));padding-top:env(safe-area-inset-top,0px)}
@@ -500,9 +501,177 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 :root[data-dim] #fx{display:none}
 :root[data-dim] *,:root[data-dim] *::before,:root[data-dim] *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}:root[data-dim] .card.rv{opacity:1;transform:none}
 :root[data-dim] h1 span{color:#8c2557;-webkit-text-fill-color:#8c2557;background:none}
+/* ===== v12: visual mais limpo (ícones, cards com foto, filtros em folha, topo enxuto) ===== */
+.ico{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.ico.fill{fill:currentColor}
+.ghost,.own-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;border-radius:10px;transition:transform .15s,background .2s,color .2s,border-color .2s}
+.ghost:active{transform:scale(.96)}
+.ghost{border-color:transparent}
+.chip{padding:6px 13px;display:inline-flex;align-items:center;gap:6px}
+.chip .ico{width:16px;height:16px}
+.card{border-radius:16px;box-shadow:var(--shadow)}
+.hc{border-radius:18px;box-shadow:var(--shadow)}
+.b{display:inline-flex;align-items:center;gap:3px}.b .ico{width:12px;height:12px}
+.b.want .ico{fill:currentColor}
+.int-btn[aria-pressed="true"] .ico{fill:currentColor}
+/* card de veículo: foto na frente */
+.vc .flip,.vc .pics.one{border-radius:16px 16px 0 0;overflow:hidden}
+.vc .flip{aspect-ratio:16/10.5}
+.vc .ov{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:46px 14px 12px;background:linear-gradient(180deg,transparent,rgba(8,2,16,.55) 40%,rgba(8,2,16,.9));color:#fff;pointer-events:none}
+.vc .ov .fab{color:rgba(255,255,255,.78);font-size:10.5px}
+.vc .ov .nome{color:#fff;font-size:30px;text-shadow:0 2px 14px rgba(0,0,0,.55);margin:1px 0 0}
+.vc .ov .tg{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.vc .ov .tg .b{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.vc .ov .tg .b.own{background:#2fb86a;color:#04210f}
+.vc .ov .tg .b.want{background:#ffd34d;color:#3a2600}
+.vc .ov .tg .b.warn{background:#ffb15c;color:#3a2000}
+.vc .ov .tg .b.new{background:rgba(45,226,255,.22);color:#bff6ff}
+.vc .ov .ustar{position:static;display:inline-flex;box-shadow:none;padding:2px 7px;font-size:10.5px}
+.vc .pic .lab{left:10px;top:10px;border-radius:999px;padding:3px 8px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.vc .flip .hint{right:10px;top:10px;bottom:auto;border-radius:999px;padding:4px 8px;display:flex;align-items:center;gap:4px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.vc .flip .hint .ico{width:13px;height:13px}
+.vc .vfoot{padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px}
+.vc .rl{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
+.vc .rl b{color:var(--ink);font-weight:600}
+.vc .rl .conf{margin:0}
+.vc .acts{display:flex;gap:8px}
+.vc .acts .own-btn{flex:1;min-height:42px;font-size:14px;border-radius:12px}
+.vc .acts .ghost{min-width:44px;min-height:42px;border-radius:12px;font-size:14px;padding:6px 12px}
+.vc .acts .int-btn .tx{display:none}
+.vc.own{box-shadow:0 0 0 1.5px #2fb86a,0 10px 26px -14px #2fb86a}
+.vc .own-btn[aria-pressed="true"]{background:#2fb86a;border-color:#2fb86a;color:#04210f}
+.grid.dense{grid-template-columns:repeat(auto-fill,minmax(min(46%,230px),1fr));gap:10px}
+.grid.dense .vc .ov{padding:30px 10px 8px}
+.grid.dense .vc .ov .nome{font-size:18px}
+.grid.dense .vc .ov .fab,.grid.dense .vc .rl,.grid.dense .vc .ov .tg .b:not(.own):not(.want),.grid.dense .vc .flip .hint,.grid.dense .vc .pic .lab{display:none}
+.grid.dense .vc .vfoot{padding:8px}
+.grid.dense .vc .acts{gap:6px}
+.grid.dense .vc .acts .own-btn{min-height:36px;font-size:12.5px;padding:4px 6px}
+.grid.dense .vc .acts .ghost{min-width:36px;min-height:36px;padding:4px 8px}
+.grid.dense .vc .acts .own-btn .tx{display:none}
+.grid.dense .vc .acts [data-vit] .tx{display:none}
+.grid>article.vc{contain-intrinsic-size:auto 340px}.grid.dense>article.vc{contain-intrinsic-size:auto 200px}
+/* ficha: blocos extras */
+#vmore{display:flex;flex-direction:column;gap:8px;margin-top:12px;font-size:13.5px}
+#vmore .onde,#vmore .exato{font-size:13.5px}
+#vmore .nota{background:rgba(255,177,92,.12);color:#f7eefc}
+#vmore .nota b{color:#ffc75a}
+#vmore details p{color:#b4a3c4}
+#vmore a{color:#ff7cbc}
+#vact .ico{width:16px;height:16px}
+#vact button,#vact a{display:inline-flex;align-items:center;gap:6px}
+/* filtros em folha */
+.fbtn,.fhd,.fgo,.vlay{display:none}
+.fil{display:flex;flex-direction:column;gap:8px}
+.fbtn{position:relative}
+.fbtn .fn{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font:700 11px/18px var(--f-body);text-align:center;padding:0 4px;font-style:normal}
+.filbk{display:none}
+@media (max-width:720px){
+  .bar{position:sticky;top:env(safe-area-inset-top,0px);margin-inline:-16px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+  .bar>.row:first-child{flex-wrap:nowrap}
+  .bar>.row:first-child .seg{flex:none}.bar>.row:first-child .seg button{padding:8px 11px}
+  .bar>.row:first-child input[type=search]{flex:1 1 auto;min-width:0;font-size:16px;padding:10px 12px;border-radius:12px}
+  .fbtn,.vlay{display:inline-flex;min-height:42px;min-width:44px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+  .vlay .ico,.fbtn .ico{width:20px;height:20px}
+  .fil{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--panel);color:var(--ink);border-radius:24px 24px 0 0;padding:6px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:84dvh;overflow:auto;overscroll-behavior:contain;
+    transform:translateY(105%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s .38s;box-shadow:0 -24px 60px rgba(0,0,0,.35);gap:12px}
+  .fil::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 0}
+  .fil.open{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+  .fil .fhd{display:flex;justify-content:space-between;align-items:center}.fil .fhd b{font:700 24px var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+  .fil .fsel{flex-direction:column;align-items:stretch}.fil select{width:100%;padding:11px 12px;border-radius:12px;font-size:15px}
+  .fil .count{display:none}
+  .fil .row:not(.tipos){gap:8px}
+  .fil .chip{padding:8px 14px;font-size:14px}
+  .fil .fgo{display:flex;position:sticky;bottom:0;min-height:48px;font-size:15px;border-radius:14px;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 -10px 20px var(--panel)}
+  .filbk{display:block;position:fixed;inset:0;z-index:79;background:rgba(8,2,16,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+  .filbk.on{opacity:1;pointer-events:auto}
+  #vtipo.tiles{grid-template-columns:repeat(4,1fr);gap:6px}
+  #vtipo.tiles .chip{min-height:68px;padding:8px 4px;font-size:12px}
+  #vtipo.tiles .chip .ic .ico{width:24px;height:24px}
+  /* topo enxuto */
+  header.top{padding-block:12px 6px;border-bottom:0;flex-wrap:nowrap;align-items:center}
+  header.top>div:last-child{flex:1;min-width:0;display:flex;justify-content:flex-end}
+  header.top h1{font-size:28px;white-space:nowrap}
+  .stats{display:none!important}
+  .pkbar{margin:0;padding:7px 10px;width:auto;max-width:100%;border-width:1.5px;border-radius:999px;font-size:12.5px;gap:6px}
+  .pkbar small,.pkbar .pkm .lng{display:none}.pkbar .pki .ico{width:16px;height:16px}
+  .pkbar .pkm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media (min-width:721px){.pkbar .pkm .sht{display:none}}
+.pkbar .pki{display:grid;place-items:center;color:var(--warn)}.pkbar.ok .pki{color:#2bb673}.pkbar .pki .ico{width:22px;height:22px}
+/* tela Agora */
+.hc h3{display:flex;align-items:center;gap:8px}
+.hc h3 .ico{width:22px;height:22px;color:var(--accent)}
+.hc.warn h3 .ico{color:var(--warn)}.hc.ok h3 .ico{color:#2bb673}
+.hc .row .ghost .ico{width:16px;height:16px}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.mr{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--panel) 70%,transparent);border:1px solid var(--line);border-radius:14px;padding:8px 10px;min-width:0;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.mr .ring{width:44px;height:44px}.mr .ring::after{inset:5px}.mr .ring b{font-size:12px;font-family:var(--f-mono)}
+.mr span{min-width:0;font-size:12.5px;color:var(--muted);line-height:1.25}.mr span b{display:block;font:700 20px/1 var(--f-display);color:var(--ink)}
+.ring{background:conic-gradient(from -90deg,#ff8a3d,#ff3d9a calc(var(--p)*.5%),#8a4dff calc(var(--p)*1%),var(--chip) 0)}
+.ring.z{background:conic-gradient(var(--chip) 0 100%)}
+@media (min-width:900px){.minis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Mais: ícones */
+.mgrid button .mi{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);margin-bottom:4px}
+.mgrid button .mi .ico{width:20px;height:20px}
+.mopts .ghost{justify-content:flex-start;gap:10px}.mopts .ghost .ico{width:18px;height:18px;color:var(--muted)}
+/* abertura legível */
+#intro .ttl small{text-shadow:0 1px 10px rgba(26,6,51,.9)}
+#intro .ttl p{display:inline-block;background:rgba(14,4,26,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 16px;color:#fff;max-width:min(92vw,520px);line-height:1.4}
+#intro .go{display:block;margin:22px auto 0}
+/* animações curtas */
+@media (prefers-reduced-motion:no-preference){
+  dialog[open]{animation:dlgin .32s cubic-bezier(.2,.8,.2,1)}
+  dialog[open]::backdrop{animation:bkin .3s ease}
+  #vit[open]{animation:vitin .34s cubic-bezier(.2,.8,.2,1)}
+  @media (max-width:720px){.sheet[open]{animation:sheetin .38s cubic-bezier(.2,.8,.2,1)}}
+  .vc .own-btn[aria-pressed="true"] .ico{animation:pop .35s cubic-bezier(.2,.8,.2,1.4)}
+}
+@keyframes dlgin{from{opacity:0;transform:translateY(18px) scale(.98)}}
+@keyframes vitin{from{opacity:0;transform:scale(1.03)}}
+@keyframes sheetin{from{transform:translateY(100%)}}
+@keyframes bkin{from{opacity:0}}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.25)}}
 </style>
 
 </head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ic-car" viewBox="0 0 24 24"><path d="M3 16v-3.5l2.2-5h13.6l2.2 5V16z"/><path d="M3 12.5h18"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></symbol>
+<symbol id="ic-moto" viewBox="0 0 24 24"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16 9 10h5l4.5 6M14 10l-1.5-3H10M9 10l3 6h6.5"/></symbol>
+<symbol id="ic-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16 9 9h7l2.5 7M9 9l3.5 7h6M15 6h2.5l-1.5 3"/></symbol>
+<symbol id="ic-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4.5l3.5 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+<symbol id="ic-boat" viewBox="0 0 24 24"><path d="M3 14h18l-2.5 4.5h-13zM6 14V9h8l3 5M9 9V6"/><path d="M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></symbol>
+<symbol id="ic-heli" viewBox="0 0 24 24"><path d="M3 5h16M11 5v3"/><path d="M6 12a5 4 0 0 1 5-4h3a4 4 0 0 1 4 4v1a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M6 12H2v-2M9 15l-1 3M15 15l1 3M6 18h12"/></symbol>
+<symbol id="ic-plane" viewBox="0 0 24 24"><path d="M21 12.5 13.5 9V4.5a1.5 1.5 0 0 0-3 0V9L3 12.5V15l7.5-2v4.5L8 19.5V21l4-1 4 1v-1.5l-2.5-2V13l7.5 2z"/></symbol>
+<symbol id="ic-all" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+<symbol id="ic-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+<symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="ic-vs" viewBox="0 0 24 24"><path d="M4 4l9 9M4 4h4M4 4v4M20 4l-9 9M20 4h-4M20 4v4M7 15l-3 3 2 2 3-3M17 15l3 3-2 2-3-3"/></symbol>
+<symbol id="ic-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.8-2.5h6.4L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="ic-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+<symbol id="ic-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+<symbol id="ic-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/><path d="M12 10.5v5.5M9.5 13.5 12 16l2.5-2.5"/></symbol>
+<symbol id="ic-alert" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r=".6"/></symbol>
+<symbol id="ic-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></symbol>
+<symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3M8 20h8"/></symbol>
+<symbol id="ic-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/></symbol>
+<symbol id="ic-radio" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8 17 3.5"/><circle cx="15.5" cy="14" r="3"/><path d="M6.5 12h3M6.5 15h3"/></symbol>
+<symbol id="ic-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="5.5" ry="2.5"/><path d="M3.5 7v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5V7"/><path d="M9.5 15.8c.9.5 2.2.7 3.5.7 3 0 5.5-1.1 5.5-2.5v-4c0-1.2-1.6-2.1-4-2.4M18.5 14v4c0 1.4-2.5 2.5-5.5 2.5S7.5 19.4 7.5 18v-2"/></symbol>
+<symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="ic-gun" viewBox="0 0 24 24"><path d="M3 7h17v4h-7l-1 2H9.5l-1.5 6H4l1.5-8H3z"/><path d="M12 11v2"/></symbol>
+<symbol id="ic-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+<symbol id="ic-upload" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 4v11M7.5 8.5 12 4l4.5 4.5"/></symbol>
+<symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 4.5v15L19 12z"/></symbol>
+<symbol id="ic-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+<symbol id="ic-grid2" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="16" rx="2"/><rect x="13" y="4" width="7" height="16" rx="2"/></symbol>
+<symbol id="ic-list" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/></symbol>
+<symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="ic-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="ic-flip" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+<symbol id="ic-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4.5l3 2"/></symbol>
+<symbol id="ic-garage" viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11"/><path d="M7 20v-7h10v7M7 16h10"/></symbol>
+</defs></svg>
 <div id="intro" role="dialog" aria-label="Abertura" hidden>
   <div class="sun"></div>
   <svg class="palms" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -577,12 +746,12 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
         <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
         <button class="chip" data-f="garagem" aria-pressed="false">Meus veículos</button>
         <button class="chip" data-f="faltam" aria-pressed="false">Ainda não tenho</button>
-        <button class="chip" data-f="quero" aria-pressed="false">⭐ Quero</button>
+        <button class="chip" data-f="quero" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#ic-star"/></svg>Quero</button>
         <button class="chip" data-f="unicas" aria-pressed="false">Com versão única</button>
         <button class="chip" data-f="comreal" aria-pressed="false">Com modelo real</button>
         <button class="chip" data-f="novos" aria-pressed="false">Novos no VI</button>
         <button class="chip" data-f="variantes" aria-pressed="false">Polícia e serviço</button>
-        <button class="chip" id="vitall">▶ Modo vitrine</button>
+        <button class="chip" id="vitall"><svg class="ico" aria-hidden="true"><use href="#ic-play"/></svg>Modo vitrine</button>
         <span class="count" id="vcount"></span>
       </div>
     </div>
@@ -612,7 +781,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
         <button class="chip" data-f="todos" aria-pressed="true">Todas</button>
         <button class="chip" data-f="tenho" aria-pressed="false">Já achei</button>
         <button class="chip" data-f="faltam" aria-pressed="false">Faltam</button>
-        <button class="chip" data-f="quero" aria-pressed="false">⭐ Quero</button>
+        <button class="chip" data-f="quero" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#ic-star"/></svg>Quero</button>
         <button class="chip" data-f="perdivel" aria-pressed="false">Perdíveis</button>
         <button class="chip" data-f="edicao" aria-pressed="false">Ultimate e GTA+</button>
         <button class="chip" data-f="mapa" aria-pressed="false">Com ponto exato</button>
@@ -687,13 +856,13 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
         <button class="chip" data-l="e" aria-pressed="true">Encomendas</button>
         <button class="chip" data-l="s" aria-pressed="false">Lojas e serviços</button>
         <button class="chip" data-l="falta" aria-pressed="false">Só o que falta</button>
-        <button class="chip" data-l="quero" aria-pressed="false">⭐ Rota dos Quero</button>
+        <button class="chip" data-l="quero" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#ic-star"/></svg>Rota dos Quero</button>
         <span class="count" id="mcount"></span>
       </div>
     </div>
     <div class="mapwrap" id="mwrap">
       <svg id="msvg" role="img" aria-label="Mapa de Leonida com os pontos"><defs id="mdefs"><symbol id="i-car" viewBox="-12 -12 24 24" overflow="visible"><path d="M-8 3v-3l2.2-4.5h11.6L8 0v3z"/><circle cx="-4.5" cy="4.5" r="1.8" class="f"/><circle cx="4.5" cy="4.5" r="1.8" class="f"/></symbol><symbol id="i-moto" viewBox="-12 -12 24 24" overflow="visible"><circle cx="-6" cy="3" r="3"/><circle cx="6" cy="3" r="3"/><path d="M-6 3l4-6h4l4 6M2-3l1-3h2"/></symbol><symbol id="i-bike" viewBox="-12 -12 24 24" overflow="visible"><circle cx="-6" cy="3" r="3.2"/><circle cx="6" cy="3" r="3.2"/><path d="M-6 3l3-6h7l2 6M-3-3l3 6l4-6M3-5h2"/></symbol><symbol id="i-truck" viewBox="-12 -12 24 24" overflow="visible"><path d="M-9-5h10v9h-10zM1-2h4l3 3v3h-7"/><circle cx="-5" cy="6" r="1.8" class="f"/><circle cx="5" cy="6" r="1.8" class="f"/></symbol><symbol id="i-boat" viewBox="-12 -12 24 24" overflow="visible"><path d="M-9 1h18l-3 5h-12zM-1 1v-8l6 7"/></symbol><symbol id="i-heli" viewBox="-12 -12 24 24" overflow="visible"><path d="M-9-7h16M-1-7v3M-6-4h7a4 4 0 0 1 0 8h-5a2 2 0 0 1-2-2zM5 0h5M-5 7h8"/></symbol><symbol id="i-plane" viewBox="-12 -12 24 24" overflow="visible"><path d="M0-9v17M-9 2l9-4 9 4M-4 9l4-2 4 2"/></symbol><symbol id="i-star" viewBox="-12 -12 24 24" overflow="visible"><path class="f" d="M0-8l2.4 5 5.4.6-4 3.7 1.1 5.4L0 4l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></symbol><symbol id="i-gun" viewBox="-12 -12 24 24" overflow="visible"><path class="f" d="M-9-5h17v4h-9l-2.5 7h-4l2-7h-3.5z"/></symbol><symbol id="i-knife" viewBox="-12 -12 24 24" overflow="visible"><path d="M-7 7l3-3M-4 4l10-10-1 5-7 7z"/></symbol><symbol id="i-money" viewBox="-12 -12 24 24" overflow="visible"><path d="M4-5c-1-2-7-2-7 1s7 2 7 5-6 3-7 1M0-8v16"/></symbol><symbol id="i-box" viewBox="-12 -12 24 24" overflow="visible"><path d="M-7-3l7-4 7 4v8l-7 4-7-4zM-7-3l7 4 7-4M0 1v8"/></symbol><symbol id="i-home" viewBox="-12 -12 24 24" overflow="visible"><path d="M-8 0l8-7 8 7M-5.5-2v9h11v-9"/></symbol><symbol id="i-park" viewBox="-12 -12 24 24" overflow="visible"><path d="M-3 7v-14h4a4 4 0 0 1 0 8h-4"/></symbol><symbol id="i-spray" viewBox="-12 -12 24 24" overflow="visible"><path d="M-3-3h6v10h-6zM-1.5-6h3v3M5-7h1M5-4h1M7-5.5h1"/></symbol><symbol id="i-wrench" viewBox="-12 -12 24 24" overflow="visible"><path d="M-7 7l7-7M2.5-2.5a4.5 4.5 0 1 1 4-6l-3 3 1 2 2 1 3-3a4.5 4.5 0 0 1-6 4"/></symbol><symbol id="i-gem" viewBox="-12 -12 24 24" overflow="visible"><path d="M-8-3l4-4h8l4 4-8 10zM-8-3h16M-3-7l3 14 3-14"/></symbol><symbol id="i-key" viewBox="-12 -12 24 24" overflow="visible"><circle cx="-4" cy="0" r="3.5"/><path d="M-.5 0H8M5 0v3M8 0v3"/></symbol><symbol id="i-target" viewBox="-12 -12 24 24" overflow="visible"><circle r="7"/><circle r="3"/><circle r=".9" class="f"/></symbol><symbol id="i-dot" viewBox="-12 -12 24 24" overflow="visible"><circle r="3" class="f"/></symbol><symbol id="i-ok" viewBox="-12 -12 24 24" overflow="visible"><path d="M-6 0l4 4 8-9" stroke-width="2.6"/></symbol></defs><g class="mbg" id="mbg"></g><g id="mpts"></g><g class="mlab" id="mlab"></g><g id="mmeg"></g></svg><div class="mhint" id="mhint" hidden>Toque no mapa onde você está no jogo</div>
-      <div class="mctl"><button id="mzin" aria-label="Aproximar">+</button><button id="mzout" aria-label="Afastar">−</button><button id="mreset" aria-label="Ver tudo">⟲</button><button id="mme" aria-label="Marcar onde estou" title="Marcar onde estou">📍</button></div>
+      <div class="mctl"><button id="mzin" aria-label="Aproximar">+</button><button id="mzout" aria-label="Afastar">−</button><button id="mreset" aria-label="Ver tudo">⟲</button><button id="mme" aria-label="Marcar onde estou" title="Marcar onde estou"><svg class="ico" aria-hidden="true" style="width:20px;height:20px"><use href="#ic-pin"/></svg></button></div>
       <button class="legbtn" id="legbtn" aria-expanded="false">Legenda</button><div class="mleg" id="mleg" hidden><span><i class="lg u"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-car"/></svg></i>Veículo único</span><span><i class="lg w"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-gun"/></svg></i>Arma única</span><span><i class="lg e"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-money"/></svg></i>Randy</span><span><i class="lg e"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-box"/></svg></i>Moses</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-home"/></svg></i>Esconderijo</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-park"/></svg></i>Garagem</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-spray"/></svg></i>Pay 'n' Spray</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-wrench"/></svg></i>Oficina</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-target"/></svg></i>Ammu-Nation</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-gem"/></svg></i>Receptador</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-key"/></svg></i>Aluguel</span><span><i class="lg got"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-ok"/></svg></i>Já peguei</span><span><i class="lg ap"></i>Aproximado</span></div>
     </div>
     <div class="mymap"><button class="ghost" id="mymapbtn">🗺️ Usar print do mapa do jogo</button><button class="ghost" id="mymapdel" hidden>Voltar ao mapa oficial</button><input type="file" id="mymapfile" accept="image/*" hidden><span class="sync" id="mymapmsg">Use o arquivo leonida-mapa.jpg (já se alinha sozinho) ou um print do mapa inteiro do jogo. Fica só no seu aparelho.</span></div>
@@ -777,27 +946,27 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 <dialog id="maisdlg" class="sheet" aria-label="Mais opções">
   <div class="ux"><b class="nome">Mais</b><button class="ghost" id="maisclose">Fechar ✕</button></div>
   <div class="mgrid">
-    <button data-go="v:garagem">🚗<b>Meus carros</b><small>Os que você tem</small></button>
-    <button data-go="u">⭐<b>Versões únicas</b><small>Achados e o que falta</small></button>
-    <button data-go="w">🔫<b>Armas</b><small>Com a arma real</small></button>
-    <button data-go="e">📦<b>Encomendas</b><small>Randy e Moses</small></button>
-    <button data-go="d">⚔️<b>Duelo</b><small>Comparar dois</small></button>
-    <button data-go="o">📻<b>Rádios</b><small>Músicas e favoritas</small></button>
-    <button data-go="r">💰<b>Investimento</b><small>O que mais rende</small></button>
-    <button data-go="tl">🗓️<b>Linha do tempo</b><small>O que você fez em cada dia</small></button>
+    <button data-go="v:garagem"><span class="mi"><svg class="ico" aria-hidden="true"><use href="#ic-garage"/></svg></span><b>Meus carros</b><small>Os que você tem</small></button>
+    <button data-go="u"><span class="mi"><svg class="ico" aria-hidden="true"><use href="#ic-star"/></svg></span><b>Versões únicas</b><small>Achados e o que falta</small></button>
+    <button data-go="w"><span class="mi"><svg class="ico" aria-hidden="true"><use href="#ic-gun"/></svg></span><b>Armas</b><small>Com a arma real</small></button>
+    <button data-go="e"><span class="mi"><svg class="ico" aria-hidden="true"><use href="#ic-box"/></svg></span><b>Encomendas</b><small>Randy e Moses</small></button>
+    <button data-go="d"><span class="mi"><svg class="ico" aria-hidden="true"><use href="#ic-vs"/></svg></span><b>Duelo</b><small>Comparar dois</small></button>
+    <button data-go="o"><span class="mi"><svg class="ico" aria-hidden="true"><use href="#ic-radio"/></svg></span><b>Rádios</b><small>Músicas e favoritas</small></button>
+    <button data-go="r"><span class="mi"><svg class="ico" aria-hidden="true"><use href="#ic-coins"/></svg></span><b>Investimento</b><small>O que mais rende</small></button>
+    <button data-go="tl"><span class="mi"><svg class="ico" aria-hidden="true"><use href="#ic-cal"/></svg></span><b>Linha do tempo</b><small>O que você fez em cada dia</small></button>
   </div>
   <div class="mopts">
-    <button class="ghost" id="dimbtn" aria-pressed="false">🌙 Pouco brilho (ao lado da TV)</button>
-    <button class="ghost" id="mbk">💾 Salvar backup agora</button>
-    <label class="ghost">📂 Importar backup<input type="file" id="bimp2" accept="application/json" hidden></label>
-    <button class="ghost" id="mreplay">▶ Ver a abertura</button>
+    <button class="ghost" id="dimbtn" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#ic-moon"/></svg>Pouco brilho (ao lado da TV)</button>
+    <button class="ghost" id="mbk"><svg class="ico" aria-hidden="true"><use href="#ic-save"/></svg>Salvar backup agora</button>
+    <label class="ghost"><svg class="ico" aria-hidden="true"><use href="#ic-upload"/></svg>Importar backup<input type="file" id="bimp2" accept="application/json" hidden></label>
+    <button class="ghost" id="mreplay"><svg class="ico" aria-hidden="true"><use href="#ic-play"/></svg>Ver a abertura</button>
   </div>
 </dialog>
 <dialog id="capdlg" aria-label="Capítulo"><div class="ux"><button class="ghost" id="capclose">Fechar ✕</button></div><div id="capbody"></div></dialog>
 <dialog id="vit" aria-label="Vitrine">
   <div class="stage"><span class="lab" id="vlab"></span><img id="vimg" alt=""><button class="nav p" id="vprev" aria-label="Anterior">‹</button><button class="nav n" id="vnext" aria-label="Próximo">›</button>
-    <div class="ctl"><button id="vswap">↻ Jogo / real</button><button id="vfs">Tela cheia</button><button id="vclose" aria-label="Fechar">Fechar ✕</button></div></div>
-  <div class="info"><div><div class="fab muted" id="vitfab"></div><h2 class="nome" id="vnome"></h2><div class="muted" id="vsub"></div><div id="vun" style="margin-top:8px"></div><div id="vthumbs" role="group" aria-label="Modelo base e versões únicas"></div><div id="vact"></div></div><div><div id="vspec"></div><div id="vmy" hidden><label for="vmyt" id="vmyl">🚗 Meu carro (cor, upgrades, specs, observações)</label><textarea id="vmyt" placeholder="Ex.: preto fosco, motor nível 4, turbo, rodas cromadas, placa LENDA"></textarea><small>Fica salvo neste aparelho e entra no backup. Use “Fotos do meu carro” para guardar a foto.</small></div></div></div>
+    <div class="ctl"><button id="vswap"><svg class="ico" aria-hidden="true"><use href="#ic-flip"/></svg> Jogo / real</button><button id="vfs">Tela cheia</button><button id="vclose" aria-label="Fechar">Fechar ✕</button></div></div>
+  <div class="info"><div><div class="fab muted" id="vitfab"></div><h2 class="nome" id="vnome"></h2><div class="muted" id="vsub"></div><div id="vun" style="margin-top:8px"></div><div id="vthumbs" role="group" aria-label="Modelo base e versões únicas"></div><div id="vact"></div></div><div><div id="vspec"></div><div id="vmore"></div><div id="vmy" hidden><label for="vmyt" id="vmyl">🚗 Meu carro (cor, upgrades, specs, observações)</label><textarea id="vmyt" placeholder="Ex.: preto fosco, motor nível 4, turbo, rodas cromadas, placa LENDA"></textarea><small>Fica salvo neste aparelho e entra no backup. Use “Fotos do meu carro” para guardar a foto.</small></div></div></div>
 </dialog>
 <dialog id="udlg" aria-label="Versão única"><div class="ux"><button class="ghost" id="uclose">Fechar ✕</button></div><div id="ubody"></div></dialog>
 <dialog id="pkdlg" aria-label="Perdíveis do capítulo"><div class="ux"><button class="ghost" id="pkclose">Fechar ✕</button></div><div id="pkbody"></div></dialog>
@@ -812,7 +981,10 @@ const VAR={police:'Polícia',taxi:'Táxi',lifeguard:'Salva-vidas','monster truck
 let VTOK=0, CTY={},LASTV=[],V=[],U=[],W=[],IDX={},UBY={},TAB='v';
 const S={v:new Set(),u:new Set(),w:new Set(),e:new Set(),t:new Set(),i:new Set(),pk:new Set()}; let VAL={}, PR={}, MY={};
 const GB=s=>'https://www.gtabase.com/gta-6/vehicles/'+encodeURIComponent(s);
-const intBtn=(k,cls)=>{ const on=S.i.has(k); return `<button class="${cls===undefined?'ghost':cls} int-btn" data-int="${esc(k)}" aria-pressed="${on}" title="Salvar na lista Quero">${on?'⭐ Na lista':'☆ Quero'}</button>`; };
+const ic=(n,c='')=>`<svg class="ico ${c}" aria-hidden="true"><use href="#ic-${n}"/></svg>`;
+const TPI={'':'all',carro:'car',moto:'moto',bike:'bike',pesado:'truck',barco:'boat',heli:'heli',aviao:'plane'};
+const intLab=on=>`${ic('star')}<span class="tx">${on?'Na lista':'Quero'}</span>`;
+const intBtn=(k,cls)=>{ const on=S.i.has(k); return `<button class="${cls===undefined?'ghost':cls} int-btn" data-int="${esc(k)}" aria-pressed="${on}" title="Salvar na lista Quero" aria-label="Quero">${intLab(on)}</button>`; };
 const REF={}; const DOCS={v:'colecao/tenho',u:'colecao/unicas',w:'colecao/armas',val:'colecao/valores',pr:'colecao/prints',e:'colecao/encomendas',t:'colecao/trofeus'};
 const F={v:'todos',u:'todos',w:'todos',e:'todos'}; const TP={vtipo:'',utipo:'',mtipo:''}; const vtp=id=>{const d=V.find(x=>x.id===id); return d?d.tp:'';};
 let UCAT='', UMODE='v', E=[], POI=[], POIN={}, BG=[], BGG=55;
@@ -845,44 +1017,40 @@ function conf(d){
   return {c:'old',t:'Base de jogos anteriores'};
 }
 const confHTML=d=>{ const k=conf(d); return `<span class="conf ${k.c}" title="Segundo a GTA Wiki">${k.t}</span>`; };
-function vcard(d){
-  const have=S.v.has(d.id), badges=[], key='v'+d.id;
-  if(have) badges.push('<span class="b own">Você tem</span>');
-  if(d.garagem&&d.garagem.st==='bloqueado'&&!have) badges.push('<span class="b warn">Bloqueado na garagem</span>');
-  if(d.unicas.length) badges.push(`<span class="b">${d.unicas.length} única${d.unicas.length>1?'s':''}</span>`);
-  if(d.novo) badges.push('<span class="b new">Novo no VI</span>');
-  if(S.i.has('v'+d.id)) badges.push('<span class="b want">⭐ Quero</span>');
-  badges.push(`<span class="b">${esc(d.classe)}</span>`);
-  const rs=d.realSpecs||{};
-  const realBlock=d.real?`<div class="real-name"><small>Baseado em</small>${esc(d.real)}<br>${confHTML(d)}</div>`:`<div class="real-name unk"><small>Baseado em</small>Sem modelo real específico na GTA Wiki</div>`;
-  const rows=d.real&&(d.carrJogo||rs.motor||d.resumoReal)?`<table class="cmp"><thead><tr><th></th><th>No jogo</th><th>Real</th></tr></thead><tbody>
-    <tr><th scope="row">Tipo</th><td>${esc(d.carrJogo)||'—'}</td><td>${d.resumoReal?'ver resumo':esc(rs.carroceria)||'—'}</td></tr>
-    ${d.resumoReal?`<tr><th scope="row">Resumo</th><td>—</td><td>${esc(d.resumoReal)}</td></tr>`:(rs.motor||rs.layout?`<tr><th scope="row">Motor</th><td>—</td><td>${esc(rs.motor)||'—'}</td></tr><tr><th scope="row">Tração</th><td>—</td><td>${esc(rs.layout)||'—'}</td></tr>`:'')}
-    <tr><th scope="row">Época</th><td>${esc(d.ano)||'—'}</td><td>${esc(rs.producao)||'—'}</td></tr></tbody></table>`:(d.carrJogo?`<div class="sync">Tipo no jogo: ${esc(d.carrJogo)}</div>`:'');
+function vMore(d){
   const us=d.unicas.map(k=>UBY[k]).filter(Boolean);
-  const un=us.length?`<div class="unicas"><h4>Versões únicas</h4>${us.slice(0,6).map(u=>`<div class="un">${S.u.has(u.k)?'✓ ':''}<b class="${u.spoiler?'spoil':''}">${esc(u.n)}</b>${u.perdivel?' <span class="b warn">Perdível</span>':''}<br><span class="sync ${u.spoiler?'spoil':''}">${esc(u.como)}</span>${(u.loc||u.aloc)?` <button class="linkbtn" data-goto-map="u:${esc(u.k)}">📍 Ver no mapa</button>`:''}</div>`).join('')}${us.length>6?`<div class="sync">e mais ${us.length-6}</div>`:''}<button class="linkbtn" data-goto-u="${d.id}">Ver na aba Versões únicas</button></div>`:'';
+  const un=us.length?`<div class="unicas"><h4>Versões únicas</h4>${us.map(u=>`<div class="un">${S.u.has(u.k)?'✓ ':''}<b class="${u.spoiler?'spoil':''}" data-reveal>${esc(u.n)}</b>${u.perdivel?' <span class="b warn">Perdível</span>':''}<br><span class="sync ${u.spoiler?'spoil':''}" data-reveal>${esc(u.como)}</span>${(u.loc||u.aloc)?` <button class="linkbtn" data-goto-map="u:${esc(u.k)}">Ver no mapa</button>`:''}</div>`).join('')}<button class="linkbtn" data-goto-u="${d.id}">Ver na aba Versões únicas</button></div>`:'';
   const notes=[];
-  if(MY[d.id]) notes.push(`<b>Meu carro:</b> ${esc(MY[d.id])}`); us.forEach(u=>{ if(MY['u'+u.k]&&S.u.has(u.k)) notes.push(`<b>${esc(u.n)}:</b> ${esc(MY['u'+u.k])}`); }); if(d.garagem&&d.garagem.n) notes.push(`<b>Seu Diário:</b> ${esc(d.garagem.n)}`);
+  us.forEach(u=>{ if(MY['u'+u.k]&&S.u.has(u.k)) notes.push(`<b>${esc(u.n)}:</b> ${esc(MY['u'+u.k])}`); }); if(d.garagem&&d.garagem.n) notes.push(`<b>Seu Diário:</b> ${esc(d.garagem.n)}`);
   if(d.nota) notes.push(`<b>Fontes:</b> ${esc(d.nota)}`);
   if(d.escopo!=='VI'&&d.real) notes.push(`<b>Atenção:</b> a GTA Wiki descreve este a partir de jogos anteriores; no VI pode ter mudanças.`);
-  const onde=(d.onde||d.mf)?`<div class="onde"><b>Como conseguir</b>${d.onde?esc(d.onde)+' <span class="sync">(GTA Wiki)</span>':''}${d.mf?`${d.onde?'<br>':''}<a href="https://metaforge.app/gta-6/database/vehicles/${esc(d.mf)}" target="_blank" rel="noopener">📊 Velocidade, preço e onde achar (Metaforge) ↗</a>`:''}${d.gb?`<br><a href="${GB(d.gb)}" target="_blank" rel="noopener">🏁 Stats e fotos no GTABase ↗</a>`:''}</div>`:(d.gb?`<div class="onde"><b>Como conseguir</b><a href="${GB(d.gb)}" target="_blank" rel="noopener">🏁 Stats e fotos no GTABase ↗</a></div>`:'');
+  const onde=(d.onde||d.mf||d.gb)?`<div class="onde"><b>Como conseguir</b>${d.onde?esc(d.onde)+' <span class="sync">(GTA Wiki)</span>':''}${d.mf?`${d.onde?'<br>':''}<a href="https://metaforge.app/gta-6/database/vehicles/${esc(d.mf)}" target="_blank" rel="noopener">Velocidade, preço e onde achar (Metaforge) ↗</a>`:''}${d.gb?`<br><a href="${GB(d.gb)}" target="_blank" rel="noopener">Stats e fotos no GTABase ↗</a>`:''}</div>`:'';
   const ri=d.realImg, cred=ri&&d.rImg?`Foto real: ${esc(ri.autor||'autor não informado')}, ${esc(ri.lic||'licença não informada')} (<a href="${esc(safeUrl(ri.page))}" target="_blank" rel="noopener">Commons</a>).`:'';
   const gcred=d.gameImg?`Foto do jogo: <a href="${esc(safeUrl(d.gameImg.page))}" target="_blank" rel="noopener">${esc(d.gameImg.src||'GTA Wiki')}</a>.`:'';
-  const np=(PR[key]||[]).length;
-  const gp=printPic(key,'Seu print')||picHTML(d.gImg,'Jogo','game',fullName(d)+' no GTA VI','Ainda sem foto boa do GTA VI. Use o botão Prints e mande a sua!');
+  return `${onde}${notes.map(n=>`<div class="nota">${n}</div>`).join('')}${un}
+    <details><summary>Detalhes e fontes</summary>${d.inf?`<p><i>GTA Wiki (em inglês): “${esc(d.inf)}”</i></p>`:''}<p>${gcred} ${cred}</p>
+    <p class="links"><a href="${esc(safeUrl(d.wiki))}" target="_blank" rel="noopener">GTA Wiki</a>${d.wpUrl?`<a href="${esc(safeUrl(d.wpUrl))}" target="_blank" rel="noopener">${esc(d.wpTitle)} na Wikipedia</a>`:''}</p></details>`;
+}
+function vcard(d){
+  const have=S.v.has(d.id), tags=[], key='v'+d.id;
+  const us=d.unicas.map(k=>UBY[k]).filter(Boolean);
+  if(have) tags.push(`<span class="b own">${ic('check')}Você tem</span>`);
+  if(S.i.has(key)) tags.push(`<span class="b want">${ic('star')}Quero</span>`);
+  if(d.garagem&&d.garagem.st==='bloqueado'&&!have) tags.push('<span class="b warn">Bloqueado na garagem</span>');
+  if(d.novo) tags.push('<span class="b new">Novo no VI</span>');
+  tags.push(`<span class="b">${esc(d.classe)}</span>`);
+  const gp=printPic(key,'Seu print')||picHTML(d.gImg,'Jogo','game',fullName(d)+' no GTA VI','Ainda sem foto boa do GTA VI. Abra a ficha e mande a sua!');
+  const ov=`<div class="ov"><div class="tg">${tags.join('')}${ustar(us)}</div><div class="fab">${esc(d.fab)||'Fabricante não informado'}${d.ano?' · '+esc(d.ano):''}</div><h2 class="nome">${esc(fullName(d))}</h2></div>`;
   const two=d.real||d.rImg;
-  return `<article class="card${have?' own':''}">
-    <div class="head"><div><div class="fab">${esc(d.fab)||'Fabricante não informado'}</div><h2 class="nome">${esc(fullName(d))}</h2>${d.ano?`<div class="ano">${esc(d.ano)}</div>`:''}</div><div class="badges">${badges.join('')}</div></div>
-    ${(()=>{ if(!us.length) return ''; const n=us.filter(u=>S.u.has(u.k)).length; return ''; })()}${two?`<div class="flip" data-flip tabindex="0" role="button" aria-label="Virar: foto do jogo ou do modelo real"><div class="in"><div class="face">${gp}</div><div class="face back">${picHTML(d.rImg,'Real: '+esc(d.real||''),'real',d.real||'','Sem foto livre do modelo real')}</div></div><span class="hint">↻ jogo / real</span>${ustar(us)}</div>`:`<div class="pics one">${gp}${ustar(us)}</div>`}
-    <div class="body"><div class="btns"><button class="own-btn" data-own="v" data-id="${d.id}" aria-pressed="${have}">${have?'✓ Tenho este':'Marcar que tenho'}</button><button class="ghost" data-prints="${key}" data-title="${esc(fullName(d))}">Prints${np?` (${np})`:''}</button>${intBtn('v'+d.id)}<button class="ghost" data-vit="${d.id}">⤢ Ficha</button><button class="ghost" data-cmp="${d.id}">⚔️ Comparar</button>${(()=>{ const m=us.find(u=>u.loc||u.aloc); return m?`<button class="ghost" data-goto-map="u:${esc(m.k)}">📍 Mapa</button>`:''; })()}</div>
-      ${realBlock}${rows}${onde}${notes.map(n=>`<div class="nota">${n}</div>`).join('')}${un}
-      <details><summary>Detalhes e fontes</summary>${d.inf?`<p><i>GTA Wiki (em inglês): “${esc(d.inf)}”</i></p>`:''}<p>${gcred} ${cred}</p>
-        <p class="links"><a href="${esc(safeUrl(d.wiki))}" target="_blank" rel="noopener">GTA Wiki</a>${d.wpUrl?`<a href="${esc(safeUrl(d.wpUrl))}" target="_blank" rel="noopener">${esc(d.wpTitle)} na Wikipedia</a>`:''}</p></details>
-    </div></article>`;
+  const shot=two?`<div class="flip" data-flip tabindex="0" role="button" aria-label="Virar: foto do jogo ou do modelo real"><div class="in"><div class="face">${gp}</div><div class="face back">${picHTML(d.rImg,'Real','real',d.real||'','Sem foto livre do modelo real')}</div></div><span class="hint">${ic('flip')}real</span>${ov}</div>`:`<div class="pics one">${gp}${ov}</div>`;
+  const rl=d.real?`<div class="rl">Baseado em <b>${esc(d.real)}</b>${confHTML(d)}</div>`:`<div class="rl">Sem modelo real específico</div>`;
+  return `<article class="card vc${have?' own':''}">${shot}
+    <div class="vfoot">${rl}<div class="acts"><button class="own-btn" data-own="v" data-id="${d.id}" aria-pressed="${have}">${ic(have?'check':'garage')}<span class="tx">${have?'Tenho este':'Marcar que tenho'}</span></button>${intBtn(key)}<button class="ghost" data-vit="${d.id}" aria-label="Abrir ficha">${ic('expand')}<span class="tx">Ficha</span></button></div></div></article>`;
 }
 function tipoTiles(){ const box=$('#vtipo'); if(!box||box.dataset.t) return; box.dataset.t='1'; box.classList.add('tiles');
-  box.querySelectorAll('.chip').forEach(b=>{ const tp=b.dataset.tp; const m=b.textContent.match(/^(\S+)\s+(.*)$/); const ic=tp?(m?m[1]:''):'🌴', lab=tp?(m?m[2]:b.textContent):'Todos';
-    b.innerHTML=`<span class="ic">${ic}</span><span>${esc(lab)}</span><small data-cnt="${tp}"></small>`; }); }
+  box.querySelectorAll('.chip').forEach(b=>{ const tp=b.dataset.tp; const m=b.textContent.trim().match(/^(\S+)\s+(.*)$/); const lab=tp?(m?m[2]:b.textContent):'Todos';
+    b.innerHTML=`<span class="ic">${ic(TPI[tp]||'all')}</span><span>${esc(lab)}</span><small data-cnt="${tp}"></small>`; }); }
+$$('#utipo .chip,#mtipo .chip').forEach(b=>{ const tp=b.dataset.tp; if(!tp) return; const m=b.textContent.trim().match(/^(\S+)\s+(.*)$/); if(m) b.innerHTML=ic(TPI[tp]||'all')+esc(m[2]); });
 function tipoCounts(){ tipoTiles(); $$('#vtipo [data-cnt]').forEach(el=>{ const tp=el.dataset.cnt; const L=tp?V.filter(d=>d.tp===tp):V; const n=L.filter(d=>S.v.has(d.id)).length; el.textContent=n?`${n}/${L.length}`:`${L.length}`; }); }
 function renderV(){ tipoCounts();
   const q=$('#vq').value.trim().toLowerCase(), c=$('#vcls').value, f=$('#vfab').value, o=$('#vord').value, fl=F.v;
@@ -987,7 +1155,7 @@ function ucard(u){
   if(u.perdivel) badges.push('<span class="b warn">Perdível</span>');
   if(u.edicao) badges.push('<span class="b">Edição</span>');
   if(u.spoiler) badges.push('<span class="b">História</span>');
-  if(S.i.has(key)) badges.push('<span class="b want">⭐ Quero</span>');
+  if(S.i.has(key)) badges.push(`<span class="b want">${ic('star')}Quero</span>`);
   const ik=u.img||(b&&b.gImg), il=u.img?(u.imgSrc||'GTABase'):(b?'Modelo base':'Jogo');
   const p=printPic(key,'Seu print')||`<div class="pic game${u.spoiler?' spoil':''}"${u.spoiler?' data-reveal':''}><span class="lab">${il}</span>${ik?`<img data-k="${esc(ik)}" alt="${esc(u.spoiler?'Versão única da história':u.n)}" decoding="async">`:'<div class="none">Sem foto</div>'}</div>`;
   const np=(PR[key]||[]).length;
@@ -1317,7 +1485,7 @@ const pkDone=x=>x.u?S.u.has(x.u):x.w?S.w.has(x.w):S.pk.has(x.k);
 function pkItems(){ return PKL.filter(x=>CAP&&x.cap===CAP); }
 function renderPk(){ const L=pkItems(), b=$('#pkbar'); if(!L.length||TAB==='h'){ b.hidden=true; return; }
   const n=L.filter(pkDone).length; b.hidden=false; b.classList.toggle('ok',n===L.length);
-  b.innerHTML=`<span class="pki">${n===L.length?'✅':'⚠️'}</span><span class="pkm">${n===L.length?'Tudo pronto para fechar o Cap. '+CAP:'Perdíveis antes do fim do Cap. '+CAP+': '+n+' de '+L.length+' feitos'}<small>${n===L.length?'Pode seguir com o assalto final.':'Toque para ver o que falta. Alguns somem para sempre depois do assalto final.'}</small></span><span>›</span>`;
+  b.innerHTML=`<span class="pki">${ic(n===L.length?'ok':'alert')}</span><span class="pkm"><span class="lng">${n===L.length?'Tudo pronto para fechar o Cap. '+CAP:'Perdíveis antes do fim do Cap. '+CAP+': '+n+' de '+L.length+' feitos'}</span><span class="sht">${n===L.length?'Cap. '+CAP+' garantido':'Perdíveis: '+n+'/'+L.length}</span><small>${n===L.length?'Pode seguir com o assalto final.':'Toque para ver o que falta. Alguns somem para sempre depois do assalto final.'}</small></span>${ic('chev')}`;
   if($('#pkdlg').open) pkDraw(); }
 function pkDraw(){ const L=pkItems();
   $('#pkbody').innerHTML=`<h3 class="nome" style="font-size:22px;margin:0 0 4px">Antes do fim do Cap. ${CAP}</h3><p class="sync" style="margin:0">Fonte: seu Diário de Bordo. Itens com ✓ automático são marcados quando você marca a versão única ou a arma no app.</p>
@@ -1329,7 +1497,7 @@ $('#pkdlg').addEventListener('change',e=>{ const c=e.target.closest('[data-pk]')
   render(); pkDraw(); });
 const R={v:renderV,u:renderU,w:renderW,d:renderD,m:renderM,e:renderE,r:renderR,o:renderO,p:renderP};
 function render(){ stats(); renderPk(); R[TAB](); if(UOPEN&&$('#udlg').open){ const y=$('#udlg').scrollTop; uOpen(UOPEN); $('#udlg').scrollTop=y; } }
-function setTab(t){ if(TAB==='m'&&t!=='m'){ const bg=$('#mbg'); if(bg) bg.innerHTML=''; $('#mpts').innerHTML=''; } TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['h','v','u','w','d','m','e','r','o','p'].forEach(x=>$('#t-'+x).hidden=x!==t); if(window.navSync) navSync(t); if(t==='d') dList(); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
+function setTab(t){ document.body.dataset.tab=t; if(TAB==='m'&&t!=='m'){ const bg=$('#mbg'); if(bg) bg.innerHTML=''; $('#mpts').innerHTML=''; } TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['h','v','u','w','d','m','e','r','o','p'].forEach(x=>$('#t-'+x).hidden=x!==t); if(window.navSync) navSync(t); if(t==='d') dList(); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setTab(b.dataset.t);});
 function chips(id,k){ $(id).addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F[k]=b.dataset.f; $$(id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();}); }
 chips('#vchips','v'); chips('#uchips','u'); chips('#wchips','w'); chips('#echips','e');
@@ -1378,7 +1546,7 @@ document.addEventListener('click',e=>{
   const gv=e.target.closest('[data-goto-v]'); if(gv){ const d=V.find(x=>x.id===Number(gv.dataset.gotoV)); setTab('v'); $('#vq').value=d?d.nome:''; F.v='todos'; renderV(); window.scrollTo({top:0}); return; }
   const gu=e.target.closest('[data-goto-u]'); if(gu){ const d=V.find(x=>x.id===Number(gu.dataset.gotoU)); setTab('u'); $('#uq').value=d?d.nome:''; UCAT=''; renderU(); window.scrollTo({top:0}); return; }
   const ga=e.target.closest('[data-goto-area]'); if(ga){ setTab('u'); $('#uq').value=''; $('#uarea').value=ga.dataset.gotoArea; UCAT=''; renderU(); window.scrollTo({top:0}); return; }
-  const rv=e.target.closest('[data-reveal].spoil'); if(rv){ rv.closest('.card').querySelectorAll('.spoil').forEach(x=>x.classList.remove('spoil')); return; }
+  const rv=e.target.closest('[data-reveal].spoil'); if(rv){ (rv.closest('.card')||rv.closest('#vmore')||rv.parentNode).querySelectorAll('.spoil').forEach(x=>x.classList.remove('spoil')); return; }
   const rd=e.target.closest('[data-rdel]'); if(rd){ delete VAL[rd.dataset.rdel]; save('val',{map:VAL}); render(); return; }
   const fl=e.target.closest('[data-flip]'); if(fl){ fl.classList.toggle('on'); return; }
   const cp=e.target.closest('[data-cmp]'); if(cp){ cmpAdd(Number(cp.dataset.cmp)); return; }
@@ -1421,6 +1589,7 @@ function vitShow(){ setTimeout(vitExtra,0);
   $('#vun').innerHTML=us.length?`<b style="color:var(--accent)">Versões únicas:</b> ${us.map(u=>esc(u.n)).join(' · ')}`:'';
   const rs=d.realSpecs||{};
   $('#vspec').innerHTML=`<table class="cmp"><tbody><tr><th scope="row">Tipo no jogo</th><td>${esc(d.carrJogo)||'—'}</td></tr>${d.resumoReal?`<tr><th scope="row">Real</th><td>${esc(d.resumoReal)}</td></tr>`:''}<tr><th scope="row">Carroceria real</th><td>${esc(rs.carroceria)||'—'}</td></tr><tr><th scope="row">Motor real</th><td>${esc(rs.motor)||'—'}</td></tr><tr><th scope="row">Tração real</th><td>${esc(rs.layout)||'—'}</td></tr><tr><th scope="row">Produção real</th><td>${esc(rs.producao)||'—'}</td></tr><tr><th scope="row">Você tem</th><td>${S.v.has(d.id)?'Sim':'Não'}</td></tr></tbody></table><p class="muted" style="font-size:12px">${VI+1} de ${LASTV.length} · use as setas do teclado ou deslize</p>`;
+  $('#vmore').innerHTML=vMore(d);
 }
 let VU=''; function setImgK(img,k){ img.removeAttribute('src'); if(k&&k in IDX) pack(IDX[k]).then(p=>{ if(p[k]) img.src=p[k]; }); }
 function vitExtra(){
@@ -1435,12 +1604,14 @@ function vitExtra(){
     const pr=(PR['u'+u.k]||[])[0]; const img=$('#vimg'); if(pr&&safeUrl(pr.url)) img.src=safeUrl(pr.url); else setImgK(img,u.img||d.gImg);
     $('#vun').innerHTML=`<div class="uhow">${esc(u.como)}</div>${u.perdivel?`<div class="uhow" style="color:#ffc75a"><b>Atenção:</b> ${esc(u.perdivel)}</div>`:''}`; }
   const ug=u&&S.u.has(u.k);
-  $('#vact').innerHTML=u?`<button class="${ug?'on':'pri'}" data-vown-u="${esc(u.k)}">${ug?'✓ Achei':'Marcar que achei'}</button>${(u.loc||u.aloc)?`<button data-goto-map="u:${esc(u.k)}">📍 Ver no mapa</button>`:''}${intBtn('u'+u.k,'')}<button data-prints="u${esc(u.k)}" data-title="${esc(u.n)}">Prints</button>${u.gb?`<a href="${GB(u.gb)}" target="_blank" rel="noopener">🏁 GTABase ↗</a>`:''}`
-    :`<button class="${have?'on':'pri'}" data-vown="${d.id}">${have?'✓ Tenho este':'Marcar que tenho'}</button><button data-cmp="${d.id}">⚔️ Comparar</button>${d.mf?`<a href="https://metaforge.app/gta-6/database/vehicles/${esc(d.mf)}" target="_blank" rel="noopener">📊 Desempenho ↗</a>`:''}${intBtn('v'+d.id,'')}<button data-prints="v${d.id}" data-title="${esc(fullName(d))}">📷 Fotos do meu carro</button>${d.gb?`<a href="${GB(d.gb)}" target="_blank" rel="noopener">🏁 GTABase ↗</a>`:''}`;
+  $('#vmore').hidden=!!u;
+  const mu=us.find(x=>x.loc||x.aloc);
+  $('#vact').innerHTML=u?`<button class="${ug?'on':'pri'}" data-vown-u="${esc(u.k)}">${ic(ug?'check':'pin')}${ug?'Achei':'Marcar que achei'}</button>${(u.loc||u.aloc)?`<button data-goto-map="u:${esc(u.k)}">${ic('pin')}Ver no mapa</button>`:''}${intBtn('u'+u.k,'')}<button data-prints="u${esc(u.k)}" data-title="${esc(u.n)}">${ic('camera')}Prints</button>${u.gb?`<a href="${GB(u.gb)}" target="_blank" rel="noopener">GTABase ↗</a>`:''}`
+    :`<button class="${have?'on':'pri'}" data-vown="${d.id}">${ic(have?'check':'garage')}${have?'Tenho este':'Marcar que tenho'}</button>${intBtn('v'+d.id,'')}<button data-cmp="${d.id}">${ic('vs')}Comparar</button><button data-prints="v${d.id}" data-title="${esc(fullName(d))}">${ic('camera')}Fotos do meu carro${(PR['v'+d.id]||[]).length?' ('+PR['v'+d.id].length+')':''}</button>${mu?`<button data-goto-map="u:${esc(mu.k)}">${ic('pin')}Mapa</button>`:''}${d.mf?`<a href="https://metaforge.app/gta-6/database/vehicles/${esc(d.mf)}" target="_blank" rel="noopener">Desempenho ↗</a>`:''}${d.gb?`<a href="${GB(d.gb)}" target="_blank" rel="noopener">GTABase ↗</a>`:''}`;
   { const ta=$('#vmyt'), mk=u?'u'+u.k:String(d.id); $('#vmy').hidden=false; $('#vmyl').textContent=u?'📝 Observação sobre esta versão':'🚗 Meu carro (cor, upgrades, specs, observações)'; ta.placeholder=u?'Ex.: presente do Moses, guardado na garagem de Ambrosia':'Ex.: preto fosco, motor nível 4, turbo, rodas cromadas, placa LENDA'; if(document.activeElement!==ta||ta.dataset.id!==mk) ta.value=MY[mk]||''; ta.dataset.id=mk; }
 }
 let MYT=0; $('#vmyt').addEventListener('input',e=>{ const id=e.target.dataset.id, v=e.target.value.trim(); if(!id) return; if(v) MY[id]=v; else delete MY[id]; clearTimeout(MYT); MYT=setTimeout(()=>{ keepLocal(); render(); },500); });
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-int]'); if(!b) return; e.preventDefault(); const k=b.dataset.int; S.i.has(k)?S.i.delete(k):S.i.add(k); keepLocal(); const on=S.i.has(k); document.querySelectorAll('[data-int="'+CSS.escape(k)+'"]').forEach(x=>{ x.setAttribute('aria-pressed',on); x.textContent=on?'⭐ Na lista':'☆ Quero'; }); toast(on?'Salvo na lista ⭐ Quero':'Removido da lista Quero'); if(F.v==='quero'||F.u==='quero') render(); });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-int]'); if(!b) return; e.preventDefault(); const k=b.dataset.int; S.i.has(k)?S.i.delete(k):S.i.add(k); keepLocal(); const on=S.i.has(k); document.querySelectorAll('[data-int="'+CSS.escape(k)+'"]').forEach(x=>{ x.setAttribute('aria-pressed',on); x.innerHTML=intLab(on); }); toast(on?'Salvo na lista ⭐ Quero':'Removido da lista Quero'); if(F.v==='quero'||F.u==='quero') render(); });
 $('#vthumbs').addEventListener('click',e=>{ const b=e.target.closest('[data-vu]'); if(!b) return; VU=b.dataset.vu; VSIDE='g'; vitShow(); });
 $('#vact').addEventListener('click',e=>{
   const a=e.target.closest('[data-vown]'); if(a){ const id=Number(a.dataset.vown); S.v.has(id)?S.v.delete(id):S.v.add(id); saveSet('v'); render(); vitShow(); if(S.v.has(id)) burst(innerWidth/2,innerHeight/3); return; }
@@ -1672,23 +1843,25 @@ function renderH(){ const box=$('#hbody'); if(!box) return;
   const hoje=LOG.filter(l=>dayKey(l[0])===dayKey(Date.now())).length;
   const age=bkAge(), offT=LSG('leonida-off',0);
   const rec=REC.map(([t,k])=>{ if(t==='v'){ const d=V.find(x=>x.id===k); return d&&{t,k,n:fullName(d),img:imgK(d.gImg)}; } const u=UBY[k]; return u&&!u.spoiler&&{t,k,n:u.n,img:imgK(u.img)}; }).filter(Boolean).slice(0,10);
-  const m=(l,n,t)=>`<div>${esc(l)}<span>${n}/${t}</span><div class="prog2"><i style="width:${t?100*n/t:0}%"></i></div></div>`;
+  const mr=(l,n,t,go)=>{ const p=t?Math.round(100*n/t):0; return `<button class="mr" data-h="${go}"><div class="ring${n?'':' z'}" style="--p:${p}"><b>${p}%</b></div><span><b>${n}<small style="font-size:13px;color:var(--muted)">/${t}</small></b>${esc(l)}</span></button>`; };
   let h='';
-  h+=`<div class="hc hero"><div class="hrow"><div class="ring" style="--p:${pt}"><b>${pt}%</b></div><div><h3>Rumo à platina</h3><p><b>${ft} de ${TROF.length}</b> troféus visíveis${hoje?` · <b>${hoje}</b> marcados hoje`:''}</p><p class="sync" style="margin:0">Capítulo ${CAP||'?'}${CAPD?' · atualizado em '+esc(CAPD):''}</p></div></div>
-    <div class="hm">${m('Versões únicas',nu,U.length)}${m('Armas únicas',S.w.size,nwt)}${m('Encomendas',S.e.size,E.length)}</div>
-    <div class="row"><button class="own-btn" data-h="cap">Avancei de capítulo</button><button class="ghost" data-h="capinfo">O que o Cap. ${CAP} libera</button><button class="ghost" data-h="p">Platina ›</button></div></div>`;
-  if(pk.length) h+=`<div class="hc ${pend.length?'warn':'ok'}"><h3>${pend.length?'⚠️ Perdíveis do Cap. '+CAP:'✅ Cap. '+CAP+' garantido'}</h3>${pend.length?`<p>Faltam <b>${pend.length} de ${pk.length}</b>. Faça antes do fim do capítulo:</p><ul class="hl">${pend.slice(0,4).map(x=>`<li>${esc(x.n)}</li>`).join('')}${pend.length>4?`<li class="sync">e mais ${pend.length-4}</li>`:''}</ul>`:'<p>Todos os perdíveis deste capítulo estão feitos.</p>'}<div class="row"><button class="${pend.length?'own-btn':'ghost'}" data-h="pk">Abrir a lista</button></div></div>`;
-  h+=`<div class="hc"><h3>Vistos por último</h3>${rec.length?`<div class="recs">${rec.map(r=>`<button data-hrec="${r.t}:${esc(r.k)}">${r.img?`<img src="${r.img}" alt="" loading="lazy">`:'<img alt="">'}<span>${esc(r.n)}</span></button>`).join('')}</div>`:'<p class="sync">Os carros e versões únicas que você abrir aparecem aqui.</p>'}
-    <div class="row"><button class="ghost" data-h="garagem">🚗 Meus carros (${S.v.size})</button><button class="ghost" data-h="quero">⭐ Quero (${S.i.size})</button><button class="ghost" data-h="m">🗺️ Mapa</button></div></div>`;
+  const pkC=pk.length?`<div class="hc ${pend.length?'warn':'ok'}"><h3>${pend.length?ic('alert')+'Perdíveis do Cap. '+CAP:ic('ok')+'Cap. '+CAP+' garantido'}</h3>${pend.length?`<p>Faltam <b>${pend.length} de ${pk.length}</b>. Faça antes do fim do capítulo:</p><ul class="hl">${pend.slice(0,3).map(x=>`<li>${esc(x.n)}</li>`).join('')}${pend.length>3?`<li class="sync">e mais ${pend.length-3}</li>`:''}</ul>`:'<p>Todos os perdíveis deste capítulo estão feitos.</p>'}<div class="row"><button class="${pend.length?'own-btn':'ghost'}" data-h="pk">Abrir a lista ${ic('chev')}</button></div></div>`:'';
+  if(pend.length) h+=pkC;
+  h+=`<div class="hc hero"><div class="hrow"><div class="ring${ft?'':' z'}" style="--p:${pt}"><b>${pt}%</b></div><div><h3>${ic('trophy')}Rumo à platina</h3><p><b>${ft} de ${TROF.length}</b> troféus visíveis${hoje?` · <b>${hoje}</b> marcados hoje`:''}</p><p class="sync" style="margin:0">Capítulo ${CAP||'?'}${CAPD?' · atualizado em '+esc(CAPD):''}</p></div></div>
+    <div class="minis">${mr('veículos seus',S.v.size,V.length,'garagem')}${mr('versões únicas',nu,U.length,'u')}${mr('armas únicas',S.w.size,nwt,'w')}${mr('encomendas',S.e.size,E.length,'e')}</div>
+    <div class="row"><button class="own-btn" data-h="cap">Avancei de capítulo</button><button class="ghost" data-h="capinfo">O que o Cap. ${CAP} libera</button></div></div>`;
+  if(!pend.length) h+=pkC;
+  h+=`<div class="hc"><h3>${ic('history')}Vistos por último</h3>${rec.length?`<div class="recs">${rec.map(r=>`<button data-hrec="${r.t}:${esc(r.k)}">${r.img?`<img src="${r.img}" alt="" loading="lazy">`:'<img alt="">'}<span>${esc(r.n)}</span></button>`).join('')}</div>`:'<p class="sync">Os carros e versões únicas que você abrir aparecem aqui.</p>'}
+    <div class="row"><button class="ghost" data-h="garagem">${ic('garage')}Meus carros (${S.v.size})</button><button class="ghost" data-h="quero">${ic('star')}Quero (${S.i.size})</button></div></div>`;
   const bkWarn=hasData()&&(age<0||age>=7);
-  h+=`<div class="hc${bkWarn?' warn':''}"><h3>💾 Backup</h3><p>${age<0?'Você ainda não salvou nenhum backup.':age===0?'Último backup: hoje.':`Último backup: há ${age} ${age===1?'dia':'dias'}.`}${bkWarn?' Seu progresso fica só neste aparelho: se o navegador limpar os dados, ele some.':''}</p><p class="sync" style="margin:0">No celular dá para mandar direto para o Google Drive ou Arquivos. O app lembra você toda semana.</p><div class="row"><button class="${bkWarn?'own-btn':'ghost'}" data-h="bk">Salvar backup agora</button><label class="ghost">Importar<input type="file" accept="application/json" hidden data-h="imp"></label></div></div>`;
-  h+=`<div class="hc"><h3>📶 Usar sem internet</h3>${OFF?`<p id="offtxt">Baixando… ${OFF.n} de ${OFF.t}</p><div class="prog2"><i id="offbar" style="width:${100*OFF.n/OFF.t}%"></i></div><p class="sync">Pode continuar usando o app. Melhor no Wi-Fi.</p>`:`<p>${offT?'Tudo baixado em '+new Date(offT).toLocaleDateString('pt-BR')+'.':'Baixa todas as fotos e o mapa inteiro (uns 37 MB) para o app funcionar sem internet.'}</p><div class="row"><button class="ghost" data-h="off">${offT?'Baixar de novo':'Baixar tudo'}</button></div>`}</div>`;
+  h+=`<div class="hc${bkWarn?' warn':''}"><h3>${ic('save')}Backup</h3><p>${age<0?'Você ainda não salvou nenhum backup.':age===0?'Último backup: hoje.':`Último backup: há ${age} ${age===1?'dia':'dias'}.`}${bkWarn?' Seu progresso fica só neste aparelho: se o navegador limpar os dados, ele some.':''}</p><p class="sync" style="margin:0">No celular dá para mandar direto para o Google Drive ou Arquivos. O app lembra você toda semana.</p><div class="row"><button class="${bkWarn?'own-btn':'ghost'}" data-h="bk">Salvar backup agora</button><label class="ghost">Importar<input type="file" accept="application/json" hidden data-h="imp"></label></div></div>`;
+  h+=`<div class="hc"><h3>${ic('cloud')}Usar sem internet</h3>${OFF?`<p id="offtxt">Baixando… ${OFF.n} de ${OFF.t}</p><div class="prog2"><i id="offbar" style="width:${100*OFF.n/OFF.t}%"></i></div><p class="sync">Pode continuar usando o app. Melhor no Wi-Fi.</p>`:`<p>${offT?'Tudo baixado em '+new Date(offT).toLocaleDateString('pt-BR')+'.':'Baixa todas as fotos e o mapa inteiro (uns 37 MB) para o app funcionar sem internet.'}</p><div class="row"><button class="ghost" data-h="off">${offT?'Baixar de novo':'Baixar tudo'}</button></div>`}</div>`;
   box.innerHTML=h; }
 $('#hbody').addEventListener('click',e=>{ const r=e.target.closest('[data-hrec]'); if(r){ const [t,...k]=r.dataset.hrec.split(':'); if(t==='v') vitOpen(+k.join(':')); else uOpen(k.join(':')); return; }
   const b=e.target.closest('[data-h]'); if(!b) return; const a=b.dataset.h;
   if(a==='cap') capOpen('ask'); else if(a==='capinfo') capOpen('info'); else if(a==='pk'){ pkDraw(); $('#pkdlg').showModal(); }
   else if(a==='bk') bkSave(); else if(a==='off') offRun();
-  else if(a==='garagem'||a==='quero') goChip('v',a); else if(a==='p'||a==='m'){ setTab(a); scrollTo({top:0}); } });
+  else if(a==='garagem'||a==='quero') goChip('v',a); else if(a==='p'||a==='m'||a==='u'||a==='w'||a==='e'){ setTab(a); scrollTo({top:0}); } });
 $('#hbody').addEventListener('change',e=>{ if(e.target.dataset.h==='imp'){ const f=e.target.files[0]; if(!f) return; const dt=new DataTransfer(); dt.items.add(f); $('#bimp').files=dt.files; $('#bimp').dispatchEvent(new Event('change')); } });
 function goChip(t,f){ setTab(t); const c=document.querySelector(`#${t}chips .chip[data-f="${f}"]`); if(c) c.click(); scrollTo({top:0}); }
 R.h=()=>{ renderH(); };
@@ -1713,6 +1886,51 @@ function dimSet(on){ const r=document.documentElement; if(on){ r.dataset.theme='
 $('#dimbtn').addEventListener('click',()=>dimSet(!document.documentElement.dataset.dim));
 $('#dimtop').addEventListener('click',()=>dimSet(!document.documentElement.dataset.dim)); $('#dimtop').setAttribute('aria-pressed',!!document.documentElement.dataset.dim);
 
+/* ---- filtros numa folha (celular) e cards em 2 colunas ---- */
+(function(){
+  const MQ=matchMedia('(max-width:720px)'), FIL={}, bk=document.createElement('div'); bk.className='filbk'; document.body.appendChild(bk);
+  let OPEN=null;
+  const close=()=>{ if(!OPEN) return; OPEN.classList.remove('open'); bk.classList.remove('on'); OPEN=null; };
+  ['v','u','w','m'].forEach(t=>{ const sec=$('#t-'+t), bar=sec&&sec.querySelector('.bar'); if(!bar) return;
+    const first=bar.querySelector('.row'), q=first.querySelector('input[type=search]');
+    const fil=document.createElement('div'); fil.className='fil'; fil.id='fil-'+t; fil.setAttribute('role','dialog'); fil.setAttribute('aria-label','Filtros');
+    fil.innerHTML=`<div class="fhd"><b>Filtros</b>${t==='m'?'':'<button class="ghost" data-fclr>Limpar</button>'}</div>`;
+    const r0=document.createElement('div'); r0.className='row fsel';
+    [...first.children].forEach(c=>{ if(c!==q&&!c.classList.contains('seg')&&c.tagName!=='DATALIST') r0.appendChild(c); });
+    if(r0.children.length) fil.appendChild(r0);
+    [...bar.children].forEach(c=>{ if(c!==first) fil.appendChild(c); });
+    const go=document.createElement('button'); go.className='own-btn fgo'; go.textContent='Ver resultados'; fil.appendChild(go);
+    const fb=document.createElement('button'); fb.className='ghost fbtn'; fb.setAttribute('aria-label','Filtros'); fb.innerHTML=ic('filter')+'<i class="fn" hidden></i>'; first.appendChild(fb);
+    if(t==='v'){ const lay=document.createElement('button'); lay.className='ghost vlay'; lay.id='vlay'; first.insertBefore(lay,fb); }
+    fb.addEventListener('click',()=>{ upd(); OPEN=fil; fil.classList.add('open'); bk.classList.add('on'); });
+    go.addEventListener('click',()=>{ close(); scrollTo({top:0,behavior:'smooth'}); });
+    fil.addEventListener('click',e=>{ if(!e.target.closest('[data-fclr]')) return;
+      fil.querySelectorAll('select').forEach(s=>{ if(/ord$/.test(s.id)||s.selectedIndex===0) return; s.selectedIndex=0; s.dispatchEvent(new Event('change',{bubbles:true})); });
+      const a=fil.querySelector('.tipos .chip[data-tp=""]'); if(a&&a.getAttribute('aria-pressed')!=='true') a.click();
+      const b=fil.querySelector('.chip[data-f="todos"]'); if(b&&b.getAttribute('aria-pressed')!=='true') b.click();
+      if(t==='u'&&typeof UCAT!=='undefined'&&UCAT){ UCAT=''; render(); }
+      setTimeout(upd,0); });
+    FIL[t]={bar,fil,fb,go};
+  });
+  function place(){ Object.values(FIL).forEach(({bar,fil})=>{ const want=MQ.matches?document.body:bar; if(fil.parentNode!==want) want.appendChild(fil); }); if(!MQ.matches) close(); }
+  function upd(){ Object.entries(FIL).forEach(([t,{fil,fb,go}])=>{ let n=0;
+      fil.querySelectorAll('select').forEach(s=>{ if(!/ord$/.test(s.id)&&s.selectedIndex>0) n++; });
+      fil.querySelectorAll('.tipos .chip[aria-pressed="true"]').forEach(c=>{ if(c.dataset.tp) n++; });
+      fil.querySelectorAll('.chip[data-f][aria-pressed="true"]').forEach(c=>{ if(c.dataset.f!=='todos') n++; });
+      fil.querySelectorAll('.chip[data-l="falta"][aria-pressed="true"],.chip[data-l="quero"][aria-pressed="true"]').forEach(()=>n++);
+      const i=fb.querySelector('.fn'); i.hidden=!n; i.textContent=n;
+      const c=fil.querySelector('.count'), m=c&&c.textContent.match(/\d+/); go.textContent=m?`Ver ${m[0]} resultado${m[0]==='1'?'':'s'}`:'Ver resultados'; }); }
+  bk.addEventListener('click',close);
+  addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+  document.addEventListener('click',()=>requestAnimationFrame(upd)); document.addEventListener('change',()=>requestAnimationFrame(upd));
+  Object.values(FIL).forEach(({fil})=>{ const c=fil.querySelector('.count'); if(c) new MutationObserver(upd).observe(c,{childList:true,characterData:true,subtree:true}); });
+  MQ.addEventListener?MQ.addEventListener('change',place):MQ.addListener(place); place(); upd();
+  // 1 ou 2 colunas
+  const lay=$('#vlay'), g=$('#vgrid'); let dense=false; try{ dense=localStorage.getItem('leonida-dense')==='1'; }catch(e){}
+  const setLay=on=>{ dense=on; g.classList.toggle('dense',on); if(lay){ lay.innerHTML=ic(on?'list':'grid2'); lay.setAttribute('aria-label',on?'Ver um por linha':'Ver em 2 colunas'); lay.setAttribute('aria-pressed',on); } try{ localStorage.setItem('leonida-dense',on?'1':'0'); }catch(e){} };
+  setLay(dense); if(lay) lay.addEventListener('click',()=>setLay(!dense));
+  window.filUpd=upd;
+})();
 /* ---- abrir na tela certa (atalhos do ícone) ---- */
 function bootTab(){ const q=new URLSearchParams(location.search); let t=q.get('tab')||'h'; if(!R[t]) t='h'; setTab(t);
   if(q.get('pk')){ setTab('h'); setTimeout(()=>{ pkDraw(); $('#pkdlg').showModal(); },300); }
