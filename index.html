@@ -1851,6 +1851,8 @@ function renderH(){ const box=$('#hbody'); if(!box) return;
     <div class="minis">${mr('veículos seus',S.v.size,V.length,'garagem')}${mr('versões únicas',nu,U.length,'u')}${mr('armas únicas',S.w.size,nwt,'w')}${mr('encomendas',S.e.size,E.length,'e')}</div>
     <div class="row"><button class="own-btn" data-h="cap">Avancei de capítulo</button><button class="ghost" data-h="capinfo">O que o Cap. ${CAP} libera</button></div></div>`;
   if(!pend.length) h+=pkC;
+  if(CAP>=3){ const RA=E.filter(e=>e.who==='randy'), rf=RA.filter(e=>!S.e.has(e.id)).length;
+    h+=`<div class="hc${rf?'':' ok'}"><h3>${ic('box')}Lista do Randy</h3><p><b>${RA.length-rf} de ${RA.length}</b> entregues${rf?` · faltam <b>${rf}</b>`:''}. Cada carro mostra onde achar e abre no mapa.</p><div class="row"><button class="own-btn" data-h="randy">Ver os carros e locais</button><button class="ghost" data-h="randymap">${ic('pin')}Ver no mapa</button></div></div>`; }
   h+=`<div class="hc"><h3>${ic('history')}Vistos por último</h3>${rec.length?`<div class="recs">${rec.map(r=>`<button data-hrec="${r.t}:${esc(r.k)}">${r.img?`<img src="${r.img}" alt="" loading="lazy">`:'<img alt="">'}<span>${esc(r.n)}</span></button>`).join('')}</div>`:'<p class="sync">Os carros e versões únicas que você abrir aparecem aqui.</p>'}
     <div class="row"><button class="ghost" data-h="garagem">${ic('garage')}Meus carros (${S.v.size})</button><button class="ghost" data-h="quero">${ic('star')}Quero (${S.i.size})</button></div></div>`;
   const bkWarn=hasData()&&(age<0||age>=7);
@@ -1861,7 +1863,7 @@ $('#hbody').addEventListener('click',e=>{ const r=e.target.closest('[data-hrec]'
   const b=e.target.closest('[data-h]'); if(!b) return; const a=b.dataset.h;
   if(a==='cap') capOpen('ask'); else if(a==='capinfo') capOpen('info'); else if(a==='pk'){ pkDraw(); $('#pkdlg').showModal(); }
   else if(a==='bk') bkSave(); else if(a==='off') offRun();
-  else if(a==='garagem'||a==='quero') goChip('v',a); else if(a==='p'||a==='m'||a==='u'||a==='w'||a==='e'){ setTab(a); scrollTo({top:0}); } });
+  else if(a==='randy') goChip('e','randy'); else if(a==='randymap'){ setTab('m'); const n=E.find(e=>e.who==='randy'&&!S.e.has(e.id))||E.find(e=>e.who==='randy'); if(n) requestAnimationFrame(()=>mFocus('e:'+n.id)); } else if(a==='garagem'||a==='quero') goChip('v',a); else if(a==='p'||a==='m'||a==='u'||a==='w'||a==='e'){ setTab(a); scrollTo({top:0}); } });
 $('#hbody').addEventListener('change',e=>{ if(e.target.dataset.h==='imp'){ const f=e.target.files[0]; if(!f) return; const dt=new DataTransfer(); dt.items.add(f); $('#bimp').files=dt.files; $('#bimp').dispatchEvent(new Event('change')); } });
 function goChip(t,f){ setTab(t); const c=document.querySelector(`#${t}chips .chip[data-f="${f}"]`); if(c) c.click(); scrollTo({top:0}); }
 R.h=()=>{ renderH(); };
