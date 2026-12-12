@@ -1949,14 +1949,17 @@ function bootTab(){ const q=new URLSearchParams(location.search); let t=q.get('t
   if(q.get('q')) setTimeout(()=>$('#gq').focus(),300);
   if(q.toString()) history.replaceState(null,'',location.pathname);
   const age=bkAge(); if(hasData()&&(age<0||age>=7)){ const w=LSG('leonida-bkw',0); if(Date.now()-w>DAY){ LSS('leonida-bkw',Date.now()); setTimeout(()=>toast(age<0?'Dica: salve um backup do seu progresso na tela Agora':'Faz '+age+' dias do último backup. Salve na tela Agora.'),2500); } } }
+/* modo visitante: perfil novo começa zerado; abrir com ?dono num aparelho novo carrega a coleção inicial do dono e os presentes do seed */
+const DONO=new URLSearchParams(location.search).has('dono');
 const loadData=(n=0)=>fetch('data.json',{cache:n?'reload':'default'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ if(n<2) return new Promise(ok=>setTimeout(ok,800*(n+1))).then(()=>loadData(n+1)); throw e; });
 loadData().then(D=>{
   V=D.v; U=D.u; CTY=D.cty||{}; W=D.w; IDX=D.idx; E=D.enc||[]; RADIO=D.radio||[]; TROF=D.trof||[]; introSub(`${(D.v||[]).length} veículos · ${(D.u||[]).length} versões únicas · ${(D.w||[]).reduce((n,w)=>n+w.unicas.length,0)} armas únicas · ${(D.radio||[]).reduce((n,r)=>n+r.s.length,0)} músicas`); CAP=D.cap||0; CAPD=D.capData||''; capLoad(); POI=D.poi||[]; POIN=D.poiNames||{}; BG=D.bg||[]; BGG=D.bgG||55; window.LPD=D.lp||null; makeMapBg(); loadMyMap(); U.forEach(u=>UBY[u.k]=u);
   const opt=(sel,L)=>$(sel).insertAdjacentHTML('beforeend',L.map(x=>`<option>${esc(x)}</option>`).join(''));
   opt('#vcls',[...new Set(V.map(d=>d.classe))].sort()); opt('#vfab',[...new Set(V.map(d=>d.fab).filter(Boolean))].sort((a,b)=>a.localeCompare(b)));
   opt('#uarea',[...new Set(U.map(u=>u.area).filter(Boolean))].sort()); opt('#wcat',[...new Set(W.map(w=>w.cat))]);
-  try{const s=JSON.parse(localStorage.getItem('leonida-s2')||'null'); if(s){S.v=new Set(s.v||[]);S.u=new Set(s.u||[]);S.w=new Set(s.w||[]);S.e=new Set(s.e||[]);S.t=new Set(s.t||[]);S.i=new Set(s.i||[]);S.pk=new Set(s.pk||[]);MY=s.my||{};VAL=s.val||{};} else {const o=JSON.parse(localStorage.getItem('leonida-own')||'null'); if(Array.isArray(o)) S.v=new Set(o); else {S.v=new Set([22,49,85,86,89,164,192]);S.u=new Set(['monarch-avarus']);}}}catch(e){}
-  logInit(); applySeed(D.seed); bootTab(); initDb();
+  try{const s=JSON.parse(localStorage.getItem('leonida-s2')||'null'); if(s){S.v=new Set(s.v||[]);S.u=new Set(s.u||[]);S.w=new Set(s.w||[]);S.e=new Set(s.e||[]);S.t=new Set(s.t||[]);S.i=new Set(s.i||[]);S.pk=new Set(s.pk||[]);MY=s.my||{};VAL=s.val||{};} else {const o=JSON.parse(localStorage.getItem('leonida-own')||'null'); if(Array.isArray(o)) S.v=new Set(o); else if(!DONO) LSS('leonida-visit',1);}}catch(e){}
+  if(DONO){ try{localStorage.removeItem('leonida-visit')}catch(e){} if(!S.v.size&&!S.u.size){S.v=new Set([22,49,85,86,89,164,192]);S.u=new Set(['monarch-avarus']);keepLocal();} }
+  logInit(); if(!LSG('leonida-visit',0)) applySeed(D.seed); bootTab(); initDb();
 }).catch(()=>{$('#vgrid').innerHTML='<p class="empty">Não consegui carregar o catálogo. Recarregue a página.</p>'});
 </script>
 <script>(function(){ const D=[...document.querySelectorAll('dialog')]; let mine=0, skip=false;
