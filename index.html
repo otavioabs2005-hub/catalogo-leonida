@@ -22,7 +22,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-title" content="GTA 6 Guide">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <style>
 /* Layout: pátio de leilão noturno — abas no topo, fichas com foto grande do jogo e do real lado a lado */
 :root{
@@ -442,7 +444,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 .gres .none{padding:14px;color:var(--muted)}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:14px}
 .hc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
-.hc h3{margin:0 0 6px;font:700 20px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.03em}
+.hc h2{margin:0 0 6px;font:700 20px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.03em}
 .hc p{margin:4px 0}.hc .row{margin-top:10px}
 .hc.warn{border:2px solid #ffb15c;background:var(--warn-bg)}
 .hc.ok{border-color:#2bb673}
@@ -612,9 +614,9 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 @media (min-width:721px){.pkbar .pkm .sht{display:none}}
 .pkbar .pki{display:grid;place-items:center;color:var(--warn)}.pkbar.ok .pki{color:#2bb673}.pkbar .pki .ico{width:22px;height:22px}
 /* tela Agora */
-.hc h3{display:flex;align-items:center;gap:8px}
-.hc h3 .ico{width:22px;height:22px;color:var(--accent)}
-.hc.warn h3 .ico{color:var(--warn)}.hc.ok h3 .ico{color:#2bb673}
+.hc h2{display:flex;align-items:center;gap:8px}
+.hc h2 .ico{width:22px;height:22px;color:var(--accent)}
+.hc.warn h2 .ico{color:var(--warn)}.hc.ok h2 .ico{color:#2bb673}
 .hc .row .ghost .ico{width:16px;height:16px}
 .minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
 .mr{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--panel) 70%,transparent);border:1px solid var(--line);border-radius:14px;padding:8px 10px;min-width:0;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
@@ -1857,17 +1859,17 @@ function renderH(){ const box=$('#hbody'); if(!box) return;
   const rec=REC.map(([t,k])=>{ if(t==='v'){ const d=V.find(x=>x.id===k); return d&&{t,k,n:fullName(d),img:imgK(d.gImg)}; } const u=UBY[k]; return u&&!u.spoiler&&{t,k,n:u.n,img:imgK(u.img)}; }).filter(Boolean).slice(0,10);
   const mr=(l,n,t,go)=>{ const p=t?Math.round(100*n/t):0; return `<button class="mr" data-h="${go}"><div class="ring${n?'':' z'}" style="--p:${p}"><b>${p}%</b></div><span><b>${n}<small style="font-size:13px;color:var(--muted)">/${t}</small></b>${esc(l)}</span></button>`; };
   let h='';
-  const pkC=pk.length?`<div class="hc ${pend.length?'warn':'ok'}"><h3>${pend.length?ic('alert')+'Perdíveis do Cap. '+CAP:ic('ok')+'Cap. '+CAP+' garantido'}</h3>${pend.length?`<p>Faltam <b>${pend.length} de ${pk.length}</b>. Faça antes do fim do capítulo:</p><ul class="hl">${pend.slice(0,3).map(x=>`<li>${esc(x.n)}</li>`).join('')}${pend.length>3?`<li class="sync">e mais ${pend.length-3}</li>`:''}</ul>`:'<p>Todos os perdíveis deste capítulo estão feitos.</p>'}<div class="row"><button class="${pend.length?'own-btn':'ghost'}" data-h="pk">Abrir a lista ${ic('chev')}</button></div></div>`:'';
+  const pkC=pk.length?`<div class="hc ${pend.length?'warn':'ok'}"><h2>${pend.length?ic('alert')+'Perdíveis do Cap. '+CAP:ic('ok')+'Cap. '+CAP+' garantido'}</h2>${pend.length?`<p>Faltam <b>${pend.length} de ${pk.length}</b>. Faça antes do fim do capítulo:</p><ul class="hl">${pend.slice(0,3).map(x=>`<li>${esc(x.n)}</li>`).join('')}${pend.length>3?`<li class="sync">e mais ${pend.length-3}</li>`:''}</ul>`:'<p>Todos os perdíveis deste capítulo estão feitos.</p>'}<div class="row"><button class="${pend.length?'own-btn':'ghost'}" data-h="pk">Abrir a lista ${ic('chev')}</button></div></div>`:'';
   if(pend.length) h+=pkC;
-  h+=`<div class="hc hero"><div class="hrow"><div class="ring${ft?'':' z'}" style="--p:${pt}"><b>${pt}%</b></div><div><h3>${ic('trophy')}Rumo à platina</h3><p><b>${ft} de ${TROF.length}</b> troféus visíveis${hoje?` · <b>${hoje}</b> marcados hoje`:''}</p><p class="sync" style="margin:0">Capítulo ${CAP||'?'}${CAPD?' · atualizado em '+esc(CAPD):''}</p></div></div>
+  h+=`<div class="hc hero"><div class="hrow"><div class="ring${ft?'':' z'}" style="--p:${pt}"><b>${pt}%</b></div><div><h2>${ic('trophy')}Rumo à platina</h2><p><b>${ft} de ${TROF.length}</b> troféus visíveis${hoje?` · <b>${hoje}</b> marcados hoje`:''}</p><p class="sync" style="margin:0">Capítulo ${CAP||'?'}${CAPD?' · atualizado em '+esc(CAPD):''}</p></div></div>
     <div class="minis">${mr('veículos seus',S.v.size,V.length,'garagem')}${mr('versões únicas',nu,U.length,'u')}${mr('armas únicas',S.w.size,nwt,'w')}${mr('encomendas',S.e.size,E.length,'e')}</div>
     <div class="row"><button class="own-btn" data-h="cap">Avancei de capítulo</button><button class="ghost" data-h="capinfo">O que o Cap. ${CAP} libera</button></div></div>`;
   if(!pend.length) h+=pkC;
-  h+=`<div class="hc"><h3>${ic('history')}Vistos por último</h3>${rec.length?`<div class="recs">${rec.map(r=>`<button data-hrec="${r.t}:${esc(r.k)}">${r.img?`<img src="${r.img}" alt="" loading="lazy">`:'<img alt="">'}<span>${esc(r.n)}</span></button>`).join('')}</div>`:'<p class="sync">Os carros e versões únicas que você abrir aparecem aqui.</p>'}
+  h+=`<div class="hc"><h2>${ic('history')}Vistos por último</h2>${rec.length?`<div class="recs">${rec.map(r=>`<button data-hrec="${r.t}:${esc(r.k)}">${r.img?`<img src="${r.img}" alt="" loading="lazy">`:'<img alt="">'}<span>${esc(r.n)}</span></button>`).join('')}</div>`:'<p class="sync">Os carros e versões únicas que você abrir aparecem aqui.</p>'}
     <div class="row"><button class="ghost" data-h="garagem">${ic('garage')}Meus carros (${S.v.size})</button><button class="ghost" data-h="quero">${ic('star')}Quero (${S.i.size})</button></div></div>`;
   const bkWarn=hasData()&&(age<0||age>=7);
-  h+=`<div class="hc${bkWarn?' warn':''}"><h3>${ic('save')}Backup</h3><p>${age<0?'Você ainda não salvou nenhum backup.':age===0?'Último backup: hoje.':`Último backup: há ${age} ${age===1?'dia':'dias'}.`}${bkWarn?' Seu progresso fica só neste aparelho: se o navegador limpar os dados, ele some.':''}</p><p class="sync" style="margin:0">No celular dá para mandar direto para o Google Drive ou Arquivos. O app lembra você toda semana.</p><div class="row"><button class="${bkWarn?'own-btn':'ghost'}" data-h="bk">Salvar backup agora</button><label class="ghost">Importar<input type="file" accept="application/json" hidden data-h="imp"></label></div></div>`;
-  h+=`<div class="hc"><h3>${ic('cloud')}Usar sem internet</h3>${OFF?`<p id="offtxt">Baixando… ${OFF.n} de ${OFF.t}</p><div class="prog2"><i id="offbar" style="width:${100*OFF.n/OFF.t}%"></i></div><p class="sync">Pode continuar usando o app. Melhor no Wi-Fi.</p>`:`<p>${offT?'Tudo baixado em '+new Date(offT).toLocaleDateString('pt-BR')+'.':'Baixa todas as fotos e o mapa inteiro (uns 37 MB) para o app funcionar sem internet.'}</p><div class="row"><button class="ghost" data-h="off">${offT?'Baixar de novo':'Baixar tudo'}</button></div>`}</div>`;
+  h+=`<div class="hc${bkWarn?' warn':''}"><h2>${ic('save')}Backup</h2><p>${age<0?'Você ainda não salvou nenhum backup.':age===0?'Último backup: hoje.':`Último backup: há ${age} ${age===1?'dia':'dias'}.`}${bkWarn?' Seu progresso fica só neste aparelho: se o navegador limpar os dados, ele some.':''}</p><p class="sync" style="margin:0">No celular dá para mandar direto para o Google Drive ou Arquivos. O app lembra você toda semana.</p><div class="row"><button class="${bkWarn?'own-btn':'ghost'}" data-h="bk">Salvar backup agora</button><label class="ghost">Importar<input type="file" accept="application/json" hidden data-h="imp"></label></div></div>`;
+  h+=`<div class="hc"><h2>${ic('cloud')}Usar sem internet</h2>${OFF?`<p id="offtxt">Baixando… ${OFF.n} de ${OFF.t}</p><div class="prog2"><i id="offbar" style="width:${100*OFF.n/OFF.t}%"></i></div><p class="sync">Pode continuar usando o app. Melhor no Wi-Fi.</p>`:`<p>${offT?'Tudo baixado em '+new Date(offT).toLocaleDateString('pt-BR')+'.':'Baixa todas as fotos e o mapa inteiro (uns 37 MB) para o app funcionar sem internet.'}</p><div class="row"><button class="ghost" data-h="off">${offT?'Baixar de novo':'Baixar tudo'}</button></div>`}</div>`;
   box.innerHTML=h; }
 $('#hbody').addEventListener('click',e=>{ const r=e.target.closest('[data-hrec]'); if(r){ const [t,...k]=r.dataset.hrec.split(':'); if(t==='v') vitOpen(+k.join(':')); else uOpen(k.join(':')); return; }
   const b=e.target.closest('[data-h]'); if(!b) return; const a=b.dataset.h;
