@@ -10,6 +10,13 @@
 <script>try{if(localStorage.getItem('leonida-dim')==='1'){document.documentElement.dataset.theme='dark';document.documentElement.dataset.dim='1'}}catch(e){}</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>GTA 6 Guide</title>
+<meta name="description" content="Catálogo pessoal do GTA VI: todos os veículos e armas com o modelo real ao lado, versões únicas no mapa e encomendas do Randy e do Moses.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://otavioabs2005-hub.github.io/catalogo-leonida/">
+<meta property="og:title" content="GTA 6 Guide">
+<meta property="og:description" content="Todos os veículos e armas do GTA VI com o modelo real ao lado, versões únicas no mapa e encomendas.">
+<meta property="og:image" content="https://otavioabs2005-hub.github.io/catalogo-leonida/icon-512.png">
+<meta name="twitter:card" content="summary">
 <meta name="apple-mobile-web-app-title" content="GTA 6 Guide">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -170,6 +177,8 @@ a{color:var(--accent)}
 .pkl li.done{opacity:.6}.pkl li.done b{text-decoration:line-through}.pkl input{width:22px;height:22px;margin-top:2px;accent-color:#2bb673;flex:none}
 .pkl small{display:block;color:var(--muted);margin-top:2px}.pkl .dica{border-color:#ffb15c}
 .uhead{display:flex;align-items:center;gap:10px;padding-top:10px;font-size:13px;color:var(--muted)}.uhead b{color:var(--ink)}
+#t-d .bar>.row:first-child{flex-wrap:wrap}#dmode{flex:none}#da,#db{flex:1 1 120px}
+@media (max-width:560px){#dmode{flex:1 1 100%}}
 .duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:16px}
 .duel .card .pic{aspect-ratio:16/10}
 .dtable{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -995,9 +1004,9 @@ const fullName=d=>d.nome+(d.variante?` (${VAR[d.variante]||d.variante})`:'');
 const safeUrl=u=>/^(https:\/\/|blob:|\/_blob\/)/.test(u||'')?u:'';
 
 /* ---------- imagens em pacotes ---------- */
-const PK={};
+
 function pack(i){ return Promise.resolve(new Proxy({},{get:(o,k)=>'img/'+String(k)+'.webp'})); }
-function packOld(i){ return PK[i]||(PK[i]=fetch(`img/p${String(i).padStart(2,'0')}.json`).then(r=>r.json()).catch(()=>{delete PK[i];return {}})); }
+
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target); loadImg(e.target); }),{rootMargin:'600px'});
 const io2=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) return; const i=e.target; if(i.getAttribute('src')&&i.dataset.k){ i.removeAttribute('src'); i.classList.remove('on'); io2.unobserve(i); io.observe(i); } }),{rootMargin:'2500px'});
 function loadImg(img){ const k=img.dataset.k; if(!(k in IDX)) return; pack(IDX[k]).then(p=>{ if(p[k]){ img.onload=()=>img.classList.add('on'); img.onerror=()=>{ if(!img.dataset.retry){ img.dataset.retry='1'; setTimeout(()=>{ img.src=p[k]+'?r=1'; },1500); } }; img.src=p[k]; io2.observe(img); } }); }
