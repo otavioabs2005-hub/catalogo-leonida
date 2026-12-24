@@ -601,7 +601,8 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
   header.top>div:last-child{flex:1;min-width:0;display:flex;justify-content:flex-end}
   header.top h1{font-size:28px;white-space:nowrap}
   header.top:has(#pkbar:not([hidden])) .prfbtn{padding:4px;margin-right:6px}header.top:has(#pkbar:not([hidden])) .prfbtn b{display:none}
-  .prfbtn{flex:none}.pkbar{min-width:0}
+  .prfbtn{flex:0 1 auto;min-width:0}.prfbtn .pav{flex:none}.pkbar{min-width:0;flex:0 1 auto}header.top:has(#pkbar:not([hidden])) .prfbtn{flex:none}
+  header.top>div:first-child{flex:none}
   #t-r .bar>.row:first-child{flex-wrap:wrap}#t-r .bar>.row:first-child input[type=search]{flex:1 1 100%!important}
   .stats{display:none!important}
   .pkbar{margin:0;padding:7px 10px;width:auto;max-width:100%;border-width:1.5px;border-radius:999px;font-size:12.5px;gap:6px}
@@ -914,7 +915,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
     <div class="row" id="pchips" style="margin-top:12px"><button class="chip" data-f="todos" aria-pressed="true">Todos</button><button class="chip" data-f="faltam" aria-pressed="false">Faltam</button><button class="chip" data-f="feitos" aria-pressed="false">Conquistados</button></div>
     <main class="grid small" id="pgrid"></main>
     <div id="ptl"></div>
-    <p class="sync">Lista e dicas: seu Diário de Bordo no Notion (PowerPyx e GTABase). Só os 26 troféus visíveis aparecem aqui; os 28 ocultos são da história e ficam escondidos para não dar spoiler.</p>
+    <p class="sync">Lista e dicas conferidas no PowerPyx e no GTABase. Só os 26 troféus visíveis aparecem aqui; os 28 ocultos são da história e ficam escondidos para não dar spoiler.</p>
   </section>
 
   <!-- RÁDIOS -->
@@ -930,7 +931,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 
   <!-- INVESTIMENTO -->
   <section id="t-r" hidden>
-    <p class="lede" style="margin-top:12px">Não existe uma tabela de preços com licença aberta, então o ranking usa os valores que você vê no jogo (cartão do WAiNK e Pay 'n' Spray) e os que já estão no seu Diário. Anote aqui e o ranking se monta sozinho.</p>
+    <p class="lede" style="margin-top:12px">Não existe uma tabela de preços com licença aberta, então o ranking usa os valores que você vê no jogo (cartão do WAiNK e Pay 'n' Spray). Anote aqui e o ranking se monta sozinho.</p>
     <div class="bar"><div class="row">
       <input type="search" id="ritem" list="rlist" placeholder="Veículo ou versão única" aria-label="Item" style="flex:2 1 220px">
       <datalist id="rlist"></datalist>
@@ -942,7 +943,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
   </section>
 
   <footer>
-    <p><b>Fontes.</b> Veículos, armas, modelo real e fotos do jogo: <a href="https://gta.wiki/w/Vehicles_in_GTA_VI" target="_blank" rel="noopener">GTA Wiki</a> (CC BY-NC-SA 3.0), 28/11/2026. Fotos reais e fichas técnicas: Wikipedia e Wikimedia Commons, com autor e licença em cada ficha. Versões únicas: AllThings.How e theclick.gg (resumidas). Fotos das versões únicas, parte das fotos do jogo e links de stats: <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase</a> (uso pessoal autorizado; cada foto indica a fonte e leva à página de origem). Algumas fotos que faltavam: <a href="https://metaforge.app/gta-6/database/vehicles" target="_blank" rel="noopener">MetaForge</a> (uso pessoal autorizado). Armas únicas: Output Lag. Mapa, locais exatos e encomendas: gta6map.io. Notas pessoais: seu Diário de Bordo no Notion.</p>
+    <p><b>Fontes.</b> Veículos, armas, modelo real e fotos do jogo: <a href="https://gta.wiki/w/Vehicles_in_GTA_VI" target="_blank" rel="noopener">GTA Wiki</a> (CC BY-NC-SA 3.0), 28/11/2026. Fotos reais e fichas técnicas: Wikipedia e Wikimedia Commons, com autor e licença em cada ficha. Versões únicas: AllThings.How e theclick.gg (resumidas). Fotos das versões únicas, parte das fotos do jogo e links de stats: <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase</a> (uso pessoal autorizado; cada foto indica a fonte e leva à página de origem). Algumas fotos que faltavam: <a href="https://metaforge.app/gta-6/database/vehicles" target="_blank" rel="noopener">MetaForge</a> (uso pessoal autorizado). Armas únicas: Output Lag. Mapa, locais exatos e encomendas: gta6map.io.</p>
     <p>Quando a GTA Wiki ainda descreve a versão de jogos anteriores, a ficha avisa. Algumas fotos do jogo ainda são pequenas na fonte (a GTA Wiki não tem versão maior); seus prints substituem a foto do jogo quando você adiciona.</p>
   </footer>
 </div>
@@ -1190,10 +1191,10 @@ function ucard(u){
       ${locBlock(u.loc||u.aloc,'u:'+u.k,u.mp,sp,!u.loc&&u.aloc?(u.rref?(u.rk==='ref'?'o local de referência ('+u.rref+')':'a região de '+u.rref):'o centro da área '+u.area):'')}
       ${u.perdivel?`<div class="nota"><b>Atenção:</b> ${esc(u.perdivel)}</div>`:''}
       ${MY[key]?`<div class="nota"><b>📝 Observação:</b> ${esc(MY[key])}</div>`:''}
-      ${ureal(u)}
+      ${sp?'':ureal(u)}
       ${u.val&&isDono()?`<div class="sync">Valor anotado: ${[u.val.venda?'vende por '+money(u.val.venda):'',u.val.registro?'registro '+money(u.val.registro):''].filter(Boolean).join(' · ')} (${esc(u.val.fonte)})</div>`:''}
       ${b?`<div class="sync">Modelo base: <button class="linkbtn" data-goto-v="${b.id}">${esc(fullName(b))}</button>${b.real?' · real: '+esc(b.real):''}</div>`:''}
-      <div class="btns"><button class="own-btn" data-own="u" data-id="${esc(u.k)}" aria-pressed="${have}">${have?'✓ Achei':'Marcar que achei'}</button>${intBtn(key)}<button class="ghost" data-prints="${key}" data-title="${esc(u.n)}">Prints${np?` (${np})`:''}</button>${u.gb?`<a class="ghost lnk" href="${GB(u.gb)}" target="_blank" rel="noopener">GTABase ↗</a>`:''}</div>
+      <div class="btns"><button class="own-btn" data-own="u" data-id="${esc(u.k)}" aria-pressed="${have}">${have?'✓ Achei':'Marcar que achei'}</button>${intBtn(key)}<button class="ghost" data-prints="${key}" data-title="${esc(sp?'versão da história':u.n)}">Prints${np?` (${np})`:''}</button>${u.gb?`<a class="ghost lnk" href="${GB(u.gb)}" target="_blank" rel="noopener">GTABase ↗</a>`:''}</div>
     </div></article>`;
 }
 const WU=()=>W.flatMap(w=>w.unicas.map((x,i)=>({w,x,i,key:w.k+':'+i})));
@@ -1205,7 +1206,7 @@ function wucard(o){
     <div class="pics one">${p}</div><div class="body">
     ${x.mp&&x.mp===x.t?'':`<div class="onde"><b>Como conseguir${x.cap?' · '+esc(x.cap):''}</b><span class="${sp?'spoil':''}" data-reveal>${esc(x.t)}</span></div>`}
     ${locBlock(x.loc||x.aloc,'w:'+key,x.mp,sp,!x.loc&&x.aloc?'a região de '+x.rref:'')}
-    <div class="btns"><button class="own-btn" data-ownw="${esc(key)}" aria-pressed="${have}">${have?'✓ Tenho':'Marcar que tenho'}</button><button class="ghost" data-prints="wu:${esc(key)}" data-title="${esc(x.n)}">Prints</button></div></div></article>`;
+    <div class="btns"><button class="own-btn" data-ownw="${esc(key)}" aria-pressed="${have}">${have?'✓ Tenho':'Marcar que tenho'}</button><button class="ghost" data-prints="wu:${esc(key)}" data-title="${esc(sp?'arma da história':x.n)}">Prints</button></div></div></article>`;
 }
 function renderUW(){
   const q=norm($('#uq').value.trim()), fl=F.u, all=WU();
@@ -1424,7 +1425,7 @@ function ecard(e){
 }
 function renderE(){
   const fl=F.e, L=E.filter(e=>(fl==='todos'||fl===e.who||(fl==='faltam'&&!S.e.has(e.id)))).sort((a,b)=>b.who.localeCompare(a.who)||(S.e.has(a.id)-S.e.has(b.id))||a.n.localeCompare(b.n));
-  const c=w=>{const A=E.filter(e=>e.who===w); return `${A.filter(e=>S.e.has(e.id)).length} de ${A.length} entregues`;};
+  const c=w=>{const A=E.filter(e=>e.who===w); return `${A.filter(e=>S.e.has(e.id)).length} de ${A.length} entregues${w==='randy'?' (17 da lista + 5 extras)':''}`;};
   $('#ecr').textContent=c('randy'); $('#ecm').textContent=c('moses');
   const g=$('#egrid'); g.innerHTML=L.length?L.map(ecard).join(''):'<p class="empty">Nada com esse filtro.</p>'; watchImgs(g);
 }
@@ -1505,7 +1506,7 @@ const PKL=[
  {k:'hc-torres',cap:3,n:'Hidden Charges: armar as 3 torres',d:'Missão do Cap. 3.'},
  {k:'u-growler',cap:3,n:'Vanessa’s Growler',d:'Garagem atrás do Auntie’s Place; o código está no notebook de Bayside.',u:'vanessa-s-growler'},
  {k:'save-slot',cap:3,n:'Salvar em outro slot antes do assalto final',d:'O assalto final não tem replay.',dica:1},
- {k:'heist-dica',cap:3,n:'No assalto: nocautear o segurança só depois do "Alarme desativado" e pegar primeiro os 10 pacotes do meio',d:'Dica do seu Diário.',dica:1}
+ {k:'heist-dica',cap:3,n:'No assalto: nocautear o segurança só depois do "Alarme desativado" e pegar primeiro os 10 pacotes do meio',d:'Dica de estratégia, não é perdível.',dica:1}
 ];
 const pkDone=x=>x.u?S.u.has(x.u):x.w?S.w.has(x.w):S.pk.has(x.k);
 function pkItems(){ return PKL.filter(x=>CAP&&x.cap===CAP); }
@@ -1514,7 +1515,7 @@ function renderPk(){ const L=pkItems(), b=$('#pkbar'); if(!L.length||TAB==='h'){
   b.innerHTML=`<span class="pki">${ic(n===L.length?'ok':'alert')}</span><span class="pkm"><span class="lng">${n===L.length?'Tudo pronto para fechar o Cap. '+CAP:'Perdíveis antes do fim do Cap. '+CAP+': '+n+' de '+L.length+' feitos'}</span><span class="sht">${n===L.length?'Cap. '+CAP+' garantido':n+'/'+L.length+' perdíveis'}</span><small>${n===L.length?'Pode seguir com o assalto final.':'Toque para ver o que falta. Alguns somem para sempre depois do assalto final.'}</small></span>${ic('chev')}`;
   if($('#pkdlg').open) pkDraw(); }
 function pkDraw(){ const L=pkItems();
-  $('#pkbody').innerHTML=`<h3 class="nome" style="font-size:22px;margin:0 0 4px">Antes do fim do Cap. ${CAP}</h3><p class="sync" style="margin:0">Fonte: seu Diário de Bordo. Itens com ✓ automático são marcados quando você marca a versão única ou a arma no app.</p>
+  $('#pkbody').innerHTML=`<h3 class="nome" style="font-size:22px;margin:0 0 4px">Antes do fim do Cap. ${CAP}</h3><p class="sync" style="margin:0">Itens com ✓ automático são marcados quando você marca a versão única ou a arma no app.</p>
   <ul class="pkl">${L.map(x=>{ const d=pkDone(x); return `<li class="${d?'done':''}${x.dica?' dica':''}"><input type="checkbox" data-pk="${esc(x.k)}" ${d?'checked':''} aria-label="${esc(x.n)}"><span><b>${esc(x.n)}</b><small>${esc(x.d)}${x.u?' · aparece na aba Versões únicas':''}${x.w?' · marcado junto com a aba Armas':''}</small></span></li>`; }).join('')}</ul>`; }
 $('#pkbar').addEventListener('click',()=>{ pkDraw(); $('#pkdlg').showModal(); });
 $('#pkclose').addEventListener('click',()=>$('#pkdlg').close());
@@ -1523,7 +1524,9 @@ $('#pkdlg').addEventListener('change',e=>{ const c=e.target.closest('[data-pk]')
   render(); pkDraw(); });
 const R={v:renderV,u:renderU,w:renderW,d:renderD,m:renderM,e:renderE,r:renderR,o:renderO,p:renderP};
 const focusKey=()=>{ const a=document.activeElement; if(!a||a===document.body||a.id||!a.dataset) return ''; return Object.entries(a.dataset).filter(([k])=>k!=='anim').map(([k,v])=>`[data-${k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())}="${CSS.escape(v)}"]`).join(''); };
-function render(){ const fk=focusKey(); renderAll(); if(fk&&document.activeElement===document.body){ const el=$(fk); if(el) el.focus({preventScroll:true}); } }
+function render(){ const fk=focusKey(); renderAll(); refocus(fk); }
+/* devolve o foco ao botão redesenhado, procurando primeiro na janela que está na frente */
+function refocus(fk){ if(!fk||document.activeElement!==document.body) return; const op=$$('dialog').filter(d=>d.open).pop(), el=[...(op||document).querySelectorAll(fk)].find(x=>x.offsetParent); if(el) el.focus({preventScroll:true}); }
 function renderAll(){ stats(); renderPk(); R[TAB](); if(UOPEN&&$('#udlg').open){ const y=$('#udlg').scrollTop; uOpen(UOPEN); $('#udlg').scrollTop=y; } }
 function setTab(t){ if(window.navHist) navHist(t); document.body.dataset.tab=t; if(TAB==='m'&&t!=='m'){ const bg=$('#mbg'); if(bg) bg.innerHTML=''; $('#mpts').innerHTML=''; } TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['h','v','u','w','d','m','e','r','o','p'].forEach(x=>$('#t-'+x).hidden=x!==t); if(window.navSync) navSync(t); if(t==='d') dList(); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setTab(b.dataset.t);});
@@ -1571,16 +1574,16 @@ const queue={};
 function save(k,data){ keepLocal(); if(k==='pr'){ try{localStorage.setItem(PK('leonida-prints'),JSON.stringify(Object.fromEntries(Object.entries(PR).map(([a,L])=>[a,L.map(p=>({id:p.id}))]))))}catch(e){} } const ref=REF[k]; if(!ref) return; queue[k]=(queue[k]||Promise.resolve()).then(()=>ref.set(data)).catch(()=>{$('#sync').textContent='Não consegui salvar online; ficou salvo neste navegador.'}); }
 const saveSet=k=>save(k,{ids:[...S[k]],atualizado:new Date().toISOString()});
 document.addEventListener('click',e=>{
-  const ow=e.target.closest('[data-ownw]'); if(ow){ const k=ow.dataset.ownw; S.w.has(k)?S.w.delete(k):S.w.add(k); saveSet('w'); render(); if(TAB==='m'&&MSEL) mInfo(MSEL); return; }
+  const ow=e.target.closest('[data-ownw]'); if(ow){ const k=ow.dataset.ownw; S.w.has(k)?S.w.delete(k):S.w.add(k); saveSet('w'); render(); return; }
   const ot=e.target.closest('[data-ownt]'); if(ot){ const k=ot.dataset.ownt; S.t.has(k)?S.t.delete(k):S.t.add(k); saveSet('t'); render(); return; }
-  const oe=e.target.closest('[data-owne]'); if(oe){ const k=oe.dataset.owne; S.e.has(k)?S.e.delete(k):S.e.add(k); saveSet('e'); render(); if(TAB==='m'&&MSEL) mInfo(MSEL); return; }
+  const oe=e.target.closest('[data-owne]'); if(oe){ const k=oe.dataset.owne; S.e.has(k)?S.e.delete(k):S.e.add(k); saveSet('e'); render(); return; }
   const ot2=e.target.closest('[data-open-tab]'); if(ot2){ const [t,a]=ot2.dataset.openTab.split(':');
     if(t==='u'){ const u=UBY[a]; goTab('u',{q:u?u.n:''}); }
     else if(t==='w'){ const w=W.find(x=>x.k===a); goTab('w',{q:w?w.nome:''}); }
     else if(t==='e') goTab('e');
     return; }
   const gm=e.target.closest('[data-goto-map]'); if(gm){ const ref=gm.dataset.gotoMap; goTab('m'); requestAnimationFrame(()=>mFocus(ref)); return; }
-  const o=e.target.closest('[data-own]'); if(o){ const k=o.dataset.own, id=k==='v'?Number(o.dataset.id):o.dataset.id; S[k].has(id)?S[k].delete(id):S[k].add(id); saveSet(k); render(); if(TAB==='m'&&MSEL) mInfo(MSEL); return; }
+  const o=e.target.closest('[data-own]'); if(o){ const k=o.dataset.own, id=k==='v'?Number(o.dataset.id):o.dataset.id; S[k].has(id)?S[k].delete(id):S[k].add(id); saveSet(k); render(); return; }
   const gv=e.target.closest('[data-goto-v]'); if(gv){ const d=V.find(x=>x.id===Number(gv.dataset.gotoV)); goTab('v',{q:d?d.nome:''}); return; }
   const gu=e.target.closest('[data-goto-u]'); if(gu){ const d=V.find(x=>x.id===Number(gu.dataset.gotoU)); goTab('u',{q:d?d.nome:''}); return; }
   const rv=e.target.closest('[data-reveal].spoil'); if(rv){ const box=rv.closest('.un')||rv.closest('.card')||rv.parentNode; const rk=rv.closest('[data-rk]'); if(rk){ REV.add(rk.dataset.rk); GIDX=null; } box.querySelectorAll('.spoil').forEach(x=>x.classList.remove('spoil')); return; }
@@ -1606,7 +1609,7 @@ $('#pclose').addEventListener('click',()=>$('#pdlg').close());
 $('#pgal').addEventListener('click',e=>{ const b=e.target.closest('[data-pdel]'); if(!b) return; const L=PR[PKEY]||[]; const [x]=L.splice(Number(b.dataset.pdel),1); if(x&&x.id&&ASSETS===LOCALASSETS) idb('readwrite',st=>st.delete(x.id)).catch(()=>{}); if(!L.length) delete PR[PKEY]; save('pr',{map:PR}); drawPrints(); render(); if($('#vit').open) vitShow(); });
 $('#pfile').addEventListener('change',async e=>{
   const files=[...e.target.files]; e.target.value=''; if(!ASSETS||!files.length) return; let falhou='';
-  for(const f of files){ $('#pmsg').textContent=`Guardando ${f.name}…`;
+  for(const f of files){ if(!/^image\//.test(f.type)){ falhou=f.name; continue; } $('#pmsg').textContent=`Guardando ${f.name}…`;
     try{ const a=await ASSETS.upload(f); (PR[PKEY]=PR[PKEY]||[]).push({id:a.id,url:a.url}); }catch(err){ falhou=f.name; } }
   $('#pmsg').textContent=falhou?'Não consegui guardar: '+falhou:'Pronto.'; save('pr',{map:PR}); drawPrints(); render(); if($('#vit').open) vitShow();
 });
@@ -1614,7 +1617,8 @@ $('#pfile').addEventListener('change',async e=>{
 
 /* ---------- vitrine ---------- */
 let VI=0, VSIDE='g', VLIST=[]; // VLIST: cópia da lista ao abrir, para marcar algo não trocar o carro da tela
-function vitShow(){
+function vitShow(){ const fk=focusKey(); vitDraw(); refocus(fk); }
+function vitDraw(){
   const d=VLIST[VI]; if(!d) return; const pr=(PR['v'+d.id]||[])[0];
   const k=VSIDE==='r'?d.rImg:d.gImg; const img=$('#vimg'); img.removeAttribute('src');
   $('#vlab').textContent=VSIDE==='r'?'Real: '+(d.real||'sem modelo real'):(pr?'Seu print':'No jogo');
@@ -1666,10 +1670,11 @@ function vitOpen(id,u){ const d=V.find(x=>x.id===id); if(!d) return; VLIST=LASTV
 const vitStep=n=>{ if(!VLIST.length) return; VI=(VI+n+VLIST.length)%VLIST.length; VSIDE='g'; VU=''; vitShow(); };
 $('#vprev').addEventListener('click',()=>vitStep(-1)); $('#vnext').addEventListener('click',()=>vitStep(1));
 $('#vswap').addEventListener('click',()=>{VSIDE=VSIDE==='g'?'r':'g'; vitShow();});
-$('#vclose').addEventListener('click',()=>{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); $('#vit').close(); });
-$('#vfs').addEventListener('click',()=>{ const el=$('#vit'); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); else if(el.requestFullscreen) el.requestFullscreen().catch(()=>{$('#vfs').hidden=true}); else $('#vfs').hidden=true; });
+$('#vclose').addEventListener('click',()=>$('#vit').close());
+$('#vit').addEventListener('close',()=>{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); });
+$('#vfs').addEventListener('click',()=>{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{$('#vfs').hidden=true}); else $('#vfs').hidden=true; });
 $('#vitall').addEventListener('click',()=>{ if(LASTV.length) vitOpen(LASTV[0].id); else toast('Nenhum veículo com esses filtros.'); });
-$('#vit').addEventListener('keydown',e=>{ if(e.target.closest('textarea,input,select')||(e.key===' '&&e.target.closest('button,a,summary'))) return; if(e.key==='ArrowRight') vitStep(1); else if(e.key==='ArrowLeft') vitStep(-1); else if(e.key===' '){e.preventDefault(); VSIDE=VSIDE==='g'?'r':'g'; vitShow();} });
+document.addEventListener('keydown',e=>{ if(!$('#vit').open||$('#pdlg').open) return; if(e.target.closest('textarea,input,select')||(e.key===' '&&e.target.closest('button,a,summary'))) return; if(e.key==='ArrowRight') vitStep(1); else if(e.key==='ArrowLeft') vitStep(-1); else if(e.key===' '){e.preventDefault(); VSIDE=VSIDE==='g'?'r':'g'; vitShow();} });
 let TX=null; $('#vit').addEventListener('touchstart',e=>{ TX=e.touches.length>1||e.target.closest('#vthumbs,textarea,input')?null:[e.touches[0].clientX,e.touches[0].clientY]; },{passive:true}); $('#vit').addEventListener('touchend',e=>{ if(!TX) return; const dx=e.changedTouches[0].clientX-TX[0], dy=e.changedTouches[0].clientY-TX[1]; TX=null; if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy)) vitStep(dx<0?1:-1); });
 document.addEventListener('keydown',e=>{ const f=e.target.closest&&e.target.closest('[data-flip]'); if(f&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); f.classList.toggle('on'); } });
 /* ---------- prints e backup locais ---------- */
@@ -1763,8 +1768,8 @@ async function initDb(){
   const tp=$('#totop'); addEventListener('scroll',()=>tp.classList.toggle('on',scrollY>900),{passive:true}); tp.addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
 })();
 /* ===================== v11: Agora, busca, capítulo, linha do tempo, backup, offline ===================== */
-function applySeed(L){ if(!Array.isArray(L)||!L.length) return; let done=LSG(PK('leonida-seed'),[]); if(!Array.isArray(done)) done=[]; const ks=new Set();
-  L.forEach(x=>{ if(!x||!x.id||done.includes(x.id)) return; (x.v||[]).forEach(id=>{S.v.add(id);ks.add('v');}); (x.u||[]).forEach(k=>{S.u.add(k);ks.add('u');}); Object.entries(x.my||{}).forEach(([k,t])=>{ if(!MY[k]) MY[k]=t; }); done.push(x.id); ks.add('my'); if(x.msg) setTimeout(()=>window.toast&&toast(x.msg),1800); });
+function applySeed(L){ if(!Array.isArray(L)||!L.length) return; let done=LSG(PK('leonida-seed'),[]); if(!Array.isArray(done)) done=[]; const ks=new Set(), msgs=[];
+  L.forEach(x=>{ if(!x||!x.id||done.includes(x.id)) return; (x.v||[]).forEach(id=>{S.v.add(id);ks.add('v');}); (x.u||[]).forEach(k=>{S.u.add(k);ks.add('u');}); Object.entries(x.my||{}).forEach(([k,t])=>{ if(!MY[k]) MY[k]=t; }); done.push(x.id); ks.add('my'); if(x.msg) msgs.push(x.msg); }); msgs.forEach((m,i)=>setTimeout(()=>window.toast&&toast(m),1800+i*3600));
   if(!ks.size) return; try{localStorage.setItem(PK('leonida-seed'),JSON.stringify(done))}catch(e){} if(ks.has('v')) saveSet('v'); if(ks.has('u')) saveSet('u'); if(!ks.has('v')&&!ks.has('u')) keepLocal(); render(); }
 const LSG=(k,d)=>{ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } };
 const LSS=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
@@ -1789,7 +1794,7 @@ function capInfo(n){ const c=CAPS[n], pk=PKL.filter(x=>x.cap===n);
   return h; }
 function capOpen(step){ const b=$('#capbody'); const pend=pkItems().filter(x=>!pkDone(x));
   if(step==='ask'&&pend.length){ b.innerHTML=`<h3>Antes de avançar</h3><p>Ainda faltam <b>${pend.length}</b> perdíveis do Cap. ${CAP}. Alguns somem para sempre depois do fim do capítulo:</p><ul>${pend.map(x=>`<li>${esc(x.n)}</li>`).join('')}</ul><div class="capstep" style="margin-top:12px"><button class="own-btn" data-cap="go">Já passei do Cap. ${CAP}</button><button class="ghost" data-cap="pk">Ver os perdíveis</button></div>`; }
-  else if(step==='ask'||step==='go'){ const old=CAP; capSet(CAP+1); burst(innerWidth/2,innerHeight/3,40); b.innerHTML=`<p class="sync">Capítulo atualizado: ${old} → ${CAP}.</p>`+capInfo(CAP)+`<div class="capstep" style="margin-top:12px"><button class="ghost" data-cap="undo" data-old="${old}">Desfazer</button></div>`; }
+  else if(step==='ask'||step==='go'){ const old=CAP; capSet(CAP+1); setTimeout(()=>burst(innerWidth/2,innerHeight/3,40),0); b.innerHTML=`<p class="sync">Capítulo atualizado: ${old} → ${CAP}.</p>`+capInfo(CAP)+`<div class="capstep" style="margin-top:12px"><button class="ghost" data-cap="undo" data-old="${old}">Desfazer</button></div>`; }
   else b.innerHTML=capInfo(CAP);
   if(!$('#capdlg').open) $('#capdlg').showModal(); }
 $('#capclose').addEventListener('click',()=>$('#capdlg').close());
@@ -1836,17 +1841,17 @@ const isoDia=()=>{ const d=new Date(); return new Date(d-d.getTimezoneOffset()*6
 function bkData(){ return {v:[...S.v],u:[...S.u],w:[...S.w],e:[...S.e],t:[...S.t],i:[...S.i],pk:[...S.pk],my:MY,val:VAL,log:LOG,cap:{n:CAP,d:CAPD},fav:[...OFAV],perfil:prfName(prfCur()),em:new Date().toISOString()}; }
 /* fotos dentro do backup: viram texto na ida e voltam para o armazenamento do aparelho na volta */
 const b2d=b=>new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=()=>no(r.error); r.readAsDataURL(b); });
-async function prPack(){ const fotos={}; try{ for(const k in PR){ const L=[]; for(const p of PR[k]){ const b=await idb('readonly',st=>st.get(p.id)); if(b) L.push(await b2d(await shrinkPic(b))); } if(L.length) fotos[k]=L; } }catch(e){} return Object.keys(fotos).length?{fotos}:{}; }
+async function prPack(){ const fotos={}; let falta=0; for(const k in PR){ const L=[]; for(const p of PR[k]){ try{ const b=await idb('readonly',st=>st.get(p.id)); if(!b) throw 0; L.push(await b2d(await shrinkPic(b))); }catch(e){ falta++; } } if(L.length) fotos[k]=L; } return {fotos,falta}; }
 async function prRestore(d,prf){ const m={}; for(const k in d.fotos){ m[k]=[]; for(const u of d.fotos[k]){ if(!/^data:image\//.test(u)) continue; const [h,c]=u.split(','), bin=atob(c), a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i);
     const id='p'+Date.now()+Math.random().toString(36).slice(2,7); await idb('readwrite',st=>st.put(new Blob([a],{type:h.slice(5).split(';')[0]}),id)); m[k].push({id}); } }
   const key=PKO(prf,'prints'), old=LSG(key,{}); localStorage.setItem(key,JSON.stringify(m)); const ids=Object.values(old||{}).flat().map(p=>p.id).filter(Boolean); if(ids.length) await idb('readwrite',st=>{ ids.forEach(x=>st.delete(x)); }); }
 async function bkSave(){ const name='gta6guide-backup-'+prfSlug(prfName(prfCur()))+isoDia()+'.json';
-  const blob=new Blob([JSON.stringify({...bkData(),...await prPack()})],{type:'application/json'}); let ok=false;
+  const {fotos,falta}=await prPack(); const blob=new Blob([JSON.stringify({...bkData(),...(Object.keys(fotos).length?{fotos}:{})})],{type:'application/json'}); let ok=false;
   try{ const f=new File([blob],name,{type:'application/json'}); if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){ await navigator.share({files:[f],title:'Backup do GTA 6 Guide'}); ok=true; } }catch(e){ if(e&&e.name==='AbortError') return; }
   if(!ok){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
-  LSS(PK('leonida-bkp'),Date.now()); toast('Backup salvo'); if(TAB==='h') renderH(); }
+  LSS(PK('leonida-bkp'),Date.now()); toast(falta?`Backup salvo, mas ${falta} ${falta===1?'foto não entrou':'fotos não entraram'}`:'Backup salvo'); if(TAB==='h') renderH(); }
 const bkAge=()=>{ const t=LSG(PK('leonida-bkp'),0); const d0=x=>new Date(x).setHours(0,0,0,0); return t?Math.round((d0(Date.now())-d0(t))/DAY):-1; };
-const hasAny=()=>Object.values(S).some(x=>x.size)||Object.keys(MY).length+Object.keys(VAL).length>0;
+const hasAny=()=>Object.keys(PR).length+OFAV.size>0||Object.values(S).some(x=>x.size)||Object.keys(MY).length+Object.keys(VAL).length>0;
 const hasData=()=>S.v.size+S.u.size+S.w.size+S.e.size+S.t.size+S.i.size>8;
 try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persisted().then(p=>{ if(!p) navigator.storage.persist(); }); }catch(e){}
 $('#bimp2').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; $('#maisdlg').close(); const dt=new DataTransfer(); dt.items.add(f); $('#bimp').files=dt.files; $('#bimp').dispatchEvent(new Event('change')); e.target.value=''; });
@@ -1890,7 +1895,7 @@ $('#prfdlg').addEventListener('change',async e=>{ if(e.target.id!=='prfimp') ret
   try{ const d=JSON.parse(await f.text()); if(!bkOk(d)) throw 0;
     const id=prfAdd(d.perfil||f.name.replace(/^gta6guide-backup-|\.json$/g,'')||'Perfil importado'), P=k=>PKO(id,k);
     localStorage.setItem(P('s2'),JSON.stringify({v:d.v||[],u:d.u||[],w:d.w||[],e:d.e||[],t:d.t||[],i:d.i||[],pk:d.pk||[],my:d.my||{},val:d.val||{}}));
-    if(Array.isArray(d.log)) LSS(P('log'),d.log); if(d.cap&&d.cap.n) LSS(P('cap'),d.cap); if(Array.isArray(d.fav)) LSS(P('fav'),d.fav); LSS(P('visit'),1); if(d.fotos) try{ await prRestore(d,id); }catch(e){}
+    if(Array.isArray(d.log)) LSS(P('log'),d.log); if(d.cap&&d.cap.n) LSS(P('cap'),d.cap); if(Array.isArray(d.fav)) LSS(P('fav'),d.fav); LSS(P('visit'),1); if(d.fotos) try{ await prRestore(d,id); }catch(e){ alert('As marcações entraram no perfil, mas não consegui guardar as fotos neste aparelho.'); }
     prfUse(id); }catch(err){ toast('Esse arquivo não parece um backup do app.'); } });
 prfHead();
 
@@ -2058,12 +2063,13 @@ loadData().then(D=>{
 /* botão/gesto voltar: fecha a janela aberta; numa aba, volta para a Agora; só na Agora sai do app */
 (function(){ const D=[...document.querySelectorAll('dialog')]; let skip=0, tab='h';
   const st=()=>history.state||{}, morto=()=>st().dlg?!document.getElementById(st().dlg)?.open:st().tab?tab==='h':false;
-  const put=x=>{ try{ morto()?history.replaceState(x,''):history.pushState(x,''); }catch(e){} };
+  let pos=st().n||0; // posição no histórico: diferencia voltar de avançar
+  const put=x=>{ try{ if(morto()) history.replaceState({...x,n:pos},''); else history.pushState({...x,n:++pos},''); }catch(e){} };
   const back=()=>{ skip++; history.back(); };
   window.navHist=t=>{ if(tab==='h'&&t!=='h'){ put({tab:1}); tab=t; } else if(t==='h'&&tab!=='h'){ tab=t; if(st().tab) back(); } else tab=t; };
   D.forEach(d=>{ const o=d.showModal.bind(d); d.showModal=function(){ if(!d.open) put({dlg:d.id}); return o(); };
     d.addEventListener('close',()=>{ if(!d.open&&st().dlg===d.id) back(); }); });
-  addEventListener('popstate',()=>{ if(skip){ skip--; return; } const op=D.filter(d=>d.open);
+  addEventListener('popstate',()=>{ const n=st().n||0, av=n>pos; pos=n; if(skip){ skip--; return; } if(av){ back(); return; } const op=D.filter(d=>d.open);
     if(op.length){ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); op[op.length-1].close(); return; }
     if(window.filClose&&filClose()){ if(tab!=='h') put({tab:1}); return; }
     if(tab!=='h'){ tab='h'; setTab('h'); scrollTo({top:0}); } });
