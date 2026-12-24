@@ -189,7 +189,6 @@ a{color:var(--accent)}
 .dtable{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .dtable th,.dtable td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .dtable th{width:22%;color:var(--muted);font-weight:500}
-.dtable td.win{color:var(--teal);font-weight:600}
 .area{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 .area summary{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-display);font-size:19px;text-transform:uppercase;color:var(--ink)}
 .area summary span{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-transform:none}
@@ -294,7 +293,6 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
 .pin.got .pb{fill:#2fb86a}
 .pin.clu .pb{fill:#5b2a86;stroke:#fff}.pin.clu text{fill:#fff;font-weight:800;font-family:var(--f-body)}
 .pin.clu.allgot .pb{fill:#2fb86a}
-.mopen{margin-top:8px}
 .pin .gl,.lg svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.pin .gl .f,.lg svg .f,#mdefs .f{fill:#fff;stroke:none}
 .pin.s .gl{stroke:#5b2a86}.pin.s .gl .f{fill:#5b2a86}
 .mleg i.lg,.lg{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;margin-right:6px;vertical-align:-5px;border:1.5px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.35)}.lg svg{width:14px;height:14px}
@@ -320,7 +318,7 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;max-width:90ch}
 .mi2{flex:none;width:84px;height:56px;border-radius:8px;overflow:hidden;background:var(--chip)}.mi2 img{width:100%;height:100%;object-fit:cover;display:block}
 .mcd p{margin:8px 0 0;font-size:14px;line-height:1.4}.mcd p.cl{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .mcd .row{margin-top:10px;flex-wrap:nowrap}.mcd .row>*{flex:1 1 0;min-width:0;justify-content:center;text-align:center}
-#novo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:70;box-shadow:0 6px 20px rgba(0,0,0,.4)}#novo[hidden]{display:none}
+#novo{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));width:max-content;background:var(--accent);color:var(--accent-ink);z-index:70;box-shadow:0 6px 20px rgba(0,0,0,.4)}#novo[hidden]{display:none}
 .pkl li.alvo{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
 .mini{display:block;position:relative;width:100%;aspect-ratio:12/17.5;max-height:190px;border:1px solid var(--line);border-radius:10px;background:var(--panel) var(--mapbg,none) center/contain no-repeat;cursor:pointer;padding:0}
 .mini i{position:absolute;left:var(--x);top:var(--y);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--panel),0 0 12px var(--accent)}
@@ -419,10 +417,6 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
   background:linear-gradient(var(--accent),var(--accent)) 0 100%/3px 40% no-repeat,linear-gradient(var(--accent),var(--accent)) 5px 100%/3px 90% no-repeat,linear-gradient(var(--accent),var(--accent)) 10px 100%/3px 60% no-repeat;animation:eq .8s steps(4) infinite}
 @keyframes eq{25%{background-size:3px 90%,3px 30%,3px 80%}50%{background-size:3px 60%,3px 100%,3px 30%}75%{background-size:3px 100%,3px 50%,3px 70%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.card.rv{opacity:1;transform:none}}
-.psg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.psc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-.ps,.pc{display:flex;flex-direction:column;gap:6px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:inherit;font:inherit;cursor:pointer}
-.ps .pl,.pc .pl{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ps .pl span,.pc .pl span{font-size:13px;opacity:.75;white-space:nowrap}
-.ps small,.pc small{font-size:12px;opacity:.7;line-height:1.35}.pc.done{border-color:#2e9e5b}.pc.done .pl span{color:#2e9e5b;opacity:1}
 /* desempenho: só desenha o que está na tela */
 .grid>article{content-visibility:auto;contain-intrinsic-size:auto 560px}.grid.small>article{contain-intrinsic-size:auto 300px}.ugal>.ut{content-visibility:auto;contain-intrinsic-size:auto 220px}
 /* ===== v11: Agora, navegação de baixo, busca única, pouco brilho ===== */
@@ -444,23 +438,21 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 .hc.warn{border:2px solid #ffb15c;background:var(--warn-bg)}
 .hc.ok{border-color:#2bb673}
 .hc.hero{background:linear-gradient(135deg,rgba(255,61,154,.16),rgba(138,77,255,.14) 60%,rgba(45,226,255,.12));border-color:transparent;position:relative;overflow:hidden}
-.hc .big{font:700 44px/1 var(--f-display);letter-spacing:.01em}
-.hc .big small{font-size:18px;color:var(--muted);margin-left:6px}
 .ring{--p:0;width:86px;height:86px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--chip) 0);position:relative}
 .ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--panel)}
 .ring b{position:relative;z-index:1;font:700 22px var(--f-display)}
 .hrow{display:flex;gap:14px;align-items:center}
-.hm{display:grid;gap:8px;margin-top:10px}.hm div{font-size:13px}.hm span{float:right;color:var(--muted);font-family:var(--f-mono);font-size:12px}
+
 .hl{list-style:none;margin:6px 0 0;padding:0}.hl li{padding:6px 0;border-top:1px solid var(--line);font-size:13.5px}.hl li:first-child{border-top:0}
 .recs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}
 .recs button{flex:none;width:132px;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;cursor:pointer;color:var(--ink);font:inherit;text-align:left}
 .recs img{display:block;width:100%;height:78px;object-fit:cover;background:#0c0616}
 .recs span{display:block;padding:6px 8px;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prog2{height:8px;border-radius:4px;background:var(--chip);overflow:hidden;margin-top:8px}.prog2 i{display:block;height:100%;background:var(--sun)}
-.mnav{margin-top:8px;gap:8px}
 @media (min-width:1000px){.hc.hero{grid-column:span 2}}
 #dimtop[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
-/* linha do tempo */
+body:not([data-tab="h"]) #rodape{display:none}
+/* registro */
 #capdlg{padding:0;max-width:min(520px,calc(100vw - 24px));border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink)}
 #capdlg .ux{display:flex;justify-content:flex-end;padding:8px}#capbody{padding:0 18px 18px}
 #capbody h3{margin:0 0 6px;font:700 24px var(--f-display);text-transform:uppercase}
@@ -601,7 +593,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
   header.top:has(#pkbar:not([hidden])) .prfbtn{padding:4px;margin-right:6px}header.top:has(#pkbar:not([hidden])) .prfbtn b{display:none}
   .prfbtn{flex:0 1 auto;min-width:0}.prfbtn .pav{flex:none}.pkbar{min-width:0;flex:0 1 auto}header.top:has(#pkbar:not([hidden])) .prfbtn{flex:none}
   header.top>div:first-child{flex:none}
-  #t-r .bar>.row:first-child{flex-wrap:wrap}#t-r .bar>.row:first-child input[type=search]{flex:1 1 100%!important}
+
   .stats{display:none!important}
   .pkbar{margin:0;padding:7px 10px;width:auto;max-width:100%;border-width:1.5px;border-radius:999px;font-size:12.5px;gap:6px}
   .pkbar small,.pkbar .pkm .lng{display:none}.pkbar .pki .ico{width:16px;height:16px}
@@ -709,7 +701,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 </div>
 <div id="calib" hidden><p id="calibmsg"></p><div class="cw"><img id="calibimg" alt="Seu print do mapa"><i class="dot" id="cdot" hidden></i></div><div class="row"><button class="ghost" id="calibcancel">Cancelar</button><select id="calibsel" aria-label="Ponto de referência"></select></div></div>
 <button class="own-btn" id="novo" hidden>Versão nova: toque para atualizar</button>
-<div class="cmpbar" id="cmpbar" hidden><span id="cmptxt"></span><button class="go" id="cmpgo">Comparar</button><button id="cmpx" aria-label="Cancelar comparação">✕</button></div>
+<div class="cmpbar" id="cmpbar" hidden><span id="cmptxt"></span><button id="cmpx" aria-label="Cancelar comparação">✕</button></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="toast" role="status" aria-live="polite"></div>
 <button id="totop" aria-label="Voltar ao topo">↑</button>
@@ -894,8 +886,8 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
     <p class="sync">Lista de rádios e músicas: <a href="https://consequence.net/2026/11/gta-6-radio-stations-songs-soundtrack/" target="_blank" rel="noopener">Consequence</a> (atualizada após o lançamento). * = música inédita ou exclusiva do jogo. Favoritas ficam salvas neste aparelho.</p>
   </section>
 
-  <footer>
-    <details><summary>Fontes e créditos</summary><p>Veículos, armas, modelo real e fotos do jogo: <a href="https://gta.wiki/w/Vehicles_in_GTA_VI" target="_blank" rel="noopener">GTA Wiki</a> (CC BY-NC-SA 3.0), 28/11/2026. Fotos reais e fichas técnicas: Wikipedia e Wikimedia Commons, com autor e licença em cada ficha. Versões únicas: AllThings.How e theclick.gg (resumidas). Fotos das versões únicas, parte das fotos do jogo e links de stats: <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase</a> (uso pessoal autorizado; cada foto indica a fonte e leva à página de origem). Algumas fotos que faltavam: <a href="https://metaforge.app/gta-6/database/vehicles" target="_blank" rel="noopener">MetaForge</a> (uso pessoal autorizado). Armas únicas: Output Lag. Mapa e locais exatos: gta6map.io. Local de 19 armas únicas, troféus, 100% e perdíveis: GTABase e PowerPyx, com GameRiv, FandomWire e games.gg na conferência.</p></details>
+  <footer id="rodape">
+    <details><summary>Fontes e créditos</summary><p>Veículos, armas, modelo real e fotos do jogo: <a href="https://gta.wiki/w/Vehicles_in_GTA_VI" target="_blank" rel="noopener">GTA Wiki</a> (CC BY-NC-SA 3.0), 28/11/2026. Fotos reais e fichas técnicas: Wikipedia e Wikimedia Commons, com autor e licença em cada ficha. Versões únicas: AllThings.How e theclick.gg (resumidas). Fotos das versões únicas, parte das fotos do jogo e links de stats: <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase</a> (uso pessoal autorizado; cada foto indica a fonte e leva à página de origem). Algumas fotos que faltavam: <a href="https://metaforge.app/gta-6/database/vehicles" target="_blank" rel="noopener">MetaForge</a> (uso pessoal autorizado). Armas únicas: Output Lag. Mapa e locais exatos: gta6map.io. Local de 19 armas únicas, troféus, 100% e perdíveis: GTABase, AlcastHQ e PowerPyx, com GameRiv, FandomWire e games.gg na conferência.</p></details>
   </footer>
 </div>
 
@@ -928,7 +920,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 <dialog id="vit" aria-label="Vitrine">
   <div class="stage"><span class="lab" id="vlab"></span><img id="vimg" alt=""><button class="nav p" id="vprev" aria-label="Anterior">‹</button><button class="nav n" id="vnext" aria-label="Próximo">›</button>
     <div class="ctl"><button id="vswap"><svg class="ico" aria-hidden="true"><use href="#ic-flip"/></svg> Jogo / real</button><button id="vfs">Tela cheia</button><button id="vclose" aria-label="Fechar">Fechar ✕</button></div></div>
-  <div class="info"><div><div class="fab muted" id="vitfab"></div><h2 class="nome" id="vnome"></h2><div class="muted" id="vsub"></div><div id="vun" style="margin-top:8px"></div><div id="vthumbs" role="group" aria-label="Modelo base e versões únicas"></div><div id="vact"></div></div><div><div id="vspec"></div><div id="vmore"></div><div id="vmy" hidden><label for="vmyt" id="vmyl">🚗 Meu carro (cor, upgrades, specs, observações)</label><textarea id="vmyt" placeholder="Ex.: preto fosco, motor nível 4, turbo, rodas cromadas, placa LENDA"></textarea><small>Fica salvo neste aparelho e entra no backup. Use “Fotos do meu carro” para guardar a foto.</small></div></div></div>
+  <div class="info"><div><div class="fab muted" id="vitfab"></div><h2 class="nome" id="vnome"></h2><div class="muted" id="vsub"></div><div id="vun" style="margin-top:8px"></div><div id="vthumbs" role="group" aria-label="Modelo base e versões únicas"></div><div id="vact"></div></div><div><div id="vspec"></div><div id="vmore"></div><div id="vmy" hidden><label for="vmyt" id="vmyl">🚗 Meu carro (cor, upgrades, specs, observações)</label><textarea id="vmyt" placeholder="Ex.: preto fosco, motor nível 4, turbo, rodas cromadas, placa LENDA"></textarea></div></div></div>
 </dialog>
 <dialog id="udlg" aria-label="Versão única"><div class="ux"><button class="ghost" id="uclose">Fechar ✕</button></div><div id="ubody"></div></dialog>
 <dialog id="cmpdlg" aria-label="Comparar veículos"><div class="ux"><button class="ghost" id="cmpclose">Fechar ✕</button></div><div id="cmpbody"></div></dialog>
@@ -1025,7 +1017,7 @@ function vcard(d){
   const ov=`<div class="ov"><div class="tg">${tags.join('')}${ustar(us)}</div><div class="fab">${esc(d.fab)||'Fabricante não informado'}${d.ano?' · '+esc(d.ano):''}</div><h2 class="nome">${esc(fullName(d))}</h2></div>`;
   const two=d.real||d.rImg;
   const shot=two?`<div class="flip" data-flip tabindex="0" role="button" aria-label="Virar: foto do jogo ou do modelo real"><div class="in"><div class="face">${gp}</div><div class="face back">${picHTML(d.rImg,'Real','real',d.real||'','Sem foto livre do modelo real')}</div></div><span class="hint">${ic('flip')}real</span>${ov}</div>`:`<div class="pics one">${gp}${ov}</div>`;
-  const rl=d.real?`<div class="rl">Baseado em <b>${esc(d.real)}</b>${confHTML(d)}</div>`:`<div class="rl">Sem modelo real específico</div>`;
+  const rl=d.real?`<div class="rl">Baseado em <b>${esc(d.real)}</b></div>`:`<div class="rl">Sem modelo real específico</div>`;
   return `<article class="card vc${have?' own':''}">${shot}
     <div class="vfoot">${rl}<div class="acts"><button class="own-btn" data-own="v" data-id="${d.id}" aria-pressed="${have}">${ic(have?'check':'garage')}<span class="tx">${have?'Tenho este':'Marcar que tenho'}</span></button>${intBtn(key)}<button class="ghost" data-vit="${d.id}" aria-label="Abrir ficha">${ic('expand')}<span class="tx">Ficha</span></button></div></div></article>`;
 }
@@ -1060,7 +1052,7 @@ const pctX=x=>(100*(x-MB.x0)/(MB.x1-MB.x0)).toFixed(2)+'%', pctY=y=>(100*(MB.y1-
 function mini(loc,ref){ return loc?`<button class="mini" data-goto-map="${esc(ref)}" style="--x:${pctX(loc[0])};--y:${pctY(loc[1])}" aria-label="Abrir no mapa"><i></i><span>abrir mapa</span></button>`:''; }
 // corta a apresentação e a ficha repetida que vêm antes e depois da frase que diz onde está
 const curt=t=>{ const o=String(t||''); return o.replace(/^.*? é um veículo de destaque[^.]*\.\s+/,'').replace(/\s*Faz parte da coleção [^.]*\.$/,'').replace(/\s*Classe: .*?Estado da lataria: [^.]*\./,'').trim()||o; };
-function locBlock(loc,ref,mp,spoil,ap,tit){ if(!loc&&!mp) return ''; if(ap) return `<div class="locrow">${mini(loc,ref).replace('abrir mapa','área aproximada')}<div class="exato"><b>Área aproximada</b>Ainda sem ponto exato nos mapas abertos. O ponto marca ${esc(ap)}, não o lugar exato. Chegando lá, use a dica acima, o WAiNK e o menu Progresso do jogo.</div></div>`; return `<div class="locrow">${mini(loc,ref)||'<span></span>'}<div class="exato"><b>${tit||'Local exato'}</b><span class="${spoil?'spoil':''}" data-reveal>${esc(curt(mp)||'Sem ponto no mapa ainda.')}</span></div></div>`; }
+function locBlock(loc,ref,mp,spoil,ap){ if(!loc&&!mp) return ''; if(ap) return `<div class="locrow">${mini(loc,ref).replace('abrir mapa','área aproximada')}<div class="exato"><b>Área aproximada</b>Ainda sem ponto exato nos mapas abertos. O ponto marca ${esc(ap)}, não o lugar exato. Chegando lá, use a dica acima, o WAiNK e o menu Progresso do jogo.</div></div>`; return `<div class="locrow">${mini(loc,ref)||'<span></span>'}<div class="exato"><b>Local exato</b><span class="${spoil?'spoil':''}" data-reveal>${esc(curt(mp)||'Sem ponto no mapa ainda.')}</span></div></div>`; }
 let LAND='';
 function makeLand(LP){
   try{ const U0=60, w0=Math.ceil((MB.x1-MB.x0)/U0), h0=Math.ceil((MB.y1-MB.y0)/U0);
@@ -1210,10 +1202,10 @@ function wcard(w){
     <div class="head"><div><div class="fab">${esc(w.cat)}</div><h2 class="nome">${esc(w.nome)}</h2></div><div class="badges">${badges.join('')}</div></div>
     <div class="pics one">${p}</div>
     <div class="body">
-      ${w.real?`<div class="real-name"><small>Baseada em</small>${esc(w.real)}</div>`:`<div class="real-name unk"><small>Baseada em</small>Sem arma real confirmada na GTA Wiki</div>`}
+      ${w.real?`<div class="real-name"><small>Baseada em</small>${esc(w.real)}</div>`:''}
       ${w.preco?`<div class="sync">Preço na Ammu-Nation: <b>${money(w.preco)}</b></div>`:''}
       ${w.nota?`<div class="nota"><b>Dica:</b> ${esc(w.nota)}</div>`:''}
-      ${w.unicas.length?`<div class="unicas"><h4>Versões únicas</h4>${w.unicas.map((x,i)=>`<div class="un" data-rk="w:${esc(w.k)}:${i}"><label><input type="checkbox" data-wu="${esc(w.k)}:${i}" ${S.w.has(w.k+':'+i)?'checked':''}> <b class="${spW(x,w.k+':'+i)?'spoil':''}" data-reveal>${esc(x.n)}</b></label>${x.perdivel?' <span class="b warn">Perdível</span>':''}${x.edicao?' <span class="b">Ultimate</span>':''}${x.aleatorio?' <span class="b">Evento aleatório</span>':''}<br>${x.cap?`<span class="sync">${esc(x.cap)}</span> · `:''}<span class="${spW(x,w.k+':'+i)?'spoil':''}" data-reveal>${esc(x.t)}</span>${(x.loc||x.aloc)?` <button class="linkbtn" data-goto-map="w:${esc(w.k)}:${i}">📍 Ver no mapa${x.loc?'':' (aprox.)'}</button>`:''}</div>`).join('')}</div>`:`<div class="onde"><b>Como conseguir</b>Compre na Ammu-Nation (a loja libera mais armas conforme você compra) ou pegue de inimigos.</div>`}
+      ${w.unicas.length?`<div class="unicas"><h4>Versões únicas</h4>${w.unicas.map((x,i)=>`<div class="un" data-rk="w:${esc(w.k)}:${i}"><label><input type="checkbox" data-wu="${esc(w.k)}:${i}" ${S.w.has(w.k+':'+i)?'checked':''}> <b class="${spW(x,w.k+':'+i)?'spoil':''}" data-reveal>${esc(x.n)}</b></label>${x.perdivel?' <span class="b warn">Perdível</span>':''}${x.edicao?' <span class="b">Ultimate</span>':''}${x.aleatorio?' <span class="b">Evento aleatório</span>':''}<br>${x.cap?`<span class="sync">${esc(x.cap)}</span> · `:''}<span class="${spW(x,w.k+':'+i)?'spoil':''}" data-reveal>${esc(x.t)}</span>${(x.loc||x.aloc)?` <button class="linkbtn" data-goto-map="w:${esc(w.k)}:${i}">📍 Ver no mapa${x.loc?'':' (aprox.)'}</button>`:''}</div>`).join('')}</div>`:`<div class="onde"><b>Como conseguir</b>Ammu-Nation ou inimigos.</div>`}
       <div class="btns"><button class="ghost" data-prints="${key}" data-title="${esc(w.nome)}">Prints${np?` (${np})`:''}</button></div>
     </div></article>`;
 }
@@ -1241,7 +1233,6 @@ try{ const sv=JSON.parse(localStorage.getItem(PK('leonida-mf'))||'null'); if(sv)
 setTimeout(()=>$$('#mchips .chip').forEach(c=>c.setAttribute('aria-pressed',!!ML[c.dataset.l])),0);
 let MST=0; function mSave(){ clearTimeout(MST); MST=setTimeout(mSave0,400); }
 function mSave0(){ try{ localStorage.setItem(PK('leonida-mf'),JSON.stringify({ml:ML,mv:MV,tp:TP.mtipo||''})); }catch(e){} }
-const SVGNS='http://www.w3.org/2000/svg';
 const poiOk=p=>!(p.cap>CAP); // lugar que a história só mostra depois
 function mItems(){
   const L=[];
@@ -1302,14 +1293,16 @@ let MCLU=[], MSOLO=[];
 const mPerto=()=>22*MZMIN/($('#msvg').getBoundingClientRect().width||390);
 const mJunto=g=>g.every(m=>Math.hypot(m.x-g[0].x,m.y-g[0].y)<mPerto());
 const mNome=m=>m.sp?'Versão da história':m.n;
-function mLista(g){ MSEL=null; mDrawPts(); const b=$('#minfo'); b.hidden=false; b.innerHTML=`<div class="mcd"><button class="mx" data-mx aria-label="Fechar">✕</button><b class="mt">${g.length} itens neste lugar</b><ul class="near">${g.map(m=>`<li><span>${esc(mNome(m))}${m.got?' ✓':''}</span><button class="ghost" data-mgo="${esc(m.ref)}">Ver</button></li>`).join('')}</ul></div>`; }
-window.mClose=()=>{ const b=$('#minfo'); if(TAB!=='m'||b.hidden) return false; b.hidden=true; b.innerHTML=''; MSEL=null; mDrawPts(); return true; };
+function mLista(g){ MSEL=null; mDrawPts(); const b=$('#minfo'); b.hidden=false; b.innerHTML=`<div class="mcd"><button class="mx" data-mx aria-label="Fechar">✕</button><b class="mt">${g.length} itens neste lugar</b><ul class="near">${g.map(m=>`<li><span>${esc(mNome(m))}${m.got?' ✓':''}</span><button class="ghost" data-mgo="${esc(m.ref)}">Ver</button></li>`).join('')}</ul></div>`; mCabe(); }
+/* o cartão tem que caber acima da barra de baixo (ou da borda da janela) */
+function mCabe(){ const n=$('#bnav').getBoundingClientRect(), lim=(n.height?n.top:innerHeight)-8, d=$('#minfo').getBoundingClientRect().bottom-lim; if(d>0) scrollBy({top:d,behavior:'instant'}); $('#mleg').hidden=true; $('#legbtn').textContent='Legenda'; $('#legbtn').setAttribute('aria-expanded','false'); $('#legbtn').hidden=true; }
+window.mClose=()=>{ const b=$('#minfo'); if(TAB!=='m'||b.hidden) return false; b.hidden=true; b.innerHTML=''; $('#legbtn').hidden=false; MSEL=null; mDrawPts(); return true; };
 function mInfo(ref){
   const box=$('#minfo'), m=MITEMS.find(x=>x.ref===ref); if(!m){ box.hidden=true; box.innerHTML=''; return; }
   const [t,a,b]=ref.split(':'), sp=m.sp?' spoil':''; let tipo='', img='', txt='', bt='';
   if(t==='u'){ const u=UBY[a], v=V.find(d=>d.id===u.base); tipo=[u.cat,u.area].filter(Boolean).join(' · '); img=u.img||(v&&v.gImg); txt=curt(u.mp)||u.como; bt=`<button class="own-btn" data-own="u" data-id="${esc(u.k)}" aria-pressed="${m.got}">${m.got?'✓ Achei':'Achei'}</button>`; }
   else if(t==='w'){ const w=W.find(x=>x.k===a), x=w.unicas[+b]; tipo=w.cat+' · '+w.nome; img=w.img; txt=x.t; bt=`<button class="own-btn" data-ownw="${esc(a+':'+b)}" aria-pressed="${m.got}">${m.got?'✓ Tenho':'Tenho'}</button>`; }
-  else if(t==='e'){ const e=E.find(x=>x.id===a), v=V.find(d=>d.id===e.v); tipo=e.who==='randy'?'Lista de desejos do Randy':'Veículos para o Moses'; img=v&&v.gImg; txt=curt(String(e.t||'').replace(/^.*? é um veículo para o Moses, encontrad[oa] em ([^.]*)\.\s*/,'$1. ')); bt=v?`<button class="ghost" data-vit="${v.id}">Ficha do modelo</button>`:''; }
+  else if(t==='e'){ const e=E.find(x=>x.id===a), v=V.find(d=>d.id===e.v); tipo=e.who==='randy'?'Lista de desejos do Randy':'Veículos para o Moses'; img=v&&v.gImg; m.ap=!!e.ref; txt=curt(String(e.t||'').replace(/^.*? (?:é um veículo para o Moses, encontrad[oa]|está na lista de desejos do Randy e pode ser encontrad[oa]) em ([^.]*)\.\s*/,'$1. ')); bt=v?`<button class="ghost" data-vit="${v.id}">Ficha do modelo</button>`:''; }
   else { const p=POI.filter(p=>p.c!=='city-town')[+a]; tipo=POIN[p.c]||''; txt=p.t||''; }
   const u=t==='u'||t==='w';
   box.hidden=false; box.innerHTML=`<div class="mcd" data-rk="${esc(ref)}"><button class="mx" data-mx aria-label="Fechar">✕</button>
@@ -1317,12 +1310,13 @@ function mInfo(ref){
     ${txt?`<p class="${u?'cl':''}${sp}" data-reveal>${esc(txt)}</p>`:''}
     ${bt?`<div class="row">${bt}${u?`<button class="ghost" data-mnext="${esc(ref)}">Próximo ›</button><button class="ghost" data-mais="${esc(t==='u'?a:ref)}">Mais</button>`:''}</div>`:''}</div>`;
   watchImgs(box);
+  mCabe();
   // o ponto não pode ficar atrás do cartão
   const k=mScale(), H=$('#msvg').getBoundingClientRect().height, py=H/2+(-m.y-(MV.y+MV.h/2))/k, lim=H-box.offsetHeight-34; if(H&&py>lim&&lim>40){ MV.y+=(py-lim)*k; mSetVB(); }
 }
-function mFocus(ref){
+function mFocus(ref,perto){
   const m=MITEMS.find(x=>x.ref===ref); if(!m) return; MSEL=ref; if(!ML[m.t]&&!m.lm){ML[m.t]=true; $$('#mchips .chip').forEach(c=>c.setAttribute('aria-pressed',!!ML[c.dataset.l]));}
-  const F0=mFull(), w=F0.w/6, h=F0.h/6; MV={x:m.x-w/2,y:-m.y-h/2,w,h}; mSetVB(); mInfo(ref);
+  const F0=mFull(), w=perto?Math.min(MV.w,F0.w/6):F0.w/6, h=w*F0.h/F0.w; MV={x:m.x-w/2,y:-m.y-h/2,w,h}; mSetVB(); mInfo(ref);
 }
 let ME=null, MPICK=false; try{ME=JSON.parse(localStorage.getItem(PK('leonida-me'))||'null')}catch(e){}
 function qRoute(){ const L=MITEMS.filter(m=>m.q&&!m.got); if(!L.length) return []; let cur=ME||[L[0].x,L[0].y]; const out=[], left=[...L]; while(left.length){ let bi=0,bd=1/0; left.forEach((m,i)=>{ const d=Math.hypot(m.x-cur[0],m.y-cur[1]); if(d<bd){bd=d;bi=i;} }); const m=left.splice(bi,1)[0]; out.push(m); cur=[m.x,m.y]; } return out; }
@@ -1342,7 +1336,7 @@ function renderNear(){
 function renderM(){
   MITEMS=mItems(); if(MYMAP) drawMyMap(); else mDrawBase(); if(!MV) MV=mFull(); mSetVB();
   $('#mlist').innerHTML=MITEMS.filter(m=>!m.sp).map(m=>`<option value="${esc(m.n)}">`).join('');
-  if(MSEL) mInfo(MSEL); else { $('#minfo').hidden=true; } mDrawMe(); renderNear();
+  if(MSEL) mInfo(MSEL); else { $('#minfo').hidden=true; $('#legbtn').hidden=false; } mDrawMe(); renderNear();
 }
 (function mapEvents(){
   const svg=$('#msvg'), P=new Map(); let moved=0, last=null;
@@ -1360,20 +1354,11 @@ function renderM(){
   $('#legbtn').addEventListener('click',()=>{ const l=$('#mleg'); l.hidden=!l.hidden; $('#legbtn').setAttribute('aria-expanded',!l.hidden); $('#legbtn').textContent=l.hidden?'Legenda':'Fechar legenda'; });
   $('#mme').addEventListener('click',()=>{ MPICK=!MPICK; $('#mme').setAttribute('aria-pressed',MPICK); $('#mhint').hidden=!MPICK; });
   $('#mnear').addEventListener('click',e=>{ const g=e.target.closest('[data-mgo]'); if(g){ mVer(g.dataset.mgo); } if(e.target.id==='mnmore'){ NEARN=NEARN>3?3:10; renderNear(); } if(e.target.id==='mmeclr'){ ME=null; try{localStorage.removeItem(PK('leonida-me'))}catch(err){} mDrawMe(); renderNear(); } });
-  $('#minfo').addEventListener('click',e=>{ if(e.target.closest('[data-mx]')){ mClose(); return; } const g=e.target.closest('[data-mgo]'); if(g){ mFocus(g.dataset.mgo); return; } const a=e.target.closest('[data-mais]'); if(a) uOpen(a.dataset.mais); });
+  $('#minfo').addEventListener('click',e=>{ if(e.target.closest('[data-mx]')){ mClose(); return; } const g=e.target.closest('[data-mgo]'); if(g){ mFocus(g.dataset.mgo,true); return; } const a=e.target.closest('[data-mais]'); if(a) uOpen(a.dataset.mais); });
   $('#mchips').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; ML[b.dataset.l]=!ML[b.dataset.l]; b.setAttribute('aria-pressed',ML[b.dataset.l]); mDrawPts(); mDrawMe(); renderNear(); mSave(); });
   $('#mq').addEventListener('change',()=>{ const v=norm($('#mq').value.trim()); if(!v) return; const A=MITEMS.filter(x=>!x.sp); const m=A.find(x=>norm(x.n)===v)||A.find(x=>norm(x.n).startsWith(v))||A.find(x=>norm(x.n).includes(v)); if(m) mFocus(m.ref); else toast('Não achei isso no mapa.'); });
   addEventListener('resize',()=>{ if(TAB==='m'&&MV) mSetVB(); });
 })();
-
-/* ---------- carros do Randy e do Moses: só o local (o jogo já faz a conferência) ---------- */
-function ecard(e){
-  const v=V.find(d=>d.id===e.v);
-  const p=v?(printPic('v'+v.id,'Seu print')||picHTML(v.gImg,'Jogo','game',fullName(v),'Sem foto')):'';
-  return `<article class="card"><div class="head"><div><div class="fab">${e.who==='randy'?'Lista de desejos do Randy':'Veículos para o Moses'}</div><h2 class="nome">${esc(e.n)}</h2></div></div>
-    ${p?`<div class="pics one">${p}</div>`:''}<div class="body">${locBlock(e.loc,'e:'+e.id,e.t,false,'',e.ref?'Onde procurar':'')}
-    ${v?`<div class="sync">Ficha do modelo: <button class="linkbtn" data-goto-v="${v.id}">${esc(fullName(v))}</button>${v.real?' · real: '+esc(v.real):''}</div>`:''}</div></article>`;
-}
 
 /* ---------- geral ---------- */
 function stats(){
@@ -1390,6 +1375,7 @@ function renderO(){
   $('#ost').innerHTML=RADIO.map((st,i)=>`<button class="st" data-ost="${i}" aria-pressed="${OST===i}"><b>${esc(st.n)}</b><small>${esc(st.g)}</small>${st.sec?'<small>🔒 Secreta</small>':''}<small>${st.s.length?st.s.length+(st.s.length===1?' música':' músicas'):'Só conversa, sem músicas'}</small></button>`).join('');
   const rows=[]; RADIO.forEach((st,i)=>{ if(OST>=0&&i!==OST) return; st.s.forEach((x,j)=>{ if(fl==='fav'&&!OFAV.has(st.n+'|'+j)) return; if(fl==='ex'&&!x[2]) return; if(q&&!q.split(/\s+/).every(t=>norm(x[0]+' '+x[1]+' '+st.n).includes(t))) return; rows.push(songLi(st,x,j)); }); });
   const st=RADIO[OST];
+  if(!st&&!q&&fl==='todos'){ $('#olist').innerHTML='<p class="sync">Escolha uma rádio ou busque uma música.</p>'; return; }
   $('#olist').innerHTML=`<h3 class="nome" style="font-size:20px;margin:16px 0 0">${st?esc(st.n):'Todas as rádios'} <span class="sync">${rows.length} ${rows.length===1?'música':'músicas'}</span></h3>
     ${st&&st.h?`<p class="sync" style="margin:4px 0 0">Apresentação: ${esc(st.h)}</p>`:''}${st&&st.sec?`<p class="sync" style="margin:4px 0 0">🔒 ${esc(st.sec)}</p>`:''}${st?`<div class="row" style="margin-top:6px"><a class="ghost" href="https://open.spotify.com/search/${encodeURIComponent(st.n+' GTA VI')}/playlists" target="_blank" rel="noopener">Ver playlists desta rádio no Spotify</a><button class="ghost" data-ost="-1">Ver todas as rádios</button></div>`:''}
     <ul class="mus">${rows.slice(0,400).join('')||'<li>Nada encontrado.</li>'}</ul>${rows.length>400?'<p class="sync">Mostrando 400. Escolha uma rádio ou busque para ver o resto.</p>':''}`;
@@ -1424,7 +1410,7 @@ function renderP(){
   const feitos=TROF.filter(t=>S.t.has(t.k)).length;
   const L=TROF.filter(t=>{const h=S.t.has(t.k); return F.p==='agora'?!h&&!(t.cap>CAP):F.p==='feitos'?h:true;}), fut=F.p==='agora'?TROF.filter(t=>t.cap>CAP&&!S.t.has(t.k)).length:0;
   $('#pcap').innerHTML=`<div class="pbar" role="img" aria-label="${feitos} de ${TROF.length} troféus"><i style="width:${TROF.length?feitos/TROF.length*100:0}%"></i></div>
-    <p style="margin:8px 0 0"><b>${feitos} de ${TROF.length}</b> troféus que dependem de você. Os outros 12 saem com a história. Nenhum é perdível. Não use códigos: eles desligam os troféus.${fut?` ${fut===1?'Mais 1 libera':`Mais ${fut} liberam`} nos próximos capítulos.`:''}</p>`;
+    <p style="margin:8px 0 0"><b>${feitos} de ${TROF.length}</b>. Os outros 12 saem com a história. Nenhum é perdível. Códigos desligam os troféus.${fut?` ${fut===1?'Mais 1 libera':`Mais ${fut} liberam`} nos próximos capítulos.`:''}</p>`;
   setList($('#pgrid'),L.map(t=>{ const h=S.t.has(t.k), sp=spT(t), c=sp?' spoil':''; return `<article class="card${h?' own':''}" data-rk="t:${esc(t.k)}"><div class="head"><div><div class="fab">Troféu ${esc(t.tier)}${t.oc?' · oculto':''}${t.cap>CAP?` · a partir do Cap. ${t.cap}`:''}</div><h2 class="nome${c}"${sp?' data-reveal':''}>${esc(t.n)}</h2></div><div class="badges">${h?'<span class="b own">Conquistado</span>':''}</div></div>
     <div class="body"><div class="onde"><b>Como conseguir${sp?' (toque para ver)':''}</b><span class="${sp?'spoil':''}"${sp?' data-reveal':''}>${esc(t.t)}</span></div><div class="btns"><button class="own-btn" data-ownt="${esc(t.k)}" aria-pressed="${h}">${h?'✓ Conquistado':'Marcar como conquistado'}</button></div></div></article>`; }),'<p class="empty">Nada aqui.</p>');
   renderCem(); renderDicas();
@@ -1517,6 +1503,7 @@ function notionCopy(){
 const press=(box,at,val)=>$$(box+' .chip['+at+']').forEach(x=>x.setAttribute('aria-pressed',x.getAttribute(at)===val));
 function goTab(t,{q='',f='todos',cat=''}={}){
   $$('dialog').forEach(d=>{ if(d.open) d.close(); });
+  if(t==='p'){ F.c='agora'; f=f==='todos'?'agora':f; }
   if(t in F){ F[t]=f; press('#'+t+'chips','data-f',f); }
   if(t==='v'){ TP.vtipo=''; press('#vtipo','data-tp',''); $('#vcls').value=$('#vfab').value=''; $('#vq').value=q; }
   if(t==='u'){ UCAT=cat; TP.utipo=''; press('#utipo','data-tp',''); $('#uarea').value=''; $('#uq').value=q; }
@@ -1534,7 +1521,7 @@ function keepLocal(){ GIDX=null; if(window.logDiff) logDiff(); const t=JSON.stri
 /* o app pode estar aberto em duas janelas: pega o que a outra gravou em vez de escrever por cima */
 function sincS(){ if(!V.length||CHEIO||MYT) return; let t=null; try{ t=localStorage.getItem(PK('leonida-s2')); }catch(e){} if(!t||t===LASTS) return;
   try{ lerS(JSON.parse(t)); }catch(e){ return; } LASTS=t; LOG=logLer(); logInit(); GIDX=null; render(); if($('#vit').open) vitShow(); if($('#pkdlg').open) pkDraw(); }
-addEventListener('storage',e=>{ if(e.key===PK('leonida-s2')) sincS(); });
+addEventListener('storage',e=>{ if(e.key===PK('leonida-s2')) sincS(); if(e.key===PK('leonida-cap')&&V.length){ CAP=CAP0; CAPD=CAPD0; capLoad(); GIDX=null; render(); } });
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) sincS(); });
 const queue={};
 function save(k,data){ keepLocal(); if(k==='pr'){ try{localStorage.setItem(PK('leonida-prints'),JSON.stringify(Object.fromEntries(Object.entries(PR).map(([a,L])=>[a,L.map(p=>({id:p.id}))]))))}catch(e){} } const ref=REF[k]; if(!ref) return; queue[k]=(queue[k]||Promise.resolve()).then(()=>ref.set(data)).catch(()=>{$('#sync').textContent='Não consegui salvar online; ficou salvo neste navegador.'}); }
@@ -1542,15 +1529,11 @@ const saveSet=k=>save(k,{ids:[...S[k]],atualizado:new Date().toISOString()});
 document.addEventListener('click',e=>{
   const ow=e.target.closest('[data-ownw]'); if(ow){ const k=ow.dataset.ownw; S.w.has(k)?S.w.delete(k):S.w.add(k); saveSet('w'); render(); return; }
   const ot=e.target.closest('[data-ownt]'); if(ot){ const k=ot.dataset.ownt; S.t.has(k)?S.t.delete(k):S.t.add(k); saveSet('t'); render(); return; }
-  const ot2=e.target.closest('[data-open-tab]'); if(ot2){ const [t,a]=ot2.dataset.openTab.split(':');
-    if(t==='u'){ const u=UBY[a]; goTab('u',{q:u?u.n:''}); }
-    else if(t==='w'){ const w=W.find(x=>x.k===a); goTab('w',{q:w?w.nome:''}); }
-    return; }
   const gm=e.target.closest('[data-goto-map]'); if(gm){ const ref=gm.dataset.gotoMap; goTab('m'); requestAnimationFrame(()=>mFocus(ref)); return; }
   const o=e.target.closest('[data-own]'); if(o){ const k=o.dataset.own, id=k==='v'?Number(o.dataset.id):o.dataset.id; S[k].has(id)?S[k].delete(id):S[k].add(id); saveSet(k); render(); return; }
   const gv=e.target.closest('[data-goto-v]'); if(gv){ const d=V.find(x=>x.id===Number(gv.dataset.gotoV)); goTab('v',{q:d?d.nome:''}); return; }
   const gu=e.target.closest('[data-goto-u]'); if(gu){ const d=V.find(x=>x.id===Number(gu.dataset.gotoU)); goTab('u',{q:d?d.nome:''}); return; }
-  const rv=e.target.closest('[data-reveal].spoil'); if(rv){ e.preventDefault(); const box=rv.closest('.un')||rv.closest('.mcd')||rv.closest('.card')||rv.parentNode; const rk=rv.closest('[data-rk]'); if(rk){ REV.add(rk.dataset.rk); GIDX=null; } box.querySelectorAll('.spoil').forEach(x=>x.classList.remove('spoil')); return; }
+  const rv=e.target.closest('[data-reveal].spoil'); if(rv){ e.preventDefault(); const box=rv.closest('.un')||rv.closest('.mcd')||rv.closest('.card')||rv.parentNode; const rk=rv.closest('[data-rk]'); if(rk){ REV.add(rk.dataset.rk); GIDX=null; if(TAB==='m'){ MITEMS=mItems(); mDrawPts(); } } box.querySelectorAll('.spoil').forEach(x=>x.classList.remove('spoil')); return; }
   const fl=e.target.closest('[data-flip]'); if(fl){ fl.classList.toggle('on'); return; }
   const cp=e.target.closest('[data-cmp]'); if(cp){ cmpAdd(Number(cp.dataset.cmp)); return; }
   const vb=e.target.closest('[data-vit]'); if(vb){ vitOpen(Number(vb.dataset.vit)); return; }
@@ -1584,7 +1567,7 @@ function vitDraw(){
   $('#vsub').textContent=d.real?'Baseado em '+d.real:'Sem modelo real específico'; 
   $('#vun').innerHTML='';
   const rs=d.realSpecs||{};
-  $('#vspec').innerHTML=`<table class="cmp"><tbody><tr><th scope="row">Tipo no jogo</th><td>${esc(d.carrJogo)||'—'}</td></tr>${d.resumoReal?`<tr><th scope="row">Real</th><td>${esc(d.resumoReal)}</td></tr>`:''}${[['Carroceria',rs.carroceria],['Motor',rs.motor],['Tração',rs.layout],['Produção',rs.producao]].filter(x=>x[1]).map(([n,x])=>`<tr><th scope="row">${n} real</th><td>${esc(x)}</td></tr>`).join('')}</tbody></table><p class="muted" style="font-size:12px">${VI+1} de ${VLIST.length}</p>`;
+  $('#vspec').innerHTML=`<table class="cmp"><tbody><tr><th scope="row">Tipo no jogo</th><td>${esc(d.carrJogo)||'—'}</td></tr>${d.resumoReal?`<tr><th scope="row">Real</th><td>${esc(d.resumoReal)}</td></tr>`:''}${[['Carroceria',rs.carroceria],['Motor',rs.motor],['Tração',rs.layout],['Produção',rs.producao]].filter(x=>x[1]).map(([n,x])=>`<tr><th scope="row">${n} real</th><td>${esc(x)}</td></tr>`).join('')}</tbody></table>`;
   $('#vmore').innerHTML=vMore(d); vitExtra();
 }
 let VU=''; function setImgK(img,k){ img.removeAttribute('src'); if(k&&k in IDX) pack(IDX[k]).then(p=>{ if(p[k]) img.src=p[k]; }); }
@@ -1606,7 +1589,7 @@ function vitExtra(){
     :`<button class="${have?'on':'pri'}" data-vown="${d.id}">${ic(have?'check':'garage')}${have?'Tenho este':'Marcar que tenho'}</button>${intBtn('v'+d.id,'')}<button data-cmp="${d.id}">${ic('vs')}Comparar</button><button data-prints="v${d.id}" data-title="${esc(fullName(d))}">${ic('camera')}Fotos do meu carro${(PR['v'+d.id]||[]).length?' ('+PR['v'+d.id].length+')':''}</button>${mu?`<button data-goto-map="u:${esc(mu.k)}">${ic('pin')}Mapa</button>`:''}${d.mf?`<a href="https://metaforge.app/gta-6/database/vehicles/${esc(d.mf)}" target="_blank" rel="noopener">Desempenho ↗</a>`:''}${d.gb?`<a href="${GB(d.gb)}" target="_blank" rel="noopener">GTABase ↗</a>`:''}`;
   { const ta=$('#vmyt'), mk=u?'u'+u.k:String(d.id); $('#vmy').hidden=false; $('#vmyl').textContent=u?'📝 Observação sobre esta versão':'🚗 Meu carro (cor, upgrades, specs, observações)'; ta.placeholder=u?'Ex.: presente do Moses, guardado na garagem de Ambrosia':'Ex.: preto fosco, motor nível 4, turbo, rodas cromadas, placa LENDA'; if(document.activeElement!==ta||ta.dataset.id!==mk) ta.value=MY[mk]||''; ta.dataset.id=mk; }
 }
-let MYT=0; $('#vmyt').addEventListener('input',e=>{ const id=e.target.dataset.id, v=e.target.value.trim(); if(!id) return; if(v) MY[id]=v; else delete MY[id]; clearTimeout(MYT); MYT=setTimeout(()=>{ MYT=0; keepLocal(); render(); },500); });
+let MYT=0; $('#vmyt').addEventListener('input',e=>{ const id=e.target.dataset.id, v=e.target.value.trim(); if(!id) return; if(v) MY[id]=v; else delete MY[id]; clearTimeout(MYT); MYT=setTimeout(()=>{ MYT=0; sincS(); if(v) MY[id]=v; else delete MY[id]; keepLocal(); render(); },500); });
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&MYT){ clearTimeout(MYT); MYT=0; keepLocal(); } });
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-int]'); if(!b) return; e.preventDefault(); const k=b.dataset.int; S.i.has(k)?S.i.delete(k):S.i.add(k); keepLocal(); const on=S.i.has(k); document.querySelectorAll('[data-int="'+CSS.escape(k)+'"]').forEach(x=>{ x.setAttribute('aria-pressed',on); x.innerHTML=intLab(on); }); toast(on?'Salvo na lista ⭐ Quero':'Removido da lista Quero'); render(); });
 $('#vthumbs').addEventListener('click',e=>{ const b=e.target.closest('[data-vu]'); if(!b) return; VU=b.dataset.vu; VSIDE='g'; vitShow(); });
@@ -1617,10 +1600,10 @@ $('#vact').addEventListener('click',e=>{
 let CMP=[];
 function cmpBar(){ const bar=$('#cmpbar'); if(!CMP.length){ bar.hidden=true; return; } bar.hidden=false; const a=V.find(x=>x.id===CMP[0]);
   $('#cmptxt').textContent=CMP.length===1?`${fullName(a)} vs …? Toque em Comparar em outro`:'';
-  $('#cmpgo').hidden=CMP.length<2; }
+ }
 function cmpGo(){ const [a,b]=CMP.map(id=>V.find(x=>x.id===id)); CMP=[]; cmpBar(); if($('#vit').open) $('#vit').close(); cmpDraw(a,b); }
 function cmpAdd(id){ if(CMP[0]===id){ toast('Escolha outro veículo para comparar'); return; } CMP.push(id); if(CMP.length>=2) return cmpGo(); cmpBar(); toast('Agora toque em ⚔️ Comparar em outro veículo'); }
-$('#cmpgo').addEventListener('click',cmpGo); $('#cmpx').addEventListener('click',()=>{ CMP=[]; cmpBar(); });
+$('#cmpx').addEventListener('click',()=>{ CMP=[]; cmpBar(); });
 function vitOpen(id,u){ const d=V.find(x=>x.id===id); if(!d) return; VLIST=LASTV.includes(d)?LASTV.slice():[d]; if(window.recPush) recPush('v',id); VI=Math.max(0,VLIST.findIndex(d=>d.id===id)); VSIDE='g'; VU=u||''; if(!$('#vit').open) $('#vit').showModal(); vitShow(); }
 const vitStep=n=>{ if(!VLIST.length) return; VI=(VI+n+VLIST.length)%VLIST.length; VSIDE='g'; VU=''; vitShow(); };
 $('#vprev').addEventListener('click',()=>vitStep(-1)); $('#vnext').addEventListener('click',()=>vitStep(1));
@@ -1714,17 +1697,16 @@ async function initDb(){
   function tick(){ const d=devicePixelRatio; cx.clearRect(0,0,cv.width,cv.height); P=P.filter(p=>p.l>0); for(const p of P){ p.x+=p.vx; p.y+=p.vy; p.vy+=.35; p.vx*=.98; p.l-=.016; p.rot+=.2; cx.globalAlpha=Math.max(0,p.l); cx.fillStyle=p.c; cx.save(); cx.translate(p.x*d,p.y*d); cx.rotate(p.rot); if(p.s) cx.fillRect(-p.r*d,-p.r*d/2,p.r*2*d,p.r*d); else { cx.beginPath(); cx.arc(0,0,p.r*d*.7,0,7); cx.fill(); } cx.restore(); } raf=P.length?requestAnimationFrame(tick):0; if(!raf){ cx.clearRect(0,0,cv.width,cv.height); topo(cv,false); } }
   const topo=(el,on)=>{ if(!el.showPopover) return; el.popover='manual'; try{ if(el.matches(':popover-open')) el.hidePopover(); if(on) el.showPopover(); }catch(e){} };
   let tt=0; window.toast=function(msg){ const t=$('#toast'); t.textContent=msg; topo(t,true); void t.offsetWidth; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>{ t.classList.remove('on'); tt=setTimeout(()=>topo(t,false),320); },Math.max(2200,msg.length*55)); };
-  const MSG={own:['Pra garagem! 🚗','Mais um na coleção! 🌴','Esse é seu agora 😎'],ownw:['Arma única no arsenal! 🔫','Arsenal crescendo 💥'],ownt:['TROFÉU! 🏆','Rumo à platina! 🏆']};
-  document.addEventListener('click',e=>{ const b=e.target.closest('[data-own],[data-ownw],[data-owne],[data-ownt]'); if(!b||b.getAttribute('aria-pressed')==='true') return;
-    const k=b.hasAttribute('data-ownt')?'ownt':b.hasAttribute('data-owne')?'owne':b.hasAttribute('data-ownw')?'ownw':'own'; const r=b.getBoundingClientRect();
-    burst(r.left+r.width/2,r.top+r.height/2,k==='ownt'?90:40); const L=MSG[k]; toast(L[Math.floor(Math.random()*L.length)]); },true);
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-own],[data-ownw],[data-ownt]'); if(!b||b.getAttribute('aria-pressed')==='true') return;
+    const k=b.hasAttribute('data-ownt')?'ownt':'own'; const r=b.getBoundingClientRect();
+    burst(r.left+r.width/2,r.top+r.height/2,k==='ownt'?90:40); if(k==='ownt') toast(Math.random()<.5?'TROFÉU! 🏆':'Rumo à platina! 🏆'); },true);
 
   // voltar ao topo
   const tp=$('#totop'); addEventListener('scroll',()=>tp.classList.toggle('on',scrollY>900),{passive:true}); tp.addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
 })();
 /* ===================== v11: Agora, busca, capítulo, linha do tempo, backup, offline ===================== */
-function applySeed(L){ if(!Array.isArray(L)||!L.length) return; let done=LSG(PK('leonida-seed'),[]); if(!Array.isArray(done)) done=[]; const ks=new Set(), msgs=[];
-  L.forEach(x=>{ if(!x||!x.id||done.includes(x.id)) return; (x.v||[]).forEach(id=>{S.v.add(id);ks.add('v');}); (x.u||[]).forEach(k=>{S.u.add(k);ks.add('u');}); Object.entries(x.my||{}).forEach(([k,t])=>{ if(!MY[k]) MY[k]=t; }); done.push(x.id); ks.add('my'); if(x.msg) msgs.push(x.msg); }); msgs.forEach((m,i)=>setTimeout(()=>window.toast&&toast(m),1800+i*3600));
+function applySeed(L){ if(!Array.isArray(L)||!L.length) return; let done=LSG(PK('leonida-seed'),[]); if(!Array.isArray(done)) done=[]; const ks=new Set();
+  L.forEach(x=>{ if(!x||!x.id||done.includes(x.id)) return; (x.v||[]).forEach(id=>{S.v.add(id);ks.add('v');}); (x.u||[]).forEach(k=>{S.u.add(k);ks.add('u');}); Object.entries(x.my||{}).forEach(([k,t])=>{ if(!MY[k]) MY[k]=t; }); done.push(x.id); ks.add('my'); });
   if(!ks.size) return; try{localStorage.setItem(PK('leonida-seed'),JSON.stringify(done))}catch(e){} if(ks.has('v')) saveSet('v'); if(ks.has('u')) saveSet('u'); if(!ks.has('v')&&!ks.has('u')) keepLocal(); render(); }
 const LSG=(k,d)=>{ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } };
 const LSS=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
@@ -1746,8 +1728,7 @@ function capSet(n,d){ CAP=n; GIDX=null; CAPD=d||new Date().toLocaleDateString('p
 function capInfo(n){ const c=CAPS[n], pk=PKL.filter(x=>x.cap===n);
   let h=`<h3>${n>5?'Depois da história':'Capítulo '+n}</h3>`;
   if(c&&c.lib) h+=`<p><b>O que libera</b></p><ul>${c.lib.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
-  if(pk.length) h+=`<p><b>⚠️ Antes de fechar o capítulo</b>${c&&c.fim?` (ponto sem volta: ${esc(c.fim)})`:''}</p><ul>${pk.map(x=>`<li>${esc(x.n)}</li>`).join('')}</ul>`;
-  if(!c&&!pk.length) h+=`<p>Ainda não tenho no app o que o Cap. ${n} libera nem os perdíveis dele confirmados em guia. Me avise no chat que eu pesquiso e coloco aqui, sem spoiler além do capítulo.</p>`;
+  if(pk.length) h+=`${c&&c.fim?`<p>Ponto sem volta: <b>${esc(c.fim)}</b>.</p>`:''}<button class="ghost" data-cap="pk">Ver os perdíveis (${pk.length})</button>`;
   return h; }
 function capOpen(step){ const b=$('#capbody'); const pend=pkItems().filter(x=>!pkDone(x));
   if(step==='ask'&&pend.length){ b.innerHTML=`<h3>Antes de avançar</h3><p>${pend.length===1?'Ainda falta <b>1</b> perdível':`Ainda faltam <b>${pend.length}</b> perdíveis`} do Cap. ${CAP}. O que ficar para trás pode sumir para sempre depois do fim do capítulo:</p><ul>${pend.map(x=>`<li>${esc(x.n)}</li>`).join('')}</ul><div class="capstep" style="margin-top:12px"><button class="own-btn" data-cap="go">Já passei do Cap. ${CAP}</button><button class="ghost" data-cap="pk">Ver os perdíveis</button></div>`; }
@@ -1814,13 +1795,13 @@ async function prfDel(id){ if(!id||id===PRF) return; const P='leonida@'+id+'-';
 let PREN=null, PDEL=null;
 function prfHead(){ const n=prfName(prfCur()); const b=$('#prfbtn'); if(b){ b.innerHTML=`<span class="pav">${esc(n.slice(0,1).toUpperCase())}</span><b>${esc(n)}</b>`; b.title='Perfil: '+n+' (toque para trocar)'; } const m=$('#mprft'); if(m) m.textContent='Perfil: '+n+' · trocar ou criar'; }
 function prfRender(){ const L=prfList();
-  $('#prfbody').innerHTML=`<p class="muted" style="margin:0 0 6px">Cada perfil tem as próprias marcações: carros, Quero, armas, platina, 100%, capítulo, prints e backup. Trocar de perfil não apaga nada.</p>
+  $('#prfbody').innerHTML=`<p class="muted" style="margin:0 0 6px">Cada perfil tem as próprias marcações. Trocar não apaga nada.</p>
   ${L.map(p=>{ const on=p.id===PRF, n=prfName(p), k=esc(p.id);
     if(PREN===p.id) return `<form class="prow" data-prenf="${k}" style="margin:0"><input type="text" id="prfren" value="${esc(n)}" maxlength="20" aria-label="Novo nome"><button class="own-btn">Salvar</button><button type="button" class="ghost" data-pcancel>Cancelar</button></form>`;
     return `<div class="prow${on?' on':''}"><span class="pav">${esc(n.slice(0,1).toUpperCase())}</span><b>${esc(n)}</b>${on?'':`<button class="own-btn" data-pgo="${k}">Usar</button>`}<button class="ghost" data-pren="${k}">Renomear</button>${p.id&&!on?`<button class="ghost" data-pdel="${k}">${PDEL===p.id?'Toque de novo para apagar':'Apagar'}</button>`:''}</div>`; }).join('')}
   <form id="prfnew"><input type="text" id="prfnome" placeholder="Nome do novo perfil (ex.: irmão)" maxlength="20" aria-label="Nome do novo perfil"><button class="own-btn">Criar e usar</button></form>
   <label class="ghost pimp">Criar perfil a partir de um backup<input type="file" id="prfimp" accept="application/json" hidden></label>
-  <p class="sync" style="margin-top:12px">Cada um no seu celular: é só abrir o link do app. Quem abre pela primeira vez começa com tudo zerado. Para levar um perfil de um aparelho para outro, use Exportar backup lá e "Criar perfil a partir de um backup" aqui.</p>`; }
+  <p class="sync" style="margin-top:12px">Em outro celular, abra o link do app. Para levar este perfil: Salvar backup aqui e "Criar perfil a partir de um backup" lá.</p>`; }
 function prfOpen(){ PREN=PDEL=null; prfRender(); const m=$('#maisdlg'); if(m.open) m.close(); $('#prfdlg').showModal(); }
 $('#prfbtn').addEventListener('click',prfOpen); $('#mprf').addEventListener('click',prfOpen);
 $('#prfclose').addEventListener('click',()=>$('#prfdlg').close());
@@ -1887,8 +1868,8 @@ $('#gres').addEventListener('click',e=>{ const b=e.target.closest('[data-gi]'); 
   else if(t==='e'){ setTab('m'); requestAnimationFrame(()=>mFocus('e:'+a)); }
   else if(t==='o')goTab('o',{q:a});
   else if(t==='poi'){ const p=POI[a]; if(!p) return; if(p.c==='city-town') goMapXY(p.x,p.y); else { setTab('m'); const n=POI.filter(q=>q.c!=='city-town').indexOf(p); requestAnimationFrame(()=>mFocus('s:'+n)); } }
-  else if(t==='cem'||t==='dica'){ goTab('p'); pSeg(t==='cem'?'c':'d'); if(t==='cem'){ F.c='todos'; renderP(); } requestAnimationFrame(()=>{ const c=document.querySelector(`[data-pid="${CSS.escape(a)}"]`); if(c) c.scrollIntoView({block:'center'}); }); }
-  else if(t==='t'){ goTab('p'); pSeg('t'); requestAnimationFrame(()=>{ const c=document.querySelector(`[data-ownt="${CSS.escape(a)}"]`); if(c) c.closest('.card').scrollIntoView({block:'center'}); }); } });
+  else if(t==='cem'||t==='dica'){ goTab('p'); pSeg(t==='cem'?'c':'d'); if(t==='cem'){ const x=CEM.find(x=>x.k===a); if(x&&(cemDone(x)||x.cap>CAP)){ F.c='todos'; renderP(); } } requestAnimationFrame(()=>{ const c=document.querySelector(`[data-pid="${CSS.escape(a)}"]`); if(c) c.scrollIntoView({block:'center'}); }); }
+  else if(t==='t'){ goTab('p'); pSeg('t'); const x=TROF.find(x=>x.k===a); if(x&&(S.t.has(a)||x.cap>CAP)){ F.p='todos'; press('#pchips','data-f','todos'); renderP(); } requestAnimationFrame(()=>{ const c=document.querySelector(`[data-ownt="${CSS.escape(a)}"]`); if(c) c.closest('.card').scrollIntoView({block:'center'}); }); } });
 
 /* ---- tela Agora ---- */
 function renderH(){ const box=$('#hbody'); if(!box) return;
@@ -1906,11 +1887,12 @@ function renderH(){ const box=$('#hbody'); if(!box) return;
     <div class="minis">${mr('veículos seus',S.v.size,V.length,'garagem')}${mr('versões únicas',nu,U.length,'u')}${mr('armas únicas',S.w.size,nwt,'w')}${mr('do 100% do jogo',cemPct(),100,'cem')}</div>
     <div class="row">${CAP<6?`<button class="own-btn" data-h="cap">${CAP===5?'Terminei a história':'Avancei de capítulo'}</button>`:''}<button class="ghost" data-h="capinfo">${CAP>5?'O que fazer agora':`O que o Cap. ${CAP} libera`}</button></div></div>`;
   if(!pend.length) h+=pkC;
-  h+=`<div class="hc">${rec.length?`<h2>${ic('history')}Vistos por último</h2><div class="recs">${rec.map(r=>`<button data-hrec="${r.t}:${esc(r.k)}">${r.img?`<img src="${r.img}" alt="" loading="lazy">`:'<img alt="">'}<span>${esc(r.n)}</span></button>`).join('')}</div>`:''}
-    <div class="row"><button class="ghost" data-h="garagem">${ic('garage')}Meus carros (${S.v.size})</button><button class="ghost" data-h="quero">${ic('star')}Quero (${S.i.size})</button></div></div>`;
+  const nq=[...S.i].filter(k=>k[0]==='v').length;
+  if(rec.length||nq) h+=`<div class="hc">${rec.length?`<h2>${ic('history')}Vistos por último</h2><div class="recs">${rec.map(r=>`<button data-hrec="${r.t}:${esc(r.k)}">${r.img?`<img src="${r.img}" alt="" loading="lazy">`:'<img alt="">'}<span>${esc(r.n)}</span></button>`).join('')}</div>`:''}
+    <div class="row">${nq?`<button class="ghost" data-h="quero">${ic('star')}Veículos que quero (${nq})</button>`:''}</div></div>`;
   const bkWarn=hasData()&&(age<0||age>=7);
   if(bkWarn||!hasAny()) h+=`<div class="hc${bkWarn?' warn':''}"><h2>${ic('save')}Backup</h2><p>${age<0?'Você ainda não salvou nenhum backup.':age===0?'Último backup: hoje.':`Último backup: há ${age} ${age===1?'dia':'dias'}.`}${bkWarn?' Seu progresso fica só neste aparelho: se o navegador limpar os dados, ele some.':''}</p><div class="row"><button class="${bkWarn?'own-btn':'ghost'}" data-h="bk">Salvar backup agora</button><label class="ghost">Importar<input type="file" accept="application/json" hidden data-h="imp"></label></div></div>`;
-  if(OFF||!offT) h+=`<div class="hc"><h2>${ic('cloud')}Usar sem internet</h2>${OFF?`<p id="offtxt">Baixando… ${OFF.n} de ${OFF.t}</p><div class="prog2"><i id="offbar" style="width:${100*OFF.n/OFF.t}%"></i></div><p class="sync">Pode continuar usando o app. Melhor no Wi-Fi.</p>`:`<p>${offT?'Tudo baixado em '+new Date(offT).toLocaleDateString('pt-BR')+'.':'Baixa todas as fotos e o mapa inteiro (uns 37 MB) para o app funcionar sem internet.'}</p><div class="row"><button class="ghost" data-h="off">${offT?'Baixar de novo':'Baixar tudo'}</button></div>`}</div>`;
+  if(OFF||!offT) h+=`<div class="hc"><h2>${ic('cloud')}Usar sem internet</h2>${OFF?`<p id="offtxt">Baixando… ${OFF.n} de ${OFF.t}</p><div class="prog2"><i id="offbar" style="width:${100*OFF.n/OFF.t}%"></i></div><p class="sync">Pode continuar usando o app. Melhor no Wi-Fi.</p>`:`<p>Baixa todas as fotos e o mapa inteiro (uns 37 MB) para o app funcionar sem internet.</p><div class="row"><button class="ghost" data-h="off">Baixar tudo</button></div>`}</div>`;
   box.innerHTML=h; }
 $('#hbody').addEventListener('click',e=>{ const r=e.target.closest('[data-hrec]'); if(r){ const [t,...k]=r.dataset.hrec.split(':'); if(t==='v') vitOpen(+k.join(':')); else uOpen(k.join(':')); return; }
   const b=e.target.closest('[data-h]'); if(!b) return; const a=b.dataset.h;
@@ -1922,12 +1904,11 @@ $('#hbody').addEventListener('change',e=>{ if(e.target.dataset.h==='imp'){ const
 function goChip(t,f){ goTab(t,{f}); }
 R.h=()=>{ renderH(); };
 
-R.p=renderP;
 
 /* ---- mapa: próximo que falta ---- */
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-mnext]'); if(!b) return; const cur=MITEMS.find(x=>x.ref===b.dataset.mnext); if(!cur) return;
   let best=null,bd=1/0; MITEMS.forEach(m=>{ if(m.ref===cur.ref||m.got||m.sp||!'uw'.includes(m.t)||!(ML.quero?m.q:ML[m.t])||(TP.mtipo&&m.tp!==TP.mtipo)) return; const d=Math.hypot(m.x-cur.x,m.y-cur.y); if(d<bd){bd=d;best=m;} });
-  if(best) mFocus(best.ref); else toast('Não falta mais nada nas camadas ligadas.'); });
+  if(best) mFocus(best.ref,true); else toast('Não falta mais nada nas camadas ligadas.'); });
 
 /* ---- navegação de baixo + Mais ---- */
 function navSync(t){ $$('#bnav button').forEach(b=>{ const on=b.dataset.t===t||(b.dataset.t==='mais'&&!'hvmp'.includes(t)); on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'); }); }
@@ -1936,7 +1917,7 @@ $('#maisclose').addEventListener('click',()=>$('#maisdlg').close());
 $('#maisdlg').addEventListener('click',e=>{ if(e.target===$('#maisdlg')){ $('#maisdlg').close(); return; } const g=e.target.closest('[data-go]'); if(!g) return; const [t,f]=g.dataset.go.split(':'); $('#maisdlg').close();
   if(f) goChip(t,f); else { setTab(t); scrollTo({top:0}); } });
 $('#mbk').addEventListener('click',()=>{ $('#maisdlg').close(); bkSave(); });
-$('#moff').addEventListener('click',()=>{ $('#maisdlg').close(); goTab('h'); offRun(); });
+$('#moff').addEventListener('click',()=>{ $('#maisdlg').close(); setTimeout(()=>{ goTab('h'); offRun(); },60); });
 $('#mreplay').addEventListener('click',()=>{ $('#maisdlg').close(); showIntro(); });
 let WL=null; async function telaAcesa(){ const on=()=>!!document.documentElement.dataset.dim; if(!on()){ if(WL){ WL.release().catch(()=>{}); WL=null; } return; } if(WL||document.hidden||!navigator.wakeLock) return;
   try{ const w=await navigator.wakeLock.request('screen'); if(!on()||WL){ w.release().catch(()=>{}); return; } WL=w; w.addEventListener('release',()=>{ if(WL===w) WL=null; }); }catch(e){} }
@@ -1993,8 +1974,7 @@ $('#dimtop').addEventListener('click',()=>dimSet(!document.documentElement.datas
 /* ---- abrir na tela certa (atalhos do ícone) ---- */
 function bootTab(){ const q=new URLSearchParams(location.search); let t=q.get('tab')||'h'; if(!R[t]) t='h'; if(q.toString()) history.replaceState(null,'',location.pathname); setTab(t);
   if(q.get('pk')&&pkItems().length){ setTab('h'); setTimeout(()=>{ pkDraw(); $('#pkdlg').showModal(); },300); }
-  if(q.get('q')) setTimeout(()=>$('#gq').focus(),300);
-  const age=bkAge(); if(hasData()&&(age<0||age>=7)){ const w=LSG(PK('leonida-bkw'),0); if(Date.now()-w>DAY){ LSS(PK('leonida-bkw'),Date.now()); setTimeout(()=>toast(age<0?'Dica: salve um backup do seu progresso na tela Agora':'Faz '+age+' dias do último backup. Salve na tela Agora.'),2500); } } }
+  if(q.get('q')) setTimeout(()=>$('#gq').focus(),300); }
 /* modo visitante: perfil novo começa zerado; abrir com ?dono num aparelho novo carrega a coleção inicial do dono e os presentes do seed */
 const DONO=!PRF&&new URLSearchParams(location.search).has('dono');
 const loadData=(n=0)=>fetch('data.json',{cache:n?'reload':'default'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ if(n<2) return new Promise(ok=>setTimeout(ok,800*(n+1))).then(()=>loadData(n+1)); throw e; });
