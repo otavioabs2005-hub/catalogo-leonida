@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<meta name="versao" content="41">
+<meta name="versao" content="42">
 <style>
 /* Layout: pátio de leilão noturno — abas no topo, fichas com foto grande do jogo e do real lado a lado */
 :root{
@@ -443,7 +443,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 .ring b{position:relative;z-index:1;font:700 22px var(--f-display)}
 .hrow{display:flex;gap:14px;align-items:center}
 
-.hl{list-style:none;margin:6px 0 0;padding:0}.hl li{padding:6px 0;border-top:1px solid var(--line);font-size:13.5px}.hl li:first-child{border-top:0}
+.hl{list-style:none;margin:6px 0 0;padding:0}.hl li{padding:6px 0;border-top:1px solid var(--line);font-size:13.5px}.hl li:first-child{border-top:0}.hl li:has(button){padding:0}.hl button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.hl .ico{flex:none;width:16px;height:16px}
 .recs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}
 .recs button{flex:none;width:132px;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;cursor:pointer;color:var(--ink);font:inherit;text-align:left}
 .recs img{display:block;width:100%;height:78px;object-fit:cover;background:#0c0616}
@@ -814,6 +814,7 @@ body:not([data-tab="h"]) #rodape{display:none}
         <button class="chip" data-f="unicas" aria-pressed="false">Com versão única</button>
         <button class="chip" data-f="tenho" aria-pressed="false">Únicas que tenho</button>
         <button class="chip" data-f="faltam" aria-pressed="false">Únicas que faltam</button>
+        <button class="chip" data-f="perdivel" aria-pressed="false">Perdíveis</button>
         <span class="count" id="wcount"></span>
       </div>
     </div>
@@ -1212,7 +1213,7 @@ function wcard(w){
 }
 function renderW(){
   const q=norm($('#wq').value.trim()), c=$('#wcat').value, fl=F.w;
-  const L=W.filter(w=>{ if(c&&w.cat!==c) return false; if(fl==='unicas'&&!w.unicas.length) return false; if(fl==='tenho'&&!w.unicas.some((x,i)=>S.w.has(w.k+':'+i))) return false; if(fl==='faltam'&&!w.unicas.some((x,i)=>!S.w.has(w.k+':'+i))) return false;
+  const L=W.filter(w=>{ if(c&&w.cat!==c) return false; if(fl==='unicas'&&!w.unicas.length) return false; if(fl==='perdivel'&&!w.unicas.some(x=>x.perdivel)) return false; if(fl==='tenho'&&!w.unicas.some((x,i)=>S.w.has(w.k+':'+i))) return false; if(fl==='faltam'&&!w.unicas.some((x,i)=>!S.w.has(w.k+':'+i))) return false;
     if(q){ const h=norm(w.nome+' '+(w.orig||'')+' '+w.cat+' '+(w.real||'')+' '+w.unicas.map((x,i)=>x.n+(spW(x,w.k+':'+i)?'':' '+x.t)).join(' ')); if(!q.split(/\s+/).every(t=>h.includes(t))) return false;} return true;});
   L.sort((x,y)=>(y.unicas.length>0)-(x.unicas.length>0)||(x.cat==='Corpo a corpo')-(y.cat==='Corpo a corpo')||(!!y.img)-(!!x.img));
   $('#wcount').textContent=`${L.length} de ${W.length}`;
@@ -1446,6 +1447,7 @@ const PKL=[
  {k:'c3-yhotel',cap:3,n:'Pegar os carros caros da porta do Y Hotel',d:'Alguns valem mais de $10.000. Há relatos de que não dá mais depois do capítulo.'},
  {k:'save-slot',cap:3,n:'Salvar em outro slot antes do assalto final',d:'Salve na sala de planejamento do Raul. O assalto final não tem replay.',dica:1},
  {k:'heist-dica',cap:3,n:'No assalto: 4 passos para a fuga limpa',d:'1) Ameace o Lex, segurança do cofre, e só o nocauteie depois do "Alarme desativado".\n2) Com o Jason, desligue o terminal reserva no alto do telhado antes do alarme.\n3) No cofre, guie o cabo sem encostar nas paredes: o som metálico no gancho confirma. Sem ele, recarregue o checkpoint.\n4) Pegue os 10 pacotes do meio antes das notas soltas.\nIsso garante a fuga limpa e o pagamento maior.',dica:1},
+ {k:'c4-furia',cap:4,n:'Dragon Gate Furia, na porta do Y Hotel',d:'Só aparece neste capítulo, de manhã, em dia incerto.',u:'dragon-gate-furia'},
  {k:'c4-felipe',cap:4,n:'Bad Driver!',d:'Depois de Party Hard e antes de Power Play. Só aparece se o assalto não foi perfeito. Poupar o Felipe rende um Impaler ’80; matar rende $20.000.'},
  {k:'c4-shayna',cap:4,n:'Buscar a Shayna',d:'Com a Lucia, dirija perto de Hamlet depois de Lawyer Up. A ampulheta expira.'},
  {k:'c4-dwnply',cap:4,n:'Headliners: pegar a K17 do DWNPLY',d:'Diga que quer ficar e procure no depósito atrás da cabine do DJ.',w:'wklose-k17:5'},
@@ -1455,12 +1457,13 @@ const PKL=[
  {k:'c5-save',cap:5,n:'Salvar em outro slot antes de escolher "Prosseguir" no escritório do Abe',d:'É o começo do final.',dica:1},
  {k:'c5-final',cap:5,n:'Conferir Family Savings, relação e Perfil Criminal',d:'Os três influenciam o final. A meta do Family Savings é $2 milhões, mas deixe $150.000 fora dele para pagar o Abe pelo BuckMe.',dica:1}
 ];
+/* as dicas (salvar, passos do assalto) ficam na lista, mas não contam como perdível */
+const pkConta=()=>{ const L=pkItems(), P=L.filter(x=>!x.dica); return P.length?P:L; };
 const pkDone=x=>(x.u?S.u.has(x.u):x.w?S.w.has(x.w):false)||S.pk.has(x.k);
 function pkItems(){ return PKL.filter(x=>CAP&&x.cap===CAP); }
-function renderPk(){ const L=pkItems(), b=$('#pkbar'); if(!L.length||TAB==='h'){ b.hidden=true; return; }
+function renderPk(){ if($('#pkdlg').open) pkDraw(); const L=pkConta(), b=$('#pkbar'); if(!L.length||TAB==='h'){ b.hidden=true; return; }
   const n=L.filter(pkDone).length; b.hidden=false; b.classList.toggle('ok',n===L.length);
-  b.innerHTML=`<span class="pki">${ic(n===L.length?'ok':'alert')}</span><span class="pkm"><span class="lng">${n===L.length?'Tudo pronto para fechar o Cap. '+CAP:'Perdíveis antes do fim do Cap. '+CAP+': '+n+' de '+L.length+' feitos'}</span><span class="sht">${n===L.length?'Cap. '+CAP+' garantido':n+'/'+L.length+'<span class="pkw"> perdíveis</span>'}</span><small>${n===L.length?'Pode seguir com a história.':'Toque para ver o que falta.'}</small></span>${ic('chev')}`;
-  if($('#pkdlg').open) pkDraw(); }
+  b.innerHTML=`<span class="pki">${ic(n===L.length?'ok':'alert')}</span><span class="pkm"><span class="lng">${n===L.length?'Tudo pronto para fechar o Cap. '+CAP:'Perdíveis antes do fim do Cap. '+CAP+': '+n+' de '+L.length+' feitos'}</span><span class="sht">${n===L.length?'Cap. '+CAP+' garantido':n+'/'+L.length+'<span class="pkw"> perdíveis</span>'}</span><small>${n===L.length?'Pode seguir com a história.':'Toque para ver o que falta.'}</small></span>${ic('chev')}`; }
 function pkDraw(){ const L=pkItems();
   $('#pkbody').innerHTML=`<h3 class="nome" style="font-size:22px;margin:0 0 4px">Antes do fim do Cap. ${CAP}</h3><p class="sync" style="margin:0">${CAPS[CAP]&&CAPS[CAP].fim?`O ponto sem volta é <b>${esc(CAPS[CAP].fim)}</b>. `:''}${CAP===3?'Só a corrida do Yago pode mexer com a platina, e os guias divergem. O resto é extra.':'Nada desta lista trava a platina nem o 100%.'}</p>
   <ul class="pkl">${L.map(x=>{ const d=pkDone(x); return `<li data-pkk="${esc(x.k)}" class="${d?'done':''}${x.dica?' dica':''}"><input type="checkbox" data-pk="${esc(x.k)}" ${d?'checked':''} aria-label="${esc(x.n)}"><span><b>${esc(x.n)}</b><small>${esc(x.d)}</small>${x.u||x.w?`<button class="linkbtn" data-uopen="${esc(x.u||'w:'+x.w)}">Ver a ficha</button>`:''}</span></li>`; }).join('')}</ul>`; }
@@ -1522,7 +1525,7 @@ function keepLocal(){ GIDX=null; if(window.logDiff) logDiff(); const t=JSON.stri
 /* o app pode estar aberto em duas janelas: pega o que a outra gravou em vez de escrever por cima */
 function sincS(){ if(!V.length||CHEIO||MYT) return; let t=null; try{ t=localStorage.getItem(PK('leonida-s2')); }catch(e){} if(!t||t===LASTS) return;
   try{ lerS(JSON.parse(t)); }catch(e){ return; } LASTS=t; LOG=logLer(); logInit(); GIDX=null; render(); if($('#vit').open) vitShow(); if($('#pkdlg').open) pkDraw(); }
-addEventListener('storage',e=>{ if(e.key===PK('leonida-s2')) sincS(); if(e.key===PK('leonida-cap')&&V.length){ CAP=CAP0; CAPD=CAPD0; capLoad(); GIDX=null; render(); } });
+addEventListener('storage',e=>{ if(e.key===PK('leonida-s2')) sincS(); if(e.key===PK('leonida-prints')) loadLocalPrints(); if(e.key===PK('leonida-cap')&&V.length){ CAP=CAP0; CAPD=CAPD0; capLoad(); GIDX=null; render(); } });
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) sincS(); });
 const queue={};
 function save(k,data){ keepLocal(); if(k==='pr'){ try{localStorage.setItem(PK('leonida-prints'),JSON.stringify(Object.fromEntries(Object.entries(PR).map(([a,L])=>[a,L.map(p=>({id:p.id}))]))))}catch(e){} } const ref=REF[k]; if(!ref) return; queue[k]=(queue[k]||Promise.resolve()).then(()=>ref.set(data)).catch(()=>{$('#sync').textContent='Não consegui salvar online; ficou salvo neste navegador.'}); }
@@ -1534,7 +1537,7 @@ document.addEventListener('click',e=>{
   const o=e.target.closest('[data-own]'); if(o){ const k=o.dataset.own, id=k==='v'?Number(o.dataset.id):o.dataset.id; S[k].has(id)?S[k].delete(id):S[k].add(id); saveSet(k); render(); return; }
   const gv=e.target.closest('[data-goto-v]'); if(gv){ const d=V.find(x=>x.id===Number(gv.dataset.gotoV)); goTab('v',{q:d?d.nome:''}); return; }
   const gu=e.target.closest('[data-goto-u]'); if(gu){ const d=V.find(x=>x.id===Number(gu.dataset.gotoU)); goTab('u',{q:d?d.nome:''}); return; }
-  const rv=e.target.closest('[data-reveal].spoil'); if(rv){ e.preventDefault(); const box=rv.closest('.un')||rv.closest('.mcd')||rv.closest('.card')||rv.parentNode; const rk=rv.closest('[data-rk]'); if(rk){ REV.add(rk.dataset.rk); GIDX=null; if(TAB==='m'){ MITEMS=mItems(); mDrawPts(); } } box.querySelectorAll('.spoil').forEach(x=>x.classList.remove('spoil')); return; }
+  const rv=e.target.closest('[data-reveal].spoil'); if(rv){ e.preventDefault(); const box=rv.closest('.un')||rv.closest('.mcd')||rv.closest('.card')||rv.parentNode; const rk=rv.closest('[data-rk]'); if(rk){ REV.add(rk.dataset.rk); GIDX=null; if(TAB==='m'){ MITEMS=mItems(); mDrawPts(); } if(TAB==='u'&&$('#udlg').open) renderU(); } box.querySelectorAll('.spoil').forEach(x=>x.classList.remove('spoil')); return; }
   const fl=e.target.closest('[data-flip]'); if(fl){ fl.classList.toggle('on'); return; }
   const cp=e.target.closest('[data-cmp]'); if(cp){ cmpAdd(Number(cp.dataset.cmp)); return; }
   const vb=e.target.closest('[data-vit]'); if(vb){ vitOpen(Number(vb.dataset.vit)); return; }
@@ -1548,9 +1551,9 @@ function drawPrints(){ const L=PR[PKEY]||[]; $('#pgal').innerHTML=L.length?L.map
 $('#pclose').addEventListener('click',()=>$('#pdlg').close());
 $('#pgal').addEventListener('click',e=>{ const b=e.target.closest('[data-pdel]'); if(!b) return; const L=PR[PKEY]||[]; const [x]=L.splice(Number(b.dataset.pdel),1); if(x&&x.id&&ASSETS===LOCALASSETS) idb('readwrite',st=>st.delete(x.id)).catch(()=>{}); if(!L.length) delete PR[PKEY]; save('pr',{map:PR}); drawPrints(); render(); if($('#vit').open) vitShow(); });
 $('#pfile').addEventListener('change',async e=>{
-  const files=[...e.target.files]; e.target.value=''; if(!ASSETS||!files.length) return; let falhou='';
+  const files=[...e.target.files], key=PKEY; e.target.value=''; if(!ASSETS||!files.length) return; let falhou='';
   for(const f of files){ if(!/^image\//.test(f.type)){ falhou=f.name; continue; } $('#pmsg').textContent=`Guardando ${f.name}…`;
-    try{ const a=await ASSETS.upload(f); (PR[PKEY]=PR[PKEY]||[]).push({id:a.id,url:a.url}); }catch(err){ falhou=f.name; } }
+    try{ const a=await ASSETS.upload(f); (PR[key]=PR[key]||[]).push({id:a.id,url:a.url}); }catch(err){ falhou=f.name; } }
   $('#pmsg').textContent=falhou?'Não consegui guardar: '+falhou:'Pronto.'; save('pr',{map:PR}); drawPrints(); render(); if($('#vit').open) vitShow();
 });
 
@@ -1630,7 +1633,7 @@ $('#bimp').addEventListener('change',async e=>{ const f=e.target.files[0]; e.tar
   const me=prfName(prfCur());
   if(d.perfil&&d.perfil!==me&&hasAny()){ if(!confirm(`Este backup é do perfil "${d.perfil}" e vai substituir as marcações de "${me}". Continuar?\n\nPara guardar como outro perfil, use Perfis > Criar perfil a partir de um backup.`)) return; }
   else if(hasAny()&&!confirm(`Importar este backup${d.em?' de '+new Date(d.em).toLocaleDateString('pt-BR'):''}? Ele substitui tudo o que está marcado agora em "${me}".`)) return;
-  if(capOk(d.cap)){ LSS(PK('leonida-cap'),d.cap); CAP=CAP0; capLoad(); }
+  if(capOk(d.cap)){ LSS(PK('leonida-cap'),d.cap); CAP=CAP0; CAPD=CAPD0; capLoad(); }
   for(const k in S) S[k]=new Set(d[k]||[]); MY=d.my||{}; VAL=d.val||{}; if(Array.isArray(d.fav)){ OFAV=new Set(d.fav); LSS(PK('leonida-fav'),d.fav); }
   if(Array.isArray(d.log)){ LOG=logOk(d.log); logStore(); } logInit(); keepLocal();
   let fotos=true; if(d.fotos){ try{ await prRestore(d,PRF); await loadLocalPrints(); }catch(err){ fotos=false; } }
@@ -1730,9 +1733,9 @@ function capSet(n,d){ CAP=n; GIDX=null; CAPD=d||new Date().toLocaleDateString('p
 function capInfo(n){ const c=CAPS[n], pk=PKL.filter(x=>x.cap===n);
   let h=`<h3>${n>5?'Depois da história':'Capítulo '+n}</h3>`;
   if(c&&c.lib) h+=`<p><b>O que libera</b></p><ul>${c.lib.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
-  if(pk.length) h+=`${c&&c.fim?`<p>Ponto sem volta: <b>${esc(c.fim)}</b>.</p>`:''}<button class="ghost" data-cap="pk">Ver os perdíveis (${pk.length})</button>`;
+  if(pk.length) h+=`${c&&c.fim?`<p>Ponto sem volta: <b>${esc(c.fim)}</b>.</p>`:''}<button class="ghost" data-cap="pk">Ver os perdíveis (${pk.filter(x=>!x.dica).length||pk.length})</button>`;
   return h; }
-function capOpen(step){ const b=$('#capbody'); const pend=pkItems().filter(x=>!pkDone(x));
+function capOpen(step){ const b=$('#capbody'); const pend=pkConta().filter(x=>!pkDone(x));
   if(step==='ask'&&pend.length){ b.innerHTML=`<h3>Antes de avançar</h3><p>${pend.length===1?'Ainda falta <b>1</b> perdível':`Ainda faltam <b>${pend.length}</b> perdíveis`} do Cap. ${CAP}. O que ficar para trás pode sumir para sempre depois do fim do capítulo:</p><ul>${pend.map(x=>`<li>${esc(x.n)}</li>`).join('')}</ul><div class="capstep" style="margin-top:12px"><button class="own-btn" data-cap="go">Já passei do Cap. ${CAP}</button><button class="ghost" data-cap="pk">Ver os perdíveis</button></div>`; }
   else if(step==='ask'||step==='go'){ const old=CAP, oldd=CAPD; capSet(CAP+1); setTimeout(()=>burst(innerWidth/2,innerHeight/3,40),0); b.innerHTML=`<p class="sync">${CAP>5?'História concluída. Parabéns!':`Capítulo atualizado: ${old} → ${CAP}.`}</p>`+capInfo(CAP)+`<div class="capstep" style="margin-top:12px"><button class="ghost" data-cap="undo" data-old="${old}" data-oldd="${esc(oldd)}">Desfazer</button></div>`; }
   else b.innerHTML=capInfo(CAP);
@@ -1815,12 +1818,12 @@ $('#prfdlg').addEventListener('click',async e=>{ if(e.target===$('#prfdlg')){ $(
 $('#prfdlg').addEventListener('submit',e=>{ e.preventDefault(); const f=e.target;
   if(f.id==='prfnew'){ const n=$('#prfnome').value.trim(); if(!n){ $('#prfnome').focus(); return; } prfUse(prfAdd(n)); return; }
   if(f.dataset.prenf!=null){ const id=f.dataset.prenf, n=$('#prfren').value.trim().slice(0,20); const L=prfList(); const p=L.find(x=>x.id===id); if(p&&n){ p.n=n; prfSave(L); } PREN=null; prfRender(); prfHead(); } });
-$('#prfdlg').addEventListener('change',async e=>{ if(e.target.id!=='prfimp') return; const f=e.target.files[0]; e.target.value=''; if(!f) return;
+$('#prfdlg').addEventListener('change',async e=>{ if(e.target.id!=='prfimp') return; const f=e.target.files[0]; e.target.value=''; if(!f) return; let id=null;
   try{ const d=JSON.parse(await f.text()); if(!bkOk(d)) throw 0;
-    const id=prfAdd(d.perfil||f.name.replace(/^gta6guide-backup-|\.json$/g,'')||'Perfil importado'), P=k=>PKO(id,k);
+    id=prfAdd(d.perfil||f.name.replace(/^gta6guide-backup-|\.json$/g,'')||'Perfil importado'); const P=k=>PKO(id,k);
     localStorage.setItem(P('s2'),JSON.stringify({v:d.v||[],u:d.u||[],w:d.w||[],t:d.t||[],i:d.i||[],pk:d.pk||[],c:d.c||[],my:d.my||{},val:d.val||{}}));
     if(Array.isArray(d.log)) LSS(P('log'),logOk(d.log)); if(capOk(d.cap)) LSS(P('cap'),d.cap); if(Array.isArray(d.fav)) LSS(P('fav'),d.fav); LSS(P('visit'),1); if(d.fotos) try{ await prRestore(d,id); }catch(e){ alert('As marcações entraram no perfil, mas não consegui guardar as fotos neste aparelho.'); }
-    prfUse(id); }catch(err){ toast('Esse arquivo não parece um backup do app.'); } });
+    prfUse(id); }catch(err){ if(id){ await prfDel(id); prfRender(); toast('Sem espaço no aparelho para criar o perfil.'); } else toast('Esse arquivo não parece um backup do app.'); } });
 prfHead();
 
 /* ---- offline ---- */
@@ -1832,7 +1835,8 @@ async function offRun(){ if(OFF) return; if(!navigator.serviceWorker||!navigator
   const L=offList(); OFF={n:0,t:L.length,err:0}; renderH(); let i=0;
   const worker=async()=>{ while(i<L.length){ const u=L[i++]; try{ const r=await fetch(u); if(!r.ok) OFF.err++; }catch(e){ OFF.err++; } OFF.n++; if(OFF.n%20===0||OFF.n===OFF.t) offDraw(); } };
   await Promise.all(Array.from({length:6},worker));
-  const err=OFF.err; OFF=null; if(!err) LSS('leonida-off',Date.now()); toast(err?`Baixado, mas ${err} arquivos falharam. Tente de novo.`:'Tudo baixado para usar sem internet'); renderH(); }
+  await new Promise(ok=>setTimeout(ok,1000)); let falta=0; for(const u of L) if(!await caches.match(new URL(u,location).href)) falta++; // sem espaço, o navegador não guarda e não avisa
+  const err=Math.max(OFF.err,falta); OFF=null; if(!err) LSS('leonida-off',Date.now()); toast(err?`${err} arquivos não foram guardados. Veja se há espaço no aparelho e tente de novo.`:'Tudo baixado para usar sem internet'); renderH(); }
 function offDraw(){ const b=$('#offbar'), t=$('#offtxt'); if(!b||!OFF) return; b.style.width=(100*OFF.n/OFF.t)+'%'; t.textContent=`Baixando… ${OFF.n} de ${OFF.t}`; }
 
 /* ---- busca única ---- */
@@ -1887,13 +1891,14 @@ $('#gres').addEventListener('click',e=>{ const g=e.target.closest('[data-gall]')
 function renderH(){ const box=$('#hbody'); if(!box) return;
   const ft=TROF.filter(t=>S.t.has(t.k)).length, pt=TROF.length?Math.round(100*ft/TROF.length):0;
   const nu=U.filter(u=>S.u.has(u.k)).length, nwt=W.reduce((n,w)=>n+w.unicas.length,0);
-  const pk=pkItems(), pend=pk.filter(x=>!pkDone(x));
+  const pk=pkConta(), pend=pk.filter(x=>!pkDone(x));
   const hoje=LOG.filter(l=>dayKey(l[0])===dayKey(Date.now())).length;
   const age=bkAge(), offT=LSG('leonida-off',0);
   const rec=REC.map(([t,k])=>{ if(t==='v'){ const d=V.find(x=>x.id===k); return d&&{t,k,n:fullName(d),img:imgK(d.gImg)}; } const u=UBY[k]; return u&&!spU(u)&&{t,k,n:u.n,img:imgK(u.img)}; }).filter(Boolean).slice(0,10);
   const mr=(l,n,t,go)=>{ const p=t?Math.round(100*n/t):0; return `<button class="mr" data-h="${go}"><div class="ring${n?'':' z'}" style="--p:${p}"><b>${p}%</b></div><span><b>${n}<small style="font-size:13px;color:var(--muted)">/${t}</small></b>${esc(l)}</span></button>`; };
   let h='';
-  const pkC=pk.length?`<div class="hc ${pend.length?'warn':'ok'}"><h2>${pend.length?ic('alert')+'Perdíveis do Cap. '+CAP:ic('ok')+'Cap. '+CAP+' garantido'}</h2>${pend.length?`<p>${pend.length===1?'Falta':'Faltam'} <b>${pend.length} de ${pk.length}</b>. Faça antes do fim do capítulo:</p><ul class="hl">${pend.slice(0,3).map(x=>`<li>${esc(x.n)}</li>`).join('')}${pend.length>3?`<li class="sync">e mais ${pend.length-3}</li>`:''}</ul>`:'<p>Todos os perdíveis deste capítulo estão feitos.</p>'}<div class="row"><button class="${pend.length?'own-btn':'ghost'}" data-h="pk">Abrir a lista ${ic('chev')}</button></div></div>`:'';
+  if(!isDono()&&!LSG(PK('leonida-cap'),null)) h+=`<div class="hc"><h2>Em que capítulo você está?</h2><p>O app esconde o que vem depois.</p><div class="row">${[1,2,3,4,5].map(n=>`<button class="ghost" data-capq="${n}">Cap. ${n}</button>`).join('')}<button class="ghost" data-capq="6">Já terminei</button></div></div>`;
+  const pkC=pk.length?`<div class="hc ${pend.length?'warn':'ok'}"><h2>${pend.length?ic('alert')+'Perdíveis do Cap. '+CAP:ic('ok')+'Cap. '+CAP+' garantido'}</h2>${pend.length?`<p>${pend.length===1?'Falta':'Faltam'} <b>${pend.length} de ${pk.length}</b>. Faça antes do fim do capítulo:</p><ul class="hl">${pend.slice(0,3).map(x=>`<li><button data-pkgo="${esc(x.k)}">${esc(x.n)}${ic('chev')}</button></li>`).join('')}${pend.length>3?`<li class="sync">e mais ${pend.length-3}</li>`:''}</ul>`:'<p>Todos os perdíveis deste capítulo estão feitos.</p>'}<div class="row"><button class="${pend.length?'own-btn':'ghost'}" data-h="pk">Abrir a lista ${ic('chev')}</button></div></div>`:'';
   if(pend.length) h+=pkC;
   h+=`<div class="hc hero"><div class="hrow"><div class="ring${ft?'':' z'}" style="--p:${pt}"><b>${pt}%</b></div><div><h2>${ic('trophy')}Rumo à platina</h2><p><b>${ft} de ${TROF.length}</b> troféus${hoje?` · <b>${hoje}</b> ${hoje===1?'marcado':'marcados'} hoje`:''}</p><p class="sync" style="margin:0">${CAP>5?'História concluída':'Capítulo '+(CAP||'?')}${CAPD?' · atualizado em '+esc(CAPD):''}</p></div></div>
     <div class="minis">${mr('veículos seus',S.v.size,V.length,'garagem')}${mr('versões únicas',nu,U.length,'u')}${mr('armas únicas',S.w.size,nwt,'w')}${mr('do 100% do jogo',cemPct(),100,'cem')}</div>
@@ -1907,6 +1912,8 @@ function renderH(){ const box=$('#hbody'); if(!box) return;
   if(OFF||!offT) h+=`<div class="hc"><h2>${ic('cloud')}Usar sem internet</h2>${OFF?`<p id="offtxt">Baixando… ${OFF.n} de ${OFF.t}</p><div class="prog2"><i id="offbar" style="width:${100*OFF.n/OFF.t}%"></i></div><p class="sync">Pode continuar usando o app. Melhor no Wi-Fi.</p>`:`<p>Baixa todas as fotos e o mapa inteiro (uns 37 MB) para o app funcionar sem internet.</p><div class="row"><button class="ghost" data-h="off">Baixar tudo</button></div>`}</div>`;
   box.innerHTML=h; }
 $('#hbody').addEventListener('click',e=>{ const r=e.target.closest('[data-hrec]'); if(r){ const [t,...k]=r.dataset.hrec.split(':'); if(t==='v') vitOpen(+k.join(':')); else uOpen(k.join(':')); return; }
+  const g=e.target.closest('[data-pkgo]'); if(g){ pkOpen(g.dataset.pkgo); return; }
+  const cq=e.target.closest('[data-capq]'); if(cq){ capSet(+cq.dataset.capq); return; }
   const b=e.target.closest('[data-h]'); if(!b) return; const a=b.dataset.h;
   if(a==='cap') capOpen('ask'); else if(a==='capinfo') capOpen('info'); else if(a==='pk'){ pkDraw(); $('#pkdlg').showModal(); }
   else if(a==='bk') bkSave(); else if(a==='off') offRun();
@@ -1991,7 +1998,7 @@ function bootTab(){ const q=new URLSearchParams(location.search); let t=q.get('t
 const DONO=!PRF&&new URLSearchParams(location.search).has('dono');
 const loadData=(n=0)=>fetch('data.json',{cache:n?'reload':'default'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ if(n<2) return new Promise(ok=>setTimeout(ok,800*(n+1))).then(()=>loadData(n+1)); throw e; });
 loadData().then(D=>{
-  V=D.v; U=D.u; W=D.w; IDX=D.idx; E=D.enc||[]; RADIO=D.radio||[]; TROF=D.trof||[]; CEM=D.cem||[]; DICAS=D.dicas||[]; DES=D.des||[]; introSub(`${(D.v||[]).length} veículos · ${(D.u||[]).length} versões únicas · ${(D.w||[]).reduce((n,w)=>n+w.unicas.length,0)} armas únicas · ${(D.radio||[]).reduce((n,r)=>n+r.s.length,0)} músicas`); const dono0=!PRF&&!DONO&&!LSG(PK('leonida-visit'),0)&&!!localStorage.getItem(PK('leonida-s2')); CAP=PRF?1:dono0||DONO?(D.cap||0):1; CAPD=dono0||DONO?(D.capData||''):''; capLoad(); POI=D.poi||[]; POIN=D.poiNames||{}; BG=D.bg||[]; BGG=D.bgG||55; window.LPD=D.lp||null; makeMapBg(); loadMyMap(); U.forEach(u=>UBY[u.k]=u); nameSfx();
+  V=D.v; U=D.u; W=D.w; IDX=D.idx; E=D.enc||[]; RADIO=D.radio||[]; TROF=D.trof||[]; CEM=D.cem||[]; DICAS=D.dicas||[]; DES=D.des||[]; introSub(`${(D.v||[]).length} veículos · ${(D.u||[]).length} versões únicas · ${(D.w||[]).reduce((n,w)=>n+w.unicas.length,0)} armas únicas · ${(D.radio||[]).reduce((n,r)=>n+r.s.length,0)} músicas`); const dono0=!PRF&&!DONO&&!LSG(PK('leonida-visit'),0)&&!!LSG(PK('leonida-s2'),null); CAP=PRF?1:dono0||DONO?(D.cap||0):1; CAPD=dono0||DONO?(D.capData||''):''; capLoad(); POI=D.poi||[]; POIN=D.poiNames||{}; BG=D.bg||[]; BGG=D.bgG||55; window.LPD=D.lp||null; makeMapBg(); loadMyMap(); U.forEach(u=>UBY[u.k]=u); nameSfx();
   const opt=(sel,L)=>$(sel).insertAdjacentHTML('beforeend',L.map(x=>`<option>${esc(x)}</option>`).join(''));
   opt('#vcls',[...new Set(V.map(d=>d.classe))].sort()); opt('#vfab',[...new Set(V.map(d=>d.fab).filter(Boolean))].sort((a,b)=>a.localeCompare(b)));
   opt('#uarea',[...new Set(U.map(u=>u.area).filter(Boolean))].sort()); opt('#wcat',[...new Set(W.map(w=>w.cat))]);
