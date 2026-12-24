@@ -1,10 +1,10 @@
-const C='leonida-v41', IMG='leonida-img8', FONT='leonida-fontes1';
+const C='leonida-v42', IMG='leonida-img8', FONT='leonida-fontes1';
 const CORE=['./','index.html','data.json','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>{ self.skipWaiting(); e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'}))))); });
 // só apaga caches deste app: outros sites do mesmo endereço github.io dividem o mesmo armazenamento
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('leonida-')&&![C,IMG,FONT].includes(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 let lento=0;
-const cacheFirst=(name,req,key)=>caches.open(name).then(c=>c.match(key).then(r=>r||fetch(req).then(n=>{ if(n.ok) c.put(key,n.clone()); return n; })));
+const cacheFirst=(name,req,key)=>caches.open(name).then(c=>c.match(key).then(r=>r||fetch(req).then(n=>{ if(n.ok) c.put(key,n.clone()).catch(()=>{}); return n; })));
 self.addEventListener('fetch',e=>{ const q=e.request, u=new URL(q.url); if(q.method!=='GET') return;
   if(u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com'){ e.respondWith(cacheFirst(FONT,q,q)); return; }
   if(u.origin!==location.origin) return;
