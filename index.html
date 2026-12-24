@@ -179,10 +179,10 @@ a{color:var(--accent)}
 .pkbar .pki{font-size:22px}.pkbar .pkm{flex:1}.pkbar small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
 .pkbar.ok{border-color:#2bb673;background:transparent}
 #pkdlg,#cmpdlg{max-width:min(620px,calc(100vw - 24px))}#pkdlg .ux,#cmpdlg .ux{display:flex;justify-content:flex-end}
-.pkl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.pkl li{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px}
+.pkl{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.pkl li{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px}
 .pkl li.done{opacity:.6}.pkl li.done b{text-decoration:line-through}.pkl input{width:22px;height:22px;margin-top:2px;accent-color:#2bb673;flex:none}
-.pseg{margin-top:12px;display:flex}.pseg button{flex:1;padding:10px 8px;min-height:44px}.cem li>span{flex:1;min-width:0}.cem .cq{color:var(--muted);font-size:13px;margin-right:6px}.cem .cp{font:700 13px var(--f-mono);color:var(--muted);font-style:normal;flex:none}.cem small a{white-space:nowrap}.ch{font-size:19px;margin:16px 0 0}.dl{margin:0;padding-left:18px;display:grid;gap:8px}
-.pkl small{display:block;color:var(--muted);margin-top:2px}.pkl .dica{border-color:#ffb15c}
+.pseg{margin-top:12px;display:flex}.pseg button{flex:1 1 auto;min-width:0;padding:10px 8px;min-height:44px}.cem li>span{flex:1;min-width:0}.cem .cq{color:var(--muted);font-size:13px;margin-right:6px}.cem .cp{font:700 13px var(--f-mono);color:var(--muted);font-style:normal;flex:none}.cem small a{white-space:nowrap}.cem .b{margin-right:6px}.cem .ctr{white-space:normal}@media (max-width:260px){.pseg button{padding:10px 2px;font-size:12px}}.ctr .ico{width:13px;height:13px;vertical-align:-2px;margin-right:4px}.ch{font-size:19px;margin:16px 0 0}.dl{margin:0;padding-left:18px;display:grid;gap:8px}
+.pkl small{display:block;white-space:pre-line;color:var(--muted);margin-top:2px}.pkl .dica{border-color:#ffb15c}
 .uhead{display:flex;align-items:center;gap:10px;padding-top:10px;font-size:13px;color:var(--muted)}.uhead b{color:var(--ink)}
 .duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:16px}
 .duel .card .pic{aspect-ratio:16/10}
@@ -224,7 +224,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 #vit .cmp th,#vit .cmp td{border-color:#2e1d45}
 #vit .ctl{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));display:flex;gap:6px;z-index:5}
 #vit .ctl #vclose{background:#d41f73;border-color:#d41f73;font-size:15px;padding:9px 14px}
-#vit .stage .lab{top:calc(12px + env(safe-area-inset-top,0px))}
+#vit .stage .lab{top:auto;bottom:12px}#vit .ctl button:disabled{opacity:.6;cursor:default}
 dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 #vit .ctl button,#vit .nav{font:600 14px var(--f-body);background:rgba(10,4,18,.86);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 12px;cursor:pointer}
 #vit .nav{position:absolute;top:50%;transform:translateY(-50%);font-size:22px;padding:10px 14px}
@@ -429,7 +429,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 .gres button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;padding:9px 14px;cursor:pointer;min-height:52px}
 .gres button:hover,.gres button:focus-visible{background:var(--chip)}
 .gres img,.gres .gi{width:56px;height:36px;object-fit:cover;border-radius:6px;background:var(--chip);flex:none;display:grid;place-items:center;font-size:18px}
-.gres span{min-width:0}.gres b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gres small{color:var(--muted)}
+.gres .gall{justify-content:center;color:var(--accent);font-weight:700}.gres span{min-width:0}.gres b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gres small{color:var(--muted)}
 .gres .none{padding:14px;color:var(--muted)}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:14px}
 .hc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
@@ -460,7 +460,7 @@ body:not([data-tab="h"]) #rodape{display:none}
 .capstep{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 /* navegação de baixo (celular) */
 .bnav{display:none}
-@media (max-width:720px){
+@media (max-width:720px),(max-height:500px) and (orientation:landscape){
   .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;
     padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));
     background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
@@ -479,7 +479,7 @@ body:not([data-tab="h"]) #rodape{display:none}
   .stats{gap:14px}
 }
 .sheet{padding:0;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);width:min(560px,calc(100vw - 16px));max-width:none}
-@media (max-width:720px){.sheet{margin:auto auto 0;border-radius:20px 20px 0 0;width:100vw;padding-bottom:env(safe-area-inset-bottom,0px)}}
+@media (max-width:720px),(max-height:500px) and (orientation:landscape){.sheet{margin:auto auto 0;border-radius:20px 20px 0 0;width:100vw;padding-bottom:env(safe-area-inset-bottom,0px)}}
 .prfbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 12px 4px 4px;font:inherit;font-size:14px;cursor:pointer;margin-right:8px;white-space:nowrap;max-width:160px}
 .prfbtn b{overflow:hidden;text-overflow:ellipsis}
 .pav{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sun);color:#fff;font-weight:700;font-size:14px;flex:none}
@@ -494,7 +494,7 @@ body:not([data-tab="h"]) #rodape{display:none}
 .mopts{display:flex;flex-direction:column;gap:8px;padding:6px 14px 16px}.mopts .ghost{text-align:left;padding:11px 12px;font-size:14px;border-radius:10px}
 #dimbtn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 /* pouco brilho */
-:root[data-dim]{--bg:#030106;--panel:#08040d;--ink:#a99db4;--muted:#6d6177;--line:#1a1124;--accent:#9c2d66;--accent-ink:#e8dbe3;--teal:#1b7f91;--warn:#a4733c;--warn-bg:#140c06;--chip:#100917;--glow:rgba(156,45,102,.18);--sky:linear-gradient(#030106,#030106);--sun:linear-gradient(90deg,#8a4a24,#8c2557 45%,#4d2c8a)}
+:root[data-dim]{--bg:#030106;--panel:#08040d;--ink:#a99db4;--muted:#8a7d96;--line:#1a1124;--accent:#d0508f;--accent-ink:#12030b;--teal:#1b7f91;--warn:#a4733c;--warn-bg:#140c06;--chip:#100917;--glow:rgba(156,45,102,.18);--sky:linear-gradient(#030106,#030106);--sun:linear-gradient(90deg,#8a4a24,#8c2557 45%,#4d2c8a)}
 :root[data-dim] img,:root[data-dim] .mapwrap svg{filter:brightness(.7) saturate(.85)}
 :root[data-dim] #fx{display:none}
 :root[data-dim] *,:root[data-dim] *::before,:root[data-dim] *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}:root[data-dim] .card.rv{opacity:1;transform:none}
@@ -564,7 +564,7 @@ body:not([data-tab="h"]) #rodape{display:none}
 .fbtn{position:relative}
 .fbtn .fn{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font:700 11px/18px var(--f-body);text-align:center;padding:0 4px;font-style:normal}
 .filbk{display:none}
-@media (max-width:720px){
+@media (max-width:720px),(max-height:500px) and (orientation:landscape){
   .bar{position:sticky;top:env(safe-area-inset-top,0px);margin-inline:-16px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
   .bar>.row:first-child{flex-wrap:nowrap}
   .bar>.row:first-child .seg{flex:none}.bar>.row:first-child .seg button{padding:8px 11px}
@@ -599,9 +599,10 @@ body:not([data-tab="h"]) #rodape{display:none}
   .pkbar small,.pkbar .pkm .lng{display:none}.pkbar .pki .ico{width:16px;height:16px}
   .pkbar .pkm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+@media (max-height:500px) and (orientation:landscape){.bar{position:static}#vit .stage{height:78dvh}.bnav{padding-top:2px;padding-bottom:calc(2px + env(safe-area-inset-bottom,0px))}.bnav button{flex-direction:row;justify-content:center;gap:6px;min-height:44px;padding:0}.bnav button[aria-current="page"]::after{display:none}body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}header.top{padding-block:4px}.fil>*{flex:none}}
 @media (max-width:400px){.pkbar .pkw{display:none}}
 @media (max-width:340px){header.top h1{font-size:24px}.pkbar>.ico{display:none}}
-@media (min-width:721px){.pkbar .pkm .sht{display:none}}
+@media (min-width:721px) and (min-height:501px){.pkbar .pkm .sht{display:none}}
 .pkbar .pki{display:grid;place-items:center;color:var(--warn)}.pkbar.ok .pki{color:#2bb673}.pkbar .pki .ico{width:22px;height:22px}
 /* tela Agora */
 .hc h2{display:flex;align-items:center;gap:8px}
@@ -628,7 +629,7 @@ body:not([data-tab="h"]) #rodape{display:none}
   dialog[open]{animation:dlgin .32s cubic-bezier(.2,.8,.2,1)}
   dialog[open]::backdrop{animation:bkin .3s ease}
   #vit[open]{animation:vitin .34s cubic-bezier(.2,.8,.2,1)}
-  @media (max-width:720px){.sheet[open]{animation:sheetin .38s cubic-bezier(.2,.8,.2,1)}}
+  @media (max-width:720px),(max-height:500px) and (orientation:landscape){.sheet[open]{animation:sheetin .38s cubic-bezier(.2,.8,.2,1)}}
   .vc .own-btn[aria-pressed="true"] .ico{animation:pop .35s cubic-bezier(.2,.8,.2,1.4)}
 }
 @keyframes dlgin{from{opacity:0;transform:translateY(18px) scale(.98)}}
@@ -919,7 +920,7 @@ body:not([data-tab="h"]) #rodape{display:none}
 <dialog id="capdlg" aria-label="Capítulo"><div class="ux"><button class="ghost" id="capclose">Fechar ✕</button></div><div id="capbody"></div></dialog>
 <dialog id="vit" aria-label="Vitrine">
   <div class="stage"><span class="lab" id="vlab"></span><img id="vimg" alt=""><button class="nav p" id="vprev" aria-label="Anterior">‹</button><button class="nav n" id="vnext" aria-label="Próximo">›</button>
-    <div class="ctl"><button id="vswap"><svg class="ico" aria-hidden="true"><use href="#ic-flip"/></svg> Jogo / real</button><button id="vfs">Tela cheia</button><button id="vclose" aria-label="Fechar">Fechar ✕</button></div></div>
+    <div class="ctl"><button id="vswap"><svg class="ico" aria-hidden="true"><use href="#ic-flip"/></svg> <span id="vswapt">Jogo / real</span></button><button id="vfs">Tela cheia</button><button id="vclose" aria-label="Fechar">Fechar ✕</button></div></div>
   <div class="info"><div><div class="fab muted" id="vitfab"></div><h2 class="nome" id="vnome"></h2><div class="muted" id="vsub"></div><div id="vun" style="margin-top:8px"></div><div id="vthumbs" role="group" aria-label="Modelo base e versões únicas"></div><div id="vact"></div></div><div><div id="vspec"></div><div id="vmore"></div><div id="vmy" hidden><label for="vmyt" id="vmyl">🚗 Meu carro (cor, upgrades, specs, observações)</label><textarea id="vmyt" placeholder="Ex.: preto fosco, motor nível 4, turbo, rodas cromadas, placa LENDA"></textarea></div></div></div>
 </dialog>
 <dialog id="udlg" aria-label="Versão única"><div class="ux"><button class="ghost" id="uclose">Fechar ✕</button></div><div id="ubody"></div></dialog>
@@ -942,7 +943,7 @@ const GB=s=>'https://www.gtabase.com/gta-6/vehicles/'+encodeURIComponent(s);
 const ic=(n,c='')=>`<svg class="ico ${c}" aria-hidden="true"><use href="#ic-${n}"/></svg>`;
 const TPI={'':'all',carro:'car',moto:'moto',bike:'bike',pesado:'truck',barco:'boat',heli:'heli',aviao:'plane'};
 const intLab=on=>`${ic('star')}<span class="tx">${on?'Na lista':'Quero'}</span>`;
-const intBtn=(k,cls)=>{ const on=S.i.has(k); return `<button class="${cls===undefined?'ghost':cls} int-btn" data-int="${esc(k)}" aria-pressed="${on}" title="Salvar na lista Quero" aria-label="Quero">${intLab(on)}</button>`; };
+const intBtn=(k,cls,nm)=>{ const on=S.i.has(k); return `<button class="${cls===undefined?'ghost':cls} int-btn" data-int="${esc(k)}" aria-pressed="${on}" title="Salvar na lista Quero" aria-label="Quero${nm?': '+esc(nm):''}">${intLab(on)}</button>`; };
 const REF={}; const DOCS={v:'colecao/tenho',u:'colecao/unicas',w:'colecao/armas',val:'colecao/valores',pr:'colecao/prints',t:'colecao/trofeus',c:'colecao/cem'};
 const F={v:'todos',u:'todos',w:'todos'}; const TP={vtipo:'',utipo:'',mtipo:''}; const vtp=id=>{const d=V.find(x=>x.id===id); return d?d.tp:'';};
 let UCAT='', E=[], POI=[], POIN={}, BG=[], BGG=55;
@@ -986,7 +987,7 @@ function ustar(us){ if(!us.length) return ''; const n=us.filter(u=>S.u.has(u.k))
 function conf(d){
   if(!d.real) return {c:'none',t:'Sem modelo real conhecido'};
   const base=d.real.replace(/\([^)]*\)/g,'');
-  if(/ \/ | \+ | e |, | and /i.test(base)) return {c:'mix',t:'Mistura de modelos'};
+  if(/ \/ | \+ | e (?!Furiosos)/.test(base)) return {c:'mix',t:'Mistura de modelos'};
   if(d.escopo==='VI') return {c:'ok',t:'Modelo confirmado no VI'};
   return {c:'old',t:'Base de jogos anteriores'};
 }
@@ -1016,10 +1017,10 @@ function vcard(d){
   const gp=printPic(key,'Seu print')||picHTML(d.gImg,'Jogo','game',fullName(d)+' no GTA VI','Ainda sem foto boa do GTA VI. Abra a ficha e mande a sua!');
   const ov=`<div class="ov"><div class="tg">${tags.join('')}${ustar(us)}</div><div class="fab">${esc(d.fab)||'Fabricante não informado'}${d.ano?' · '+esc(d.ano):''}</div><h2 class="nome">${esc(fullName(d))}</h2></div>`;
   const two=d.real||d.rImg;
-  const shot=two?`<div class="flip" data-flip tabindex="0" role="button" aria-label="Virar: foto do jogo ou do modelo real"><div class="in"><div class="face">${gp}</div><div class="face back">${picHTML(d.rImg,'Real','real',d.real||'','Sem foto livre do modelo real')}</div></div><span class="hint">${ic('flip')}real</span>${ov}</div>`:`<div class="pics one">${gp}${ov}</div>`;
+  const shot=two?`<div class="flip" data-flip tabindex="0" role="button" aria-label="${esc(fullName(d))}: virar entre jogo e modelo real"><div class="in"><div class="face">${gp}</div><div class="face back">${picHTML(d.rImg,'Real','real',d.real||'','Sem foto livre do modelo real')}</div></div><span class="hint">${ic('flip')}real</span>${ov}</div>`:`<div class="pics one">${gp}${ov}</div>`;
   const rl=d.real?`<div class="rl">Baseado em <b>${esc(d.real)}</b></div>`:`<div class="rl">Sem modelo real específico</div>`;
   return `<article class="card vc${have?' own':''}">${shot}
-    <div class="vfoot">${rl}<div class="acts"><button class="own-btn" data-own="v" data-id="${d.id}" aria-pressed="${have}">${ic(have?'check':'garage')}<span class="tx">${have?'Tenho este':'Marcar que tenho'}</span></button>${intBtn(key)}<button class="ghost" data-vit="${d.id}" aria-label="Abrir ficha">${ic('expand')}<span class="tx">Ficha</span></button></div></div></article>`;
+    <div class="vfoot">${rl}<div class="acts"><button class="own-btn" data-own="v" data-id="${d.id}" aria-pressed="${have}">${ic(have?'check':'garage')}<span class="tx">${have?'Tenho este':'Marcar que tenho'}</span></button>${intBtn(key,undefined,fullName(d))}<button class="ghost" data-vit="${d.id}" aria-label="Ficha: ${esc(fullName(d))}">${ic('expand')}<span class="tx">Ficha</span></button></div></div></article>`;
 }
 function tipoTiles(){ const box=$('#vtipo'); if(!box||box.dataset.t) return; box.dataset.t='1'; box.classList.add('tiles');
   box.querySelectorAll('.chip').forEach(b=>{ const tp=b.dataset.tp; const m=b.textContent.trim().match(/^(\S+)\s+(.*)$/); const lab=tp?(m?m[2]:b.textContent):'Todos';
@@ -1368,23 +1369,23 @@ function stats(){
 let RADIO=[], OST=-1; F.o='todos';
 let OFAV=new Set(); try{OFAV=new Set(JSON.parse(localStorage.getItem(PK('leonida-fav'))||'[]'))}catch(e){}
 const sq=(a,t)=>encodeURIComponent((a?a+' ':'')+t.replace(/\s*\(feat\..*$/,''));
-function songLi(st,x,j){ const id=st.n+'|'+j, f=OFAV.has(id);
-  return `<li><button class="fav" data-ofav="${esc(id)}" aria-pressed="${f}" aria-label="Favoritar">${f?'★':'☆'}</button><span class="tt">${esc(x[1])}${x[2]?' *':''}${x[0]?` <span>· ${esc(x[0])}</span>`:''}${OST<0?` <span>· ${esc(st.n)}</span>`:''}</span><a href="https://open.spotify.com/search/${sq(x[0],x[1])}" target="_blank" rel="noopener">Spotify</a><a href="https://music.youtube.com/search?q=${sq(x[0],x[1])}" target="_blank" rel="noopener">YT</a></li>`; }
+function songLi(st,x,j,todas){ const id=st.n+'|'+j, f=OFAV.has(id);
+  return `<li><button class="fav" data-ofav="${esc(id)}" aria-pressed="${f}" aria-label="Favoritar">${f?'★':'☆'}</button><span class="tt">${esc(x[1])}${x[2]?' *':''}${x[0]?` <span>· ${esc(x[0])}</span>`:''}${todas?` <span>· ${esc(st.n)}</span>`:''}</span><a href="https://open.spotify.com/search/${sq(x[0],x[1])}" target="_blank" rel="noopener">Spotify</a><a href="https://music.youtube.com/search?q=${sq(x[0],x[1])}" target="_blank" rel="noopener">YT</a></li>`; }
 function renderO(){
-  const q=norm($('#oq').value.trim()), fl=F.o;
+  const q0=norm($('#oq').value.trim()), q=q0.length>1?q0:'', fl=F.o; // com busca, vale para todas as rádios
   $('#ost').innerHTML=RADIO.map((st,i)=>`<button class="st" data-ost="${i}" aria-pressed="${OST===i}"><b>${esc(st.n)}</b><small>${esc(st.g)}</small>${st.sec?'<small>🔒 Secreta</small>':''}<small>${st.s.length?st.s.length+(st.s.length===1?' música':' músicas'):'Só conversa, sem músicas'}</small></button>`).join('');
-  const rows=[]; RADIO.forEach((st,i)=>{ if(OST>=0&&i!==OST) return; st.s.forEach((x,j)=>{ if(fl==='fav'&&!OFAV.has(st.n+'|'+j)) return; if(fl==='ex'&&!x[2]) return; if(q&&!q.split(/\s+/).every(t=>norm(x[0]+' '+x[1]+' '+st.n).includes(t))) return; rows.push(songLi(st,x,j)); }); });
-  const st=RADIO[OST];
+  const rows=[]; RADIO.forEach((st,i)=>{ if(!q&&OST>=0&&i!==OST) return; st.s.forEach((x,j)=>{ if(fl==='fav'&&!OFAV.has(st.n+'|'+j)) return; if(fl==='ex'&&!x[2]) return; if(q&&!q.split(/\s+/).every(t=>norm(x[0]+' '+x[1]+' '+st.n).includes(t))) return; rows.push(songLi(st,x,j,q||OST<0)); }); });
+  const st=q?null:RADIO[OST];
   if(!st&&!q&&fl==='todos'){ $('#olist').innerHTML='<p class="sync">Escolha uma rádio ou busque uma música.</p>'; return; }
   $('#olist').innerHTML=`<h3 class="nome" style="font-size:20px;margin:16px 0 0">${st?esc(st.n):'Todas as rádios'} <span class="sync">${rows.length} ${rows.length===1?'música':'músicas'}</span></h3>
-    ${st&&st.h?`<p class="sync" style="margin:4px 0 0">Apresentação: ${esc(st.h)}</p>`:''}${st&&st.sec?`<p class="sync" style="margin:4px 0 0">🔒 ${esc(st.sec)}</p>`:''}${st?`<div class="row" style="margin-top:6px"><a class="ghost" href="https://open.spotify.com/search/${encodeURIComponent(st.n+' GTA VI')}/playlists" target="_blank" rel="noopener">Ver playlists desta rádio no Spotify</a><button class="ghost" data-ost="-1">Ver todas as rádios</button></div>`:''}
-    <ul class="mus">${rows.slice(0,400).join('')||'<li>Nada encontrado.</li>'}</ul>${rows.length>400?'<p class="sync">Mostrando 400. Escolha uma rádio ou busque para ver o resto.</p>':''}`;
+    ${st&&st.h?`<p class="sync" style="margin:4px 0 0">Apresentação: ${esc(st.h)}</p>`:''}${st&&st.sec?`<p class="sync" style="margin:4px 0 0">🔒 ${esc(st.sec)}</p>`:''}${st?`<div class="row" style="margin-top:6px">${st.s.length?`<a class="ghost" href="https://open.spotify.com/search/${encodeURIComponent(st.n+' GTA VI')}/playlists" target="_blank" rel="noopener">Ver playlists desta rádio no Spotify</a>`:''}<button class="ghost" data-ost="-1">Ver todas as rádios</button></div>`:''}
+    <ul class="mus">${rows.slice(0,400).join('')||`<li>${st&&!st.s.length?'Só conversa, sem músicas.':fl==='fav'&&!q?'Nenhuma favorita aqui. Toque na ☆ de uma música para guardar.':'Nada encontrado.'}</li>`}</ul>${rows.length>400?'<p class="sync">Mostrando 400. Escolha uma rádio ou busque para ver o resto.</p>':''}`;
 }
 document.addEventListener('click',e=>{ const a=e.target.closest('[data-ost]'); if(a){ const i=+a.dataset.ost; OST=OST===i?-1:i; renderO(); if(OST>=0) $('#olist').scrollIntoView({behavior:'smooth',block:'start'}); return; }
-  const f=e.target.closest('[data-ofav]'); if(f){ const id=f.dataset.ofav; OFAV.has(id)?OFAV.delete(id):OFAV.add(id); try{localStorage.setItem(PK('leonida-fav'),JSON.stringify([...OFAV]))}catch(err){} renderO(); } });
+  const f=e.target.closest('[data-ofav]'); if(f){ const id=f.dataset.ofav; OFAV.has(id)?OFAV.delete(id):OFAV.add(id); try{localStorage.setItem(PK('leonida-fav'),JSON.stringify([...OFAV]))}catch(err){} const fk=focusKey(); renderO(); refocus(fk); } });
 $('#oq').addEventListener('input',()=>renderO());
 $('#ochips').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F.o=b.dataset.f; $$('#ochips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderO();});
-$('#oshuf').addEventListener('click',()=>{ const pool=RADIO.flatMap((st,i)=>(OST<0||OST===i)?st.s.filter((x,j)=>F.o==='fav'?OFAV.has(st.n+'|'+j):F.o==='ex'?x[2]:true).map(x=>[st,x]):[]); if(!pool.length){ toast('Nenhuma música neste filtro.'); return; } const [st,x]=pool[Math.floor(Math.random()*pool.length)]; window.open('https://open.spotify.com/search/'+sq(x[0],x[1]),'_blank','noopener'); toast('Abrindo: '+x[1]+(x[0]?' · '+x[0]:'')+' ('+st.n+')'); });
+$('#oshuf').addEventListener('click',()=>{ const q=norm($('#oq').value.trim()).split(/\s+/).filter(w=>w.length>1); const pool=RADIO.flatMap((st,i)=>(q.length||OST<0||OST===i)?st.s.filter((x,j)=>(F.o==='fav'?OFAV.has(st.n+'|'+j):F.o==='ex'?x[2]:true)&&q.every(w=>norm(x[0]+' '+x[1]+' '+st.n).includes(w))).map(x=>[st,x]):[]); if(!pool.length){ toast('Nenhuma música neste filtro.'); return; } const [st,x]=pool[Math.floor(Math.random()*pool.length)]; window.open('https://open.spotify.com/search/'+sq(x[0],x[1]),'_blank','noopener'); toast('Abrindo: '+x[1]+(x[0]?' · '+x[0]:'')+' ('+st.n+')'); });
 let TROF=[], CEM=[], DICAS=[], DES=[], CAP=0, CAPD='', PSEG='t'; F.p='agora'; F.c='agora';
 const spT=t=>!!t.oc&&!S.t.has(t.k)&&!REV.has('t:'+t.k);
 const cemDone=x=>x.k==='hist'?CAP>5:S.c.has(x.k);
@@ -1396,7 +1397,7 @@ $('#cgrid').addEventListener('change',e=>{ const c=e.target.closest('[data-cem]'
 function renderCem(){
   press('#cchips','data-f',F.c);
   const L=CEM.filter(x=>F.c==='todos'||(F.c==='feitos'?cemDone(x):!cemDone(x)&&x.cap<=CAP));
-  const row=x=>{ const f=x.cap>CAP, d=cemDone(x); return `<li class="${d?'done':''}" data-pid="${esc(x.k)}"><input type="checkbox" data-cem="${esc(x.k)}" ${d?'checked':''} ${x.k==='hist'?'disabled':''} aria-label="${esc(x.n)}"><span><b>${esc(x.n)}</b> <span class="cq">${esc(x.q)}</span>${x.cedo&&!d?'<span class="b">Vá fazendo</span>':''}<small>${f?'Libera no Cap. '+x.cap+'.':esc(x.t)}${x.l&&!f?` <a href="${esc(x.l)}" target="_blank" rel="noopener">Ver locais ↗</a>`:''}</small></span><i class="cp">${x.p}%</i></li>`; };
+  const row=x=>{ const f=x.cap>CAP, d=cemDone(x); return `<li class="${d?'done':''}" data-pid="${esc(x.k)}"><input type="checkbox" data-cem="${esc(x.k)}" ${d?'checked':''} ${x.k==='hist'?'disabled':''} aria-label="${esc(x.n)}"><span><b>${esc(x.n)}</b> <span class="cq">${esc(x.q)}</span>${x.cedo&&!d?'<span class="b">Vá fazendo</span>':''}${x.tr&&!f?`<span class="b ctr${S.t.has(x.tr)?' own':''}">${ic('trophy')}${S.t.has(x.tr)?'Troféu feito':x.tm?'Troféu: '+esc(x.tm):'Dá troféu'}</span>`:''}<small>${f?'Libera no Cap. '+x.cap+'.':esc(x.t)}${x.l&&!f?` <a href="${esc(x.l)}" target="_blank" rel="noopener">Ver locais ↗</a>`:''}</small></span><i class="cp">${x.p}%</i></li>`; };
   const gs=[...new Set(L.map(x=>x.g))];
   $('#cgrid').innerHTML=`<p style="margin:12px 0 0">Você marcou <b>${cemPct()}%</b>. Nada aqui é perdível, e tudo o que você já fez conta.</p>`+(gs.map(g=>`<h3 class="nome ch">${esc(g)}</h3><ul class="pkl cem">${L.filter(x=>x.g===g).map(row).join('')}</ul>`).join('')||'<p class="empty">Nada aqui.</p>');
 }
@@ -1435,16 +1436,16 @@ const PKL=[
  {k:'c3-yago',cap:3,n:'Race Against Yago',d:'Com o Jason, assim que a ampulheta aparecer em Salton, alguns dias depois de Join a Street Race e Bumper to Bumper: ela expira. Salve antes, porque os guias divergem se perder trava a história do Yago, que conta para o troféu Strangers & Freaks.'},
  {k:'cp-caixas',cap:3,n:'Company Property: salvar todas as caixas',d:'Cada caixa perdida é um explosivo a menos em Hidden Charges.'},
  {k:'hc-torres',cap:3,n:'Hidden Charges: armar as 3 torres',d:'Com as três, você tem quase 11 minutos no assalto.'},
- {k:'sw-kalinga',cap:3,n:'Safe Word: abrir o cofre de treino e pegar a Kalinga .50',d:'Vem com $1.500 e treina o cofre do assalto.',w:'wfairview-kalinga-50:2'},
+ {k:'sw-kalinga',cap:3,n:'Safe Word: abrir o cofre de treino e pegar a Kalinga .50',d:'Vem com $1.500 e treina o cofre do assalto. Se recusou o treino, volte à sala de planejamento do Raul antes do assalto.',w:'wfairview-kalinga-50:2'},
  {k:'ml-interrogado',cap:3,n:'The Missing Link: interrogar o Monty até o fim',d:'Faça todas as perguntas sem deixar ele cair na água, nem no final.'},
  {k:'ml-monty',cap:3,n:'The Missing Link: pegar a pistola do Monty',d:'No chão da sala de fotos. Se esqueceu, o GTABase diz que ela fica no quintal, perto da escada da piscina.',w:'wduke-1922:7'},
- {k:'bu-bolsa',cap:3,n:'Bricked Up: pegar a bolsa vermelha na primeira sala',d:'Vale $3.500.'},
+ {k:'bu-bolsa',cap:3,n:'Bricked Up: pegar a bolsa vermelha na primeira sala',d:'Vale $3.500. Fica na ponta da mesa. Pare o carro fora da área vermelha do mapa, senão ele é apreendido.'},
  {k:'u-growler',cap:3,n:'Vanessa’s Growler',d:'No notebook do apartamento, responda Muffins, Queen e 15. O código 92665 abre a garagem na Del Rio Boulevard.',u:'vanessa-s-growler'},
  {k:'c3-revistas',cap:3,n:'Ler as 2 revistas do apartamento',d:'Uma ao lado da banheira, outra na mesa da TV.'},
- {k:'c3-halifax',cap:3,n:'Dubious Provenance: ir até o fim com o Halifax',d:'Comece pela estátua no armário do apartamento e aceite a primeira oferta dele. Rende um Hustler ’32.'},
+ {k:'c3-halifax',cap:3,n:'Dubious Provenance: ir até o fim com o Halifax',d:'Comece pela estátua no armário do apartamento e aceite a primeira oferta dele, que rende um relógio. Se recusou, ligue de volta antes do assalto. No motel, escolha confiar nele: é o que libera a última parte, com um Hustler ’32 e cerca de $2.500.'},
  {k:'c3-yhotel',cap:3,n:'Pegar os carros caros da porta do Y Hotel',d:'Alguns valem mais de $10.000. Há relatos de que não dá mais depois do capítulo.'},
- {k:'save-slot',cap:3,n:'Salvar em outro slot antes do assalto final',d:'O assalto final não tem replay.',dica:1},
- {k:'heist-dica',cap:3,n:'No assalto: nocautear o Lex, segurança do cofre, só depois do "Alarme desativado" e pegar primeiro os 10 pacotes do meio',d:'Os 10 pacotes antes do alarme garantem a fuga limpa e o pagamento maior.',dica:1},
+ {k:'save-slot',cap:3,n:'Salvar em outro slot antes do assalto final',d:'Salve na sala de planejamento do Raul. O assalto final não tem replay.',dica:1},
+ {k:'heist-dica',cap:3,n:'No assalto: Lex só depois do "Alarme desativado", terminal do telhado e os 10 pacotes do meio',d:'1) Ameace o Lex e só o nocauteie depois do aviso.\n2) Com o Jason, desligue o terminal reserva no alto do telhado antes do alarme.\n3) No cofre, guie o cabo sem encostar nas paredes: o som metálico no gancho confirma. Sem ele, recarregue o checkpoint.\n4) Pegue os 10 pacotes do meio antes das notas soltas.\nIsso garante a fuga limpa e o pagamento maior.',dica:1},
  {k:'c4-felipe',cap:4,n:'Bad Driver!',d:'Depois de Party Hard e antes de Power Play. Só aparece se o assalto não foi perfeito. Poupar o Felipe rende um Impaler ’80; matar rende $20.000.'},
  {k:'c4-shayna',cap:4,n:'Buscar a Shayna',d:'Com a Lucia, dirija perto de Hamlet depois de Lawyer Up. A ampulheta expira.'},
  {k:'c4-dwnply',cap:4,n:'Headliners: pegar a K17 do DWNPLY',d:'Diga que quer ficar e procure no depósito atrás da cabine do DJ.',w:'wklose-k17:5'},
@@ -1562,12 +1563,12 @@ function vitDraw(){
   const k=VSIDE==='r'?d.rImg:d.gImg; const img=$('#vimg'); img.removeAttribute('src');
   $('#vlab').textContent=VSIDE==='r'?'Real: '+(d.real||'sem modelo real'):(pr?'Seu print':'No jogo');
   if(VSIDE==='g'&&pr&&safeUrl(pr.url)) img.src=safeUrl(pr.url); else if(k&&k in IDX) pack(IDX[k]).then(p=>{ if(VLIST[VI]===d&&(!VU||VSIDE==='r')&&p[k]) img.src=p[k]; });
-  img.alt=fullName(d);
+  img.alt=fullName(d); $('#vswap').disabled=!d.rImg; $('#vswapt').textContent=d.rImg?'Jogo / real':'Sem foto real';
   $('#vitfab').textContent=(d.fab||'')+' · '+d.classe+(d.ano?' · '+d.ano:''); $('#vnome').textContent=fullName(d);
   $('#vsub').textContent=d.real?'Baseado em '+d.real:'Sem modelo real específico'; 
   $('#vun').innerHTML='';
   const rs=d.realSpecs||{};
-  $('#vspec').innerHTML=`<table class="cmp"><tbody><tr><th scope="row">Tipo no jogo</th><td>${esc(d.carrJogo)||'—'}</td></tr>${d.resumoReal?`<tr><th scope="row">Real</th><td>${esc(d.resumoReal)}</td></tr>`:''}${[['Carroceria',rs.carroceria],['Motor',rs.motor],['Tração',rs.layout],['Produção',rs.producao]].filter(x=>x[1]).map(([n,x])=>`<tr><th scope="row">${n} real</th><td>${esc(x)}</td></tr>`).join('')}</tbody></table>`;
+  $('#vspec').innerHTML=`<table class="cmp"><tbody>${d.carrJogo?`<tr><th scope="row">Tipo no jogo</th><td>${esc(d.carrJogo)}</td></tr>`:''}${d.resumoReal?`<tr><th scope="row">Real</th><td>${esc(d.resumoReal)}</td></tr>`:''}${[['Carroceria',rs.carroceria],['Motor',rs.motor],['Tração',rs.layout],['Produção',rs.producao]].filter(x=>x[1]).map(([n,x])=>`<tr><th scope="row">${n} real</th><td>${esc(x)}</td></tr>`).join('')}</tbody></table>`;
   $('#vmore').innerHTML=vMore(d); vitExtra();
 }
 let VU=''; function setImgK(img,k){ img.removeAttribute('src'); if(k&&k in IDX) pack(IDX[k]).then(p=>{ if(p[k]) img.src=p[k]; }); }
@@ -1599,19 +1600,20 @@ $('#vact').addEventListener('click',e=>{
 });
 let CMP=[];
 function cmpBar(){ const bar=$('#cmpbar'); if(!CMP.length){ bar.hidden=true; return; } bar.hidden=false; const a=V.find(x=>x.id===CMP[0]);
-  $('#cmptxt').textContent=CMP.length===1?`${fullName(a)} vs …? Toque em Comparar em outro`:'';
+  $('#cmptxt').textContent=CMP.length===1?`${fullName(a)} vs …? Abra outra ficha e toque em Comparar`:'';
  }
 function cmpGo(){ const [a,b]=CMP.map(id=>V.find(x=>x.id===id)); CMP=[]; cmpBar(); if($('#vit').open) $('#vit').close(); cmpDraw(a,b); }
-function cmpAdd(id){ if(CMP[0]===id){ toast('Escolha outro veículo para comparar'); return; } CMP.push(id); if(CMP.length>=2) return cmpGo(); cmpBar(); toast('Agora toque em ⚔️ Comparar em outro veículo'); }
+function cmpAdd(id){ if(CMP[0]===id){ toast('Escolha outro veículo para comparar'); return; } CMP.push(id); if(CMP.length>=2) return cmpGo(); cmpBar(); if($('#vit').open) $('#vit').close(); }
 $('#cmpx').addEventListener('click',()=>{ CMP=[]; cmpBar(); });
 function vitOpen(id,u){ const d=V.find(x=>x.id===id); if(!d) return; VLIST=LASTV.includes(d)?LASTV.slice():[d]; if(window.recPush) recPush('v',id); VI=Math.max(0,VLIST.findIndex(d=>d.id===id)); VSIDE='g'; VU=u||''; if(!$('#vit').open) $('#vit').showModal(); vitShow(); }
 const vitStep=n=>{ if(!VLIST.length) return; VI=(VI+n+VLIST.length)%VLIST.length; VSIDE='g'; VU=''; vitShow(); };
 $('#vprev').addEventListener('click',()=>vitStep(-1)); $('#vnext').addEventListener('click',()=>vitStep(1));
-$('#vswap').addEventListener('click',()=>{VSIDE=VSIDE==='g'?'r':'g'; vitShow();});
+function vSwap(){ if(!VLIST[VI]||!VLIST[VI].rImg) return; VSIDE=VSIDE==='g'?'r':'g'; vitShow(); }
+$('#vswap').addEventListener('click',vSwap);
 $('#vclose').addEventListener('click',()=>$('#vit').close());
 $('#vit').addEventListener('close',()=>{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); });
 $('#vfs').addEventListener('click',()=>{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{$('#vfs').hidden=true}); else $('#vfs').hidden=true; });
-document.addEventListener('keydown',e=>{ if(!$('#vit').open||$('#pdlg').open) return; if(e.target.closest('textarea,input,select')||(e.key===' '&&e.target.closest('button,a,summary'))) return; if(e.key==='ArrowRight') vitStep(1); else if(e.key==='ArrowLeft') vitStep(-1); else if(e.key===' '){e.preventDefault(); VSIDE=VSIDE==='g'?'r':'g'; vitShow();} });
+document.addEventListener('keydown',e=>{ if(!$('#vit').open||$('#pdlg').open) return; if(e.target.closest('textarea,input,select')||(e.key===' '&&e.target.closest('button,a,summary'))) return; if(e.key==='ArrowRight') vitStep(1); else if(e.key==='ArrowLeft') vitStep(-1); else if(e.key===' '){e.preventDefault(); vSwap();} });
 let TX=null; $('#vit').addEventListener('touchstart',e=>{ TX=e.touches.length>1||e.target.closest('#vthumbs,textarea,input')?null:[e.touches[0].clientX,e.touches[0].clientY]; },{passive:true}); $('#vit').addEventListener('touchend',e=>{ if(!TX) return; const dx=e.changedTouches[0].clientX-TX[0], dy=e.changedTouches[0].clientY-TX[1]; TX=null; if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy)) vitStep(dx<0?1:-1); });
 document.addEventListener('keydown',e=>{ const f=e.target.closest&&e.target.closest('[data-flip]'); if(f&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); f.classList.toggle('on'); } });
 /* ---------- prints e backup locais ---------- */
@@ -1836,30 +1838,39 @@ function offDraw(){ const b=$('#offbar'), t=$('#offtxt'); if(!b||!OFF) return; b
 /* ---- busca única ---- */
 let GIDX=null;
 function gBuild(){ GIDX=[];
-  V.forEach(d=>GIDX.push({g:'Veículos',n:(d.fab?d.fab+' ':'')+fullName(d),s:[d.classe,d.real?'real: '+d.real:''].filter(Boolean).join(' · '),img:imgK(d.gImg),h:norm([d.fab,d.nome,d.real,d.classe].join(' ')),go:['v',d.id]}));
+  V.forEach(d=>GIDX.push({g:'Veículos',n:(d.fab?d.fab+' ':'')+fullName(d),s:[d.classe,d.real?'real: '+d.real:''].filter(Boolean).join(' · '),img:imgK(d.gImg),h:norm([d.fab,fullName(d),d.real,d.classe,d.carrJogo].join(' ')),go:['v',d.id]}));
   U.forEach(u=>{ if(spU(u)) return; GIDX.push({g:'Versões únicas',n:u.n,s:[u.cat,u.area].filter(Boolean).join(' · '),img:imgK(u.img),h:norm([u.n,u.baseNome,u.area,u.cat].join(' ')),go:['u',u.k]}); });
   W.forEach(w=>{ GIDX.push({g:'Armas',n:w.nome,s:[w.cat,w.real?'real: '+w.real:''].filter(Boolean).join(' · '),img:imgK(w.img),h:norm([w.nome,w.orig,w.real,w.cat].join(' ')),go:['w',w.k]});
     w.unicas.forEach((x,i)=>spW(x,w.k+':'+i)||GIDX.push({g:'Armas',n:x.n,s:'Arma única · '+w.nome,img:imgK(w.img),h:norm(x.n+' '+w.nome),go:['wu',w.k+':'+i]})); });
-  E.forEach(e=>GIDX.push({g:'Carros do Randy e do Moses',n:e.n,s:e.who==='randy'?'Lista do Randy':'Pedido do Moses',ic:'📍',h:norm(e.n+' '+e.who),go:['e',e.id]}));
+  E.forEach(e=>GIDX.push({g:'Carros do Randy e do Moses',n:e.n,s:e.who==='randy'?'Lista do Randy':'Pedido do Moses',ic:'📍',h:norm(e.n+' '+e.who+' lista pedido encomenda'),go:['e',e.id]}));
   RADIO.forEach(st=>{ GIDX.push({g:'Rádios',n:st.n,s:st.g,ic:'📻',h:norm(st.n+' '+st.g),go:['o',st.n]}); st.s.forEach(x=>GIDX.push({g:'Músicas',n:x[0]+' – '+x[1],s:st.n,ic:'🎵',h:norm(x[0]+' '+x[1]),go:['o',x[0]]})); });
   POI.forEach((p,i)=>poiOk(p)&&GIDX.push({g:'Lugares',n:p.n,s:POIN[p.c]||'',ic:'📍',h:norm(p.n+' '+(POIN[p.c]||'')),go:['poi',i]}));
-  TROF.forEach(t=>spT(t)||GIDX.push({g:'Troféus',n:t.n,s:'Troféu '+t.tier,ic:'🏆',h:norm(t.n+' '+t.t),go:['t',t.k]}));
+  TROF.forEach(t=>spT(t)||GIDX.push({g:'Troféus',n:t.n,s:'Troféu '+t.tier,ic:'🏆',h:norm(t.n+' '+t.t+' trofeu platina'),go:['t',t.k]}));
   CEM.forEach(x=>GIDX.push({g:'100% do jogo',n:x.n,s:x.q,ic:'💯',h:norm(x.n+' '+(x.cap>CAP?'':x.t)),go:['cem',x.k]}));
   DICAS.forEach((x,i)=>x.cap>CAP||GIDX.push({g:'Dicas',n:x.n,s:x.t,ic:'💡',h:norm(x.n+' '+x.t),go:['dica','d'+i]}));
-  pkItems().forEach(x=>GIDX.unshift({g:'Perdíveis do Cap. '+CAP,n:x.n,s:pkDone(x)?'Feito':x.d,ic:'⚠️',h:norm(x.n+' '+x.d),go:['pk',x.k]}));
-  GIDX.forEach(x=>x.hs=x.h.split(/\s+/).map(sing).join(' ')); }
+  pkItems().forEach(x=>GIDX.unshift({g:'Perdíveis do Cap. '+CAP,n:x.n,s:pkDone(x)?'Feito':x.d,ic:'⚠️',h:norm(x.n+' '+x.d+' perdivel'+(x.dica?' the cartel heist':'')),go:['pk',x.k]}));
+  GIDX.forEach(x=>{ x.h+=' '+(x.h.match(/\w+(?:-\w+)+/g)||[]).map(w=>w.replace(/-/g,'')).join(' '); x.W=x.h.split(/[^\w']+/).filter(Boolean); x.hs=x.W.map(sing).join(' '); }); }
 /* meditação = meditações, carta = cartas */
-const sing=w=>w.length<4?w:w.replace(/coes$/,'cao').replace(/oes$/,'ao').replace(/([aeiou])s$/,'$1');
+const sing=w=>w.length<4?w:w.replace(/coes$/,'cao').replace(/oes$/,'ao').replace(/eis$/,'el').replace(/([aeiou])s$/,'$1');
+const GVAZ=new Set('a o as os e de da do das dos com em no na para carro carros'.split(' '));
+const GSIN={espingarda:'escopeta',shotgun:'escopeta',rifle:'fuzi',sniper:'fuzis de precisao',viatura:'policia',policial:'policia',caminhonete:'picape',pickup:'picape',vw:'volkswagen',chevy:'chevrolet',jetski:'jet ski',trofeus:'trofeu',moises:'moses'};
+/* uma letra a mais, a menos ou trocada */
+const quase=(a,b)=>{ if(Math.abs(a.length-b.length)>1) return false; let i=0; while(i<a.length&&a[i]===b[i]) i++; let x=a.length, y=b.length; while(x>i&&y>i&&a[x-1]===b[y-1]){ x--; y--; } return x-i<=1&&y-i<=1; };
+let GTUDO='';
 function gSearch(){ const q=norm($('#gq').value.trim()), box=$('#gres'); if(q.length<2){ box.hidden=true; $('#hbody').hidden=false; return; }
-  if(!GIDX) gBuild(); const ws=q.split(/\s+/);
-  const hits=GIDX.map(x=>{ const nn=norm(x.n); if(!ws.every(w=>x.h.includes(w)||nn.includes(w)||x.hs.includes(sing(w)))) return null; return [x,(nn.startsWith(q)?0:nn.includes(q)?1:2)]; }).filter(Boolean).sort((a,b)=>a[1]-b[1]);
-  const G=new Map(); hits.forEach(([x])=>{ if(!G.has(x.g)) G.set(x.g,[]); if(G.get(x.g).length<6) G.get(x.g).push(x); });
+  if(!GIDX) gBuild(); const w0=q.split(/\s+/), w1=w0.filter(w=>!GVAZ.has(w)), ws=(w1.length?w1:w0).map(w=>[...new Set([w,sing(w),w.replace(/-/g,''),GSIN[w]||w])]);
+  const tem=(x,f)=>ws.every(A=>A.some(f)), acha=erro=>GIDX.map(x=>{
+    if(!ws.every(A=>A.some(w=>x.h.includes(w)||x.hs.includes(w))||(erro&&A[0].length>4&&x.W.some(p=>quase(p,A[0]))))) return null;
+    const nn=x.g==='Veículos'?x.h:norm(x.n), N=' '+nn.replace(/[^\w']+/g,' ')+' ', H=' '+x.W.join(' ')+' '+x.hs+' ';
+    return [x,tem(x,w=>N.includes(' '+w+' '))?0:tem(x,w=>N.includes(' '+w))?1:tem(x,w=>H.includes(' '+w+' '))?2:tem(x,w=>nn.includes(w))?3:4]; }).filter(Boolean);
+  let hits=acha(false); if(!hits.length) hits=acha(true); hits.sort((a,b)=>a[1]-b[1]);
+  const G=new Map(); hits.forEach(([x])=>{ if(!G.has(x.g)) G.set(x.g,[]); G.get(x.g).push(x); });
   window.GHITS=[]; let html='';
-  G.forEach((L,g)=>{ html+=`<h4>${esc(g)}</h4>`+L.map(x=>{ GHITS.push(x); return `<button data-gi="${GHITS.length-1}">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:`<span class="gi">${x.ic||'•'}</span>`}<span><b>${esc(x.n)}</b><small>${esc(x.s||'')}</small></span></button>`; }).join(''); });
+  G.forEach((L,g)=>{ const M=GTUDO===g||L.length<8?L:L.slice(0,6); html+=`<h4>${esc(g)}</h4>`+M.map(x=>{ GHITS.push(x); return `<button data-gi="${GHITS.length-1}">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:`<span class="gi">${x.ic||'•'}</span>`}<span><b>${esc(x.n)}</b><small>${esc(x.s||'')}</small></span></button>`; }).join('')+(M.length<L.length?`<button class="gall" data-gall="${esc(g)}">Ver todos os ${L.length}</button>`:''); });
   box.innerHTML=html||'<p class="none">Nada encontrado. Tente outro nome.</p>'; box.hidden=false; $('#hbody').hidden=true; }
-$('#gq').addEventListener('input',gSearch);
+$('#gq').addEventListener('input',()=>{ GTUDO=''; gSearch(); });
 function goMapXY(x,y){ setTab('m'); requestAnimationFrame(()=>{ const F0=mFull(), w=F0.w/6, h=F0.h/6; MV={x:x-w/2,y:-y-h/2,w,h}; mSetVB(); }); }
-$('#gres').addEventListener('click',e=>{ const b=e.target.closest('[data-gi]'); if(!b) return; const [t,a]=GHITS[+b.dataset.gi].go; scrollTo({top:0});
+$('#gres').addEventListener('click',e=>{ const g=e.target.closest('[data-gall]'); if(g){ GTUDO=g.dataset.gall; const i=g.previousElementSibling.dataset.gi; gSearch(); const p=$(`#gres [data-gi="${i}"]`); if(p) p.focus({preventScroll:true}); return; } const b=e.target.closest('[data-gi]'); if(!b) return; const [t,a]=GHITS[+b.dataset.gi].go; scrollTo({top:0});
   if(t==='v') vitOpen(a);
   else if(t==='pk') pkOpen(a);
   else if(t==='u') uOpen(a);
@@ -1928,21 +1939,21 @@ $('#dimtop').addEventListener('click',()=>dimSet(!document.documentElement.datas
 
 /* ---- filtros numa folha (celular) e cards em 2 colunas ---- */
 (function(){
-  const MQ=matchMedia('(max-width:720px)'), FIL={}, bk=document.createElement('div'); bk.className='filbk'; document.body.appendChild(bk);
+  const MQ=matchMedia('(max-width:720px),(max-height:500px) and (orientation:landscape)'), FIL={}, bk=document.createElement('div'); bk.className='filbk'; document.body.appendChild(bk);
   let OPEN=null;
-  const close=()=>{ if(!OPEN) return; OPEN.classList.remove('open'); bk.classList.remove('on'); OPEN=null; };
+  const close=()=>{ if(!OPEN) return; OPEN.classList.remove('open'); bk.classList.remove('on'); if(OPEN.contains(document.activeElement)) OPEN.fb0.focus({preventScroll:true}); OPEN=null; };
   ['v','u','w','m'].forEach(t=>{ const sec=$('#t-'+t), bar=sec&&sec.querySelector('.bar'); if(!bar) return;
     const first=bar.querySelector('.row'), q=first.querySelector('input[type=search]');
-    const fil=document.createElement('div'); fil.className='fil'; fil.id='fil-'+t; fil.setAttribute('role','dialog'); fil.setAttribute('aria-label','Filtros');
+    const fil=document.createElement('div'); fil.className='fil'; fil.id='fil-'+t; fil.setAttribute('role','dialog'); fil.setAttribute('aria-label','Filtros'); fil.tabIndex=-1; fil.style.outline='none';
     fil.innerHTML=`<div class="fhd"><b>Filtros</b>${t==='m'?'':'<button class="ghost" data-fclr>Limpar</button>'}</div>`;
     const r0=document.createElement('div'); r0.className='row fsel';
     [...first.children].forEach(c=>{ if(c!==q&&!c.classList.contains('seg')&&c.tagName!=='DATALIST') r0.appendChild(c); });
     if(r0.children.length) fil.appendChild(r0);
     [...bar.children].forEach(c=>{ if(c!==first) fil.appendChild(c); });
     const go=document.createElement('button'); go.className='own-btn fgo'; go.textContent='Ver resultados'; fil.appendChild(go);
-    const fb=document.createElement('button'); fb.className='ghost fbtn'; fb.setAttribute('aria-label','Filtros'); fb.innerHTML=ic('filter')+'<i class="fn" hidden></i>'; first.appendChild(fb);
+    const fb=document.createElement('button'); fb.className='ghost fbtn'; fb.setAttribute('aria-label','Filtros'); fb.innerHTML=ic('filter')+'<i class="fn" hidden></i>'; first.appendChild(fb); fil.fb0=fb;
     if(t==='v'){ const lay=document.createElement('button'); lay.className='ghost vlay'; lay.id='vlay'; first.insertBefore(lay,fb); }
-    fb.addEventListener('click',()=>{ upd(); OPEN=fil; fil.classList.add('open'); bk.classList.add('on'); });
+    fb.addEventListener('click',()=>{ upd(); OPEN=fil; fil.classList.add('open'); bk.classList.add('on'); fil.focus({preventScroll:true}); });
     go.addEventListener('click',()=>{ close(); scrollTo({top:0,behavior:'smooth'}); });
     fil.addEventListener('click',e=>{ if(!e.target.closest('[data-fclr]')) return;
       fil.querySelectorAll('select').forEach(s=>{ if(/ord$/.test(s.id)||s.selectedIndex===0) return; s.selectedIndex=0; s.dispatchEvent(new Event('change',{bubbles:true})); });
