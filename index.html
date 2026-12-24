@@ -256,7 +256,7 @@ dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-a
 #vtipo.tiles .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 6px;border-radius:12px;min-height:72px;text-align:center;line-height:1.15}
 #vtipo.tiles .chip .ic{font-size:24px;line-height:1}
 #vtipo.tiles .chip small{font:600 11px var(--f-mono);opacity:.75}
-.cmpbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;gap:8px;align-items:center;background:#1b0b25;color:#fff;border:1px solid #ff3d9a;border-radius:999px;padding:8px 8px 8px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:600 14px var(--f-body);max-width:calc(100vw - 32px)}
+.cmpbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;gap:8px;align-items:center;background:#1b0b25;color:#fff;border:1px solid #ff3d9a;border-radius:999px;padding:8px 8px 8px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:600 14px var(--f-body);width:max-content;max-width:calc(100vw - 32px)}
 .cmpbar[hidden]{display:none}
 .cmpbar button{font:700 13px var(--f-body);border:0;border-radius:999px;padding:8px 12px;cursor:pointer;background:#3a2352;color:#fff}
 .cmpbar .go{background:linear-gradient(90deg,#ff3d9a,#ffb020);color:#1b0b25}
@@ -429,7 +429,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 .gres button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;padding:9px 14px;cursor:pointer;min-height:52px}
 .gres button:hover,.gres button:focus-visible{background:var(--chip)}
 .gres img,.gres .gi{width:56px;height:36px;object-fit:cover;border-radius:6px;background:var(--chip);flex:none;display:grid;place-items:center;font-size:18px}
-.gres .gall{justify-content:center;color:var(--accent);font-weight:700}.gres span{min-width:0}.gres b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gres small{color:var(--muted)}
+.gres .gall{justify-content:center;color:var(--accent);font-weight:700}.gres span{min-width:0}.gres b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gres small{color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .gres .none{padding:14px;color:var(--muted)}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:14px}
 .hc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
@@ -1397,7 +1397,7 @@ $('#cgrid').addEventListener('change',e=>{ const c=e.target.closest('[data-cem]'
 function renderCem(){
   press('#cchips','data-f',F.c);
   const L=CEM.filter(x=>F.c==='todos'||(F.c==='feitos'?cemDone(x):!cemDone(x)&&x.cap<=CAP));
-  const row=x=>{ const f=x.cap>CAP, d=cemDone(x); return `<li class="${d?'done':''}" data-pid="${esc(x.k)}"><input type="checkbox" data-cem="${esc(x.k)}" ${d?'checked':''} ${x.k==='hist'?'disabled':''} aria-label="${esc(x.n)}"><span><b>${esc(x.n)}</b> <span class="cq">${esc(x.q)}</span>${x.cedo&&!d?'<span class="b">Vá fazendo</span>':''}${x.tr&&!f?`<span class="b ctr${S.t.has(x.tr)?' own':''}">${ic('trophy')}${S.t.has(x.tr)?'Troféu feito':x.tm?'Troféu: '+esc(x.tm):'Dá troféu'}</span>`:''}<small>${f?'Libera no Cap. '+x.cap+'.':esc(x.t)}${x.l&&!f?` <a href="${esc(x.l)}" target="_blank" rel="noopener">Ver locais ↗</a>`:''}</small></span><i class="cp">${x.p}%</i></li>`; };
+  const row=x=>{ const f=x.cap>CAP, d=cemDone(x); return `<li class="${d?'done':''}" data-pid="${esc(x.k)}"><input type="checkbox" data-cem="${esc(x.k)}" ${d?'checked':''} ${x.k==='hist'?'disabled':''} aria-label="${esc(x.n)}"><span><b>${esc(x.n)}</b> <span class="cq">${esc(x.q)}</span>${x.cedo&&!d?'<span class="b">Vá fazendo</span>':''}${x.tr&&!f&&TROF.some(t=>t.k===x.tr&&!spT(t))?`<span class="b ctr${S.t.has(x.tr)?' own':''}">${ic('trophy')}${S.t.has(x.tr)?'Troféu feito':x.tm?'Troféu: '+esc(x.tm):'Dá troféu'}</span>`:''}<small>${f?'Libera no Cap. '+x.cap+'.':esc(x.t)}${x.l&&!f?` <a href="${esc(x.l)}" target="_blank" rel="noopener">Ver locais ↗</a>`:''}</small></span><i class="cp">${x.p}%</i></li>`; };
   const gs=[...new Set(L.map(x=>x.g))];
   $('#cgrid').innerHTML=`<p style="margin:12px 0 0">Você marcou <b>${cemPct()}%</b>. Nada aqui é perdível, e tudo o que você já fez conta.</p>`+(gs.map(g=>`<h3 class="nome ch">${esc(g)}</h3><ul class="pkl cem">${L.filter(x=>x.g===g).map(row).join('')}</ul>`).join('')||'<p class="empty">Nada aqui.</p>');
 }
@@ -1445,7 +1445,7 @@ const PKL=[
  {k:'c3-halifax',cap:3,n:'Dubious Provenance: ir até o fim com o Halifax',d:'Comece pela estátua no armário do apartamento e aceite a primeira oferta dele, que rende um relógio. Se recusou, ligue de volta antes do assalto. No motel, escolha confiar nele: é o que libera a última parte, com um Hustler ’32 e cerca de $2.500.'},
  {k:'c3-yhotel',cap:3,n:'Pegar os carros caros da porta do Y Hotel',d:'Alguns valem mais de $10.000. Há relatos de que não dá mais depois do capítulo.'},
  {k:'save-slot',cap:3,n:'Salvar em outro slot antes do assalto final',d:'Salve na sala de planejamento do Raul. O assalto final não tem replay.',dica:1},
- {k:'heist-dica',cap:3,n:'No assalto: Lex só depois do "Alarme desativado", terminal do telhado e os 10 pacotes do meio',d:'1) Ameace o Lex e só o nocauteie depois do aviso.\n2) Com o Jason, desligue o terminal reserva no alto do telhado antes do alarme.\n3) No cofre, guie o cabo sem encostar nas paredes: o som metálico no gancho confirma. Sem ele, recarregue o checkpoint.\n4) Pegue os 10 pacotes do meio antes das notas soltas.\nIsso garante a fuga limpa e o pagamento maior.',dica:1},
+ {k:'heist-dica',cap:3,n:'No assalto: 4 passos para a fuga limpa',d:'1) Ameace o Lex, segurança do cofre, e só o nocauteie depois do "Alarme desativado".\n2) Com o Jason, desligue o terminal reserva no alto do telhado antes do alarme.\n3) No cofre, guie o cabo sem encostar nas paredes: o som metálico no gancho confirma. Sem ele, recarregue o checkpoint.\n4) Pegue os 10 pacotes do meio antes das notas soltas.\nIsso garante a fuga limpa e o pagamento maior.',dica:1},
  {k:'c4-felipe',cap:4,n:'Bad Driver!',d:'Depois de Party Hard e antes de Power Play. Só aparece se o assalto não foi perfeito. Poupar o Felipe rende um Impaler ’80; matar rende $20.000.'},
  {k:'c4-shayna',cap:4,n:'Buscar a Shayna',d:'Com a Lucia, dirija perto de Hamlet depois de Lawyer Up. A ampulheta expira.'},
  {k:'c4-dwnply',cap:4,n:'Headliners: pegar a K17 do DWNPLY',d:'Diga que quer ficar e procure no depósito atrás da cabine do DJ.',w:'wklose-k17:5'},
@@ -1568,7 +1568,7 @@ function vitDraw(){
   $('#vsub').textContent=d.real?'Baseado em '+d.real:'Sem modelo real específico'; 
   $('#vun').innerHTML='';
   const rs=d.realSpecs||{};
-  $('#vspec').innerHTML=`<table class="cmp"><tbody>${d.carrJogo?`<tr><th scope="row">Tipo no jogo</th><td>${esc(d.carrJogo)}</td></tr>`:''}${d.resumoReal?`<tr><th scope="row">Real</th><td>${esc(d.resumoReal)}</td></tr>`:''}${[['Carroceria',rs.carroceria],['Motor',rs.motor],['Tração',rs.layout],['Produção',rs.producao]].filter(x=>x[1]).map(([n,x])=>`<tr><th scope="row">${n} real</th><td>${esc(x)}</td></tr>`).join('')}</tbody></table>`;
+  $('#vspec').innerHTML=`<table class="cmp"><tbody>${d.carrJogo?`<tr><th scope="row">Tipo no jogo</th><td>${esc(d.carrJogo)}</td></tr>`:''}${d.resumoReal&&!(rs.motor&&rs.layout)?`<tr><th scope="row">Real</th><td>${esc(d.resumoReal)}</td></tr>`:''}${[['Carroceria',rs.carroceria],['Motor',rs.motor],['Tração',rs.layout],['Produção',rs.producao]].filter(x=>x[1]).map(([n,x])=>`<tr><th scope="row">${n} real</th><td>${esc(x)}</td></tr>`).join('')}</tbody></table>`;
   $('#vmore').innerHTML=vMore(d); vitExtra();
 }
 let VU=''; function setImgK(img,k){ img.removeAttribute('src'); if(k&&k in IDX) pack(IDX[k]).then(p=>{ if(p[k]) img.src=p[k]; }); }
@@ -1600,7 +1600,7 @@ $('#vact').addEventListener('click',e=>{
 });
 let CMP=[];
 function cmpBar(){ const bar=$('#cmpbar'); if(!CMP.length){ bar.hidden=true; return; } bar.hidden=false; const a=V.find(x=>x.id===CMP[0]);
-  $('#cmptxt').textContent=CMP.length===1?`${fullName(a)} vs …? Abra outra ficha e toque em Comparar`:'';
+  $('#cmptxt').textContent=CMP.length===1?`${fullName(a)} vs …? Escolha outra ficha`:'';
  }
 function cmpGo(){ const [a,b]=CMP.map(id=>V.find(x=>x.id===id)); CMP=[]; cmpBar(); if($('#vit').open) $('#vit').close(); cmpDraw(a,b); }
 function cmpAdd(id){ if(CMP[0]===id){ toast('Escolha outro veículo para comparar'); return; } CMP.push(id); if(CMP.length>=2) return cmpGo(); cmpBar(); if($('#vit').open) $('#vit').close(); }
@@ -1848,25 +1848,26 @@ function gBuild(){ GIDX=[];
   TROF.forEach(t=>spT(t)||GIDX.push({g:'Troféus',n:t.n,s:'Troféu '+t.tier,ic:'🏆',h:norm(t.n+' '+t.t+' trofeu platina'),go:['t',t.k]}));
   CEM.forEach(x=>GIDX.push({g:'100% do jogo',n:x.n,s:x.q,ic:'💯',h:norm(x.n+' '+(x.cap>CAP?'':x.t)),go:['cem',x.k]}));
   DICAS.forEach((x,i)=>x.cap>CAP||GIDX.push({g:'Dicas',n:x.n,s:x.t,ic:'💡',h:norm(x.n+' '+x.t),go:['dica','d'+i]}));
-  pkItems().forEach(x=>GIDX.unshift({g:'Perdíveis do Cap. '+CAP,n:x.n,s:pkDone(x)?'Feito':x.d,ic:'⚠️',h:norm(x.n+' '+x.d+' perdivel'+(x.dica?' the cartel heist':'')),go:['pk',x.k]}));
-  GIDX.forEach(x=>{ x.h+=' '+(x.h.match(/\w+(?:-\w+)+/g)||[]).map(w=>w.replace(/-/g,'')).join(' '); x.W=x.h.split(/[^\w']+/).filter(Boolean); x.hs=x.W.map(sing).join(' '); }); }
+  pkItems().forEach(x=>GIDX.unshift({g:'Perdíveis do Cap. '+CAP,n:x.n,s:pkDone(x)?'Feito':x.d,ic:'⚠️',h:norm(x.n+' '+x.d+' perdivel'+(x.dica&&x.cap===3?' the cartel heist':'')),go:['pk',x.k]}));
+  GIDX.forEach(x=>{ x.h+=' '+(x.h.match(/\w+(?:[-']\w+)+/g)||[]).map(w=>w.replace(/[-']/g,'')).join(' '); x.W=x.h.split(/[^\w']+/).filter(Boolean); x.hs=x.W.map(sing).join(' '); }); }
 /* meditação = meditações, carta = cartas */
-const sing=w=>w.length<4?w:w.replace(/coes$/,'cao').replace(/oes$/,'ao').replace(/eis$/,'el').replace(/([aeiou])s$/,'$1');
+const sing=w=>w.length<4?w:w.replace(/coes$/,'cao').replace(/oes$/,'ao').replace(/(..)eis$/,'$1el').replace(/([aeiou])s$/,'$1');
 const GVAZ=new Set('a o as os e de da do das dos com em no na para carro carros'.split(' '));
 const GSIN={espingarda:'escopeta',shotgun:'escopeta',rifle:'fuzi',sniper:'fuzis de precisao',viatura:'policia',policial:'policia',caminhonete:'picape',pickup:'picape',vw:'volkswagen',chevy:'chevrolet',jetski:'jet ski',trofeus:'trofeu',moises:'moses'};
 /* uma letra a mais, a menos ou trocada */
-const quase=(a,b)=>{ if(Math.abs(a.length-b.length)>1) return false; let i=0; while(i<a.length&&a[i]===b[i]) i++; let x=a.length, y=b.length; while(x>i&&y>i&&a[x-1]===b[y-1]){ x--; y--; } return x-i<=1&&y-i<=1; };
+const quase=(a,b)=>{ if(a[0]!==b[0]||Math.abs(a.length-b.length)>1) return false; let i=0; while(i<a.length&&a[i]===b[i]) i++; let x=a.length, y=b.length; while(x>i&&y>i&&a[x-1]===b[y-1]){ x--; y--; } return x-i<=1&&y-i<=1; };
 let GTUDO='';
 function gSearch(){ const q=norm($('#gq').value.trim()), box=$('#gres'); if(q.length<2){ box.hidden=true; $('#hbody').hidden=false; return; }
-  if(!GIDX) gBuild(); const w0=q.split(/\s+/), w1=w0.filter(w=>!GVAZ.has(w)), ws=(w1.length?w1:w0).map(w=>[...new Set([w,sing(w),w.replace(/-/g,''),GSIN[w]||w])]);
+  if(!GIDX) gBuild(); const w0=q.split(/\s+/), w1=w0.filter(w=>!GVAZ.has(w)), ws=(w1.length?w1:w0).map(w=>[...new Set([w,sing(w),w.replace(/-/g,''),w.replace(/-/g,' '),GSIN[w]||w])].map(v=>v.trim()).filter(Boolean)).filter(A=>A.length);
+  if(!ws.length){ box.innerHTML='<p class="none">Nada encontrado. Tente outro nome.</p>'; box.hidden=false; $('#hbody').hidden=true; return; }
   const tem=(x,f)=>ws.every(A=>A.some(f)), acha=erro=>GIDX.map(x=>{
     if(!ws.every(A=>A.some(w=>x.h.includes(w)||x.hs.includes(w))||(erro&&A[0].length>4&&x.W.some(p=>quase(p,A[0]))))) return null;
     const nn=x.g==='Veículos'?x.h:norm(x.n), N=' '+nn.replace(/[^\w']+/g,' ')+' ', H=' '+x.W.join(' ')+' '+x.hs+' ';
     return [x,tem(x,w=>N.includes(' '+w+' '))?0:tem(x,w=>N.includes(' '+w))?1:tem(x,w=>H.includes(' '+w+' '))?2:tem(x,w=>nn.includes(w))?3:4]; }).filter(Boolean);
-  let hits=acha(false); if(!hits.length) hits=acha(true); hits.sort((a,b)=>a[1]-b[1]);
+  let hits=acha(false), par=!hits.length; if(par) hits=acha(true); hits.sort((a,b)=>a[1]-b[1]);
   const G=new Map(); hits.forEach(([x])=>{ if(!G.has(x.g)) G.set(x.g,[]); G.get(x.g).push(x); });
-  window.GHITS=[]; let html='';
-  G.forEach((L,g)=>{ const M=GTUDO===g||L.length<8?L:L.slice(0,6); html+=`<h4>${esc(g)}</h4>`+M.map(x=>{ GHITS.push(x); return `<button data-gi="${GHITS.length-1}">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:`<span class="gi">${x.ic||'•'}</span>`}<span><b>${esc(x.n)}</b><small>${esc(x.s||'')}</small></span></button>`; }).join('')+(M.length<L.length?`<button class="gall" data-gall="${esc(g)}">Ver todos os ${L.length}</button>`:''); });
+  window.GHITS=[]; let html=par&&hits.length?'<p class="none">Nada exato. Parecidos:</p>':'';
+  G.forEach((L,g)=>{ const M=GTUDO===g||L.length<8?L:L.slice(0,6); html+=`<h4>${esc(g)}</h4>`+M.map(x=>{ GHITS.push(x); return `<button data-gi="${GHITS.length-1}">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:`<span class="gi">${x.ic||'•'}</span>`}<span><b>${esc(x.n)}</b><small>${esc(x.s||'')}</small></span></button>`; }).join('')+(M.length<L.length?`<button class="gall" data-gall="${esc(g)}">Ver tudo (${L.length})</button>`:''); });
   box.innerHTML=html||'<p class="none">Nada encontrado. Tente outro nome.</p>'; box.hidden=false; $('#hbody').hidden=true; }
 $('#gq').addEventListener('input',()=>{ GTUDO=''; gSearch(); });
 function goMapXY(x,y){ setTab('m'); requestAnimationFrame(()=>{ const F0=mFull(), w=F0.w/6, h=F0.h/6; MV={x:x-w/2,y:-y-h/2,w,h}; mSetVB(); }); }
