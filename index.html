@@ -671,7 +671,6 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 <symbol id="ic-alert" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r=".6"/></symbol>
 <symbol id="ic-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></symbol>
 <symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3M8 20h8"/></symbol>
-<symbol id="ic-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/></symbol>
 <symbol id="ic-radio" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8 17 3.5"/><circle cx="15.5" cy="14" r="3"/><path d="M6.5 12h3M6.5 15h3"/></symbol>
 <symbol id="ic-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="5.5" ry="2.5"/><path d="M3.5 7v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5V7"/><path d="M9.5 15.8c.9.5 2.2.7 3.5.7 3 0 5.5-1.1 5.5-2.5v-4c0-1.2-1.6-2.1-4-2.4M18.5 14v4c0 1.4-2.5 2.5-5.5 2.5S7.5 19.4 7.5 18v-2"/></symbol>
 <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
@@ -763,10 +762,8 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
         <button class="chip" data-f="faltam" aria-pressed="false">Ainda não tenho</button>
         <button class="chip" data-f="quero" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#ic-star"/></svg>Quero</button>
         <button class="chip" data-f="unicas" aria-pressed="false">Com versão única</button>
-        <button class="chip" data-f="comreal" aria-pressed="false">Com modelo real</button>
         <button class="chip" data-f="novos" aria-pressed="false">Novos no VI</button>
         <button class="chip" data-f="variantes" aria-pressed="false">Polícia e serviço</button>
-        <button class="chip" id="vitall"><svg class="ico" aria-hidden="true"><use href="#ic-play"/></svg>Modo vitrine</button>
         <span class="count" id="vcount"></span>
       </div>
     </div>
@@ -799,8 +796,6 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
         <button class="chip" data-f="quero" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#ic-star"/></svg>Quero</button>
         <button class="chip" data-f="perdivel" aria-pressed="false">Perdíveis</button>
         <button class="chip" data-f="edicao" aria-pressed="false">Ultimate e GTA+</button>
-        <button class="chip" data-f="mapa" aria-pressed="false">Com ponto exato</button>
-        <button class="chip" data-f="semponto" aria-pressed="false">Sem ponto exato</button>
         <span class="count" id="ucount"></span>
       </div>
     </div>
@@ -831,7 +826,6 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
         <button class="chip" data-f="todos" aria-pressed="true">Todas</button>
         <button class="chip" data-f="unicas" aria-pressed="false">Com versão única</button>
         <button class="chip" data-f="tenho" aria-pressed="false">Versões únicas que tenho</button>
-        <button class="chip" data-f="comreal" aria-pressed="false">Com arma real</button>
         <span class="count" id="wcount"></span>
       </div>
     </div>
@@ -880,21 +874,21 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
       <div class="mctl"><button id="mzin" aria-label="Aproximar">+</button><button id="mzout" aria-label="Afastar">−</button><button id="mreset" aria-label="Ver tudo">⟲</button><button id="mme" aria-label="Marcar onde estou" title="Marcar onde estou"><svg class="ico" aria-hidden="true" style="width:20px;height:20px"><use href="#ic-pin"/></svg></button></div>
       <button class="legbtn" id="legbtn" aria-expanded="false">Legenda</button><div class="mleg" id="mleg" hidden><span><i class="lg u"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-car"/></svg></i>Veículo único</span><span><i class="lg w"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-gun"/></svg></i>Arma única</span><span><i class="lg e"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-money"/></svg></i>Randy</span><span><i class="lg e"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-box"/></svg></i>Moses</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-home"/></svg></i>Esconderijo</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-park"/></svg></i>Garagem</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-spray"/></svg></i>Pay 'n' Spray</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-wrench"/></svg></i>Oficina</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-target"/></svg></i>Ammu-Nation</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-gem"/></svg></i>Receptador</span><span><i class="lg s"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-key"/></svg></i>Aluguel</span><span><i class="lg got"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use x="-12" y="-12" width="24" height="24" href="#i-ok"/></svg></i>Já peguei</span><span><i class="lg ap"></i>Aproximado</span></div>
     </div>
-    <div class="mymap"><button class="ghost" id="mymapbtn">🗺️ Usar print do mapa do jogo</button><button class="ghost" id="mymapdel" hidden>Voltar ao mapa oficial</button><input type="file" id="mymapfile" accept="image/*" hidden><span class="sync" id="mymapmsg">Use o arquivo leonida-mapa.jpg (já se alinha sozinho) ou um print do mapa inteiro do jogo. Fica só no seu aparelho.</span></div>
     <div id="mnear"></div>
-    <div class="minfo" id="minfo"><p class="sync">Toque num ponto para ver foto, local exato e como conseguir. Arraste para mover, use dois dedos ou a roda do mouse para dar zoom.</p></div>
-    <p class="sync">Mapa base: pôster oficial "The Great State of Leonida" da Rockstar Games (arte da Rockstar, usada aqui para uso pessoal), sem a legenda e o selo, alinhado com os pontos. Aproxime para ver as ruas com mais detalhe. Posições: <a href="https://gta6map.io/pt" target="_blank" rel="noopener">gta6map.io</a>, lidas em 29/11/2026.</p>
+    <div class="minfo" id="minfo"><p class="sync">Toque num ponto para ver foto e como conseguir.</p></div>
+    <div class="mymap"><button class="ghost" id="mymapbtn">🗺️ Usar print do mapa do jogo</button><button class="ghost" id="mymapdel" hidden>Voltar ao mapa oficial</button><input type="file" id="mymapfile" accept="image/*" hidden><span class="sync" id="mymapmsg"></span></div>
+    <p class="sync">Mapa: pôster oficial da Rockstar Games. Posições: <a href="https://gta6map.io/pt" target="_blank" rel="noopener">gta6map.io</a>, 29/11/2026.</p>
   </section>
 
   <!-- PLATINA -->
   <section id="t-p" hidden>
-    <div class="regras" id="pcap"></div>
     <div class="seg pseg" id="pseg"><button data-ps="t" aria-pressed="true">Troféus</button><button data-ps="c" aria-pressed="false">100%</button><button data-ps="d" aria-pressed="false">Dicas</button></div>
     <div data-pane="t">
+      <div class="regras" id="pcap" style="margin-top:12px"></div>
       <div class="row" id="pchips" style="margin-top:12px"><button class="chip" data-f="faltam" aria-pressed="true">Faltam</button><button class="chip" data-f="feitos" aria-pressed="false">Conquistados</button><button class="chip" data-f="todos" aria-pressed="false">Todos</button></div>
       <main class="grid small" id="pgrid"></main>
       <p class="sync">Fontes: <a href="https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/" target="_blank" rel="noopener">PowerPyx</a>, <a href="https://www.gtabase.com/articles/gta-6/gta-6-achievements-trophies-list-ps5-xbox-series" target="_blank" rel="noopener">GTABase</a> e <a href="https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap" target="_blank" rel="noopener">Push Square</a>, lidas em 24/12/2026.</p>
-      <div class="psum" id="psum"></div>
+      <div class="row" style="margin-top:16px"><button class="ghost" id="pnotion">📋 Copiar resumo para o Notion</button></div>
       <div id="ptl"></div>
     </div>
     <div data-pane="c" hidden>
@@ -933,8 +927,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
   </section>
 
   <footer>
-    <p><b>Fontes.</b> Veículos, armas, modelo real e fotos do jogo: <a href="https://gta.wiki/w/Vehicles_in_GTA_VI" target="_blank" rel="noopener">GTA Wiki</a> (CC BY-NC-SA 3.0), 28/11/2026. Fotos reais e fichas técnicas: Wikipedia e Wikimedia Commons, com autor e licença em cada ficha. Versões únicas: AllThings.How e theclick.gg (resumidas). Fotos das versões únicas, parte das fotos do jogo e links de stats: <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase</a> (uso pessoal autorizado; cada foto indica a fonte e leva à página de origem). Algumas fotos que faltavam: <a href="https://metaforge.app/gta-6/database/vehicles" target="_blank" rel="noopener">MetaForge</a> (uso pessoal autorizado). Armas únicas: Output Lag. Mapa e locais exatos: gta6map.io. Local de 19 armas únicas, troféus, 100% e perdíveis: GTABase e PowerPyx, com GameRiv, FandomWire e games.gg na conferência.</p>
-    <p>Quando a GTA Wiki ainda descreve a versão de jogos anteriores, a ficha avisa. Algumas fotos do jogo ainda são pequenas na fonte (a GTA Wiki não tem versão maior); seus prints substituem a foto do jogo quando você adiciona.</p>
+    <details><summary>Fontes e créditos</summary><p>Veículos, armas, modelo real e fotos do jogo: <a href="https://gta.wiki/w/Vehicles_in_GTA_VI" target="_blank" rel="noopener">GTA Wiki</a> (CC BY-NC-SA 3.0), 28/11/2026. Fotos reais e fichas técnicas: Wikipedia e Wikimedia Commons, com autor e licença em cada ficha. Versões únicas: AllThings.How e theclick.gg (resumidas). Fotos das versões únicas, parte das fotos do jogo e links de stats: <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase</a> (uso pessoal autorizado; cada foto indica a fonte e leva à página de origem). Algumas fotos que faltavam: <a href="https://metaforge.app/gta-6/database/vehicles" target="_blank" rel="noopener">MetaForge</a> (uso pessoal autorizado). Armas únicas: Output Lag. Mapa e locais exatos: gta6map.io. Local de 19 armas únicas, troféus, 100% e perdíveis: GTABase e PowerPyx, com GameRiv, FandomWire e games.gg na conferência.</p></details>
   </footer>
 </div>
 
@@ -984,7 +977,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 const PRF=(()=>{ try{ const p=localStorage.getItem('leonida-perfil')||''; return /^[a-z0-9]{1,16}$/.test(p)?p:''; }catch(e){ return ''; } })();
 const PK=k=>PRF?k.replace(/^leonida-/,'leonida@'+PRF+'-'):k;
 const VAR={police:'Polícia',taxi:'Táxi',lifeguard:'Salva-vidas','monster truck':'Monster truck','ambulância aérea':'Ambulância aérea',civil:'Civil'};
-let VTOK=0, CTY={},LASTV=[],V=[],U=[],W=[],IDX={},UBY={},TAB='v';
+let VTOK=0, LASTV=[],V=[],U=[],W=[],IDX={},UBY={},TAB='v';
 const S={v:new Set(),u:new Set(),w:new Set(),t:new Set(),i:new Set(),pk:new Set(),c:new Set()}; let VAL={}, PR={}, MY={};
 const GB=s=>'https://www.gtabase.com/gta-6/vehicles/'+encodeURIComponent(s);
 const ic=(n,c='')=>`<svg class="ico ${c}" aria-hidden="true"><use href="#ic-${n}"/></svg>`;
@@ -1037,7 +1030,7 @@ function vMore(d){
   us.forEach(u=>{ if(MY['u'+u.k]&&S.u.has(u.k)) notes.push(`<b>${esc(u.n)}:</b> ${esc(MY['u'+u.k])}`); }); if(d.garagem&&d.garagem.n&&isDono()) notes.push(`<b>Seu Diário:</b> ${esc(d.garagem.n)}`);
   if(d.nota) notes.push(`<b>Fontes:</b> ${esc(d.nota)}`);
   if(d.escopo!=='VI'&&d.real) notes.push(`<b>Atenção:</b> a GTA Wiki descreve este a partir de jogos anteriores; no VI pode ter mudanças.`);
-  const onde=(d.onde||d.mf||d.gb)?`<div class="onde"><b>Como conseguir</b>${d.onde?esc(d.onde)+' <span class="sync">(GTA Wiki)</span>':''}${d.mf?`${d.onde?'<br>':''}<a href="https://metaforge.app/gta-6/database/vehicles/${esc(d.mf)}" target="_blank" rel="noopener">Velocidade, preço e onde achar (Metaforge) ↗</a>`:''}${d.gb?`<br><a href="${GB(d.gb)}" target="_blank" rel="noopener">Stats e fotos no GTABase ↗</a>`:''}</div>`:'';
+  const onde=d.onde?`<div class="onde"><b>Como conseguir</b>${esc(d.onde)} <span class="sync">(GTA Wiki)</span></div>`:'';
   const ri=d.realImg, cred=ri&&d.rImg?`Foto real: ${esc(ri.autor||'autor não informado')}, ${esc(ri.lic||'licença não informada')} (<a href="${esc(safeUrl(ri.page))}" target="_blank" rel="noopener">Commons</a>).`:'';
   const gcred=d.gameImg?`Foto do jogo: <a href="${esc(safeUrl(d.gameImg.page))}" target="_blank" rel="noopener">${esc(d.gameImg.src||'GTA Wiki')}</a>.`:'';
   return `${onde}${notes.map(n=>`<div class="nota">${n}</div>`).join('')}${un}
@@ -1070,7 +1063,7 @@ function renderV(){ tipoCounts();
   let L=V.filter(d=>{ if(TP.vtipo&&d.tp!==TP.vtipo) return false;
     if(c&&d.classe!==c) return false; if(f&&d.fab!==f) return false;
     if(fl==='garagem'&&!S.v.has(d.id)) return false; if(fl==='quero'&&!S.i.has('v'+d.id)) return false; if(fl==='faltam'&&S.v.has(d.id)) return false;
-    if(fl==='unicas'&&!d.unicas.length) return false; if(fl==='comreal'&&!d.real) return false;
+    if(fl==='unicas'&&!d.unicas.length) return false;
     if(fl==='novos'&&!d.novo) return false; if(fl==='variantes'&&!d.variante&&!/Emergência|Industriais/.test(d.classe)) return false;
     if(q){ const h=norm(fullName(d)+' '+d.fab+' '+(d.real||'')+' '+d.unicas.map(k=>UBY[k]?.n||'').join(' ')+' '+d.classe+' '+(d.carrJogo||'')); if(!q.split(/\s+/).every(t=>h.includes(t))) return false; }
     return true;});
@@ -1089,7 +1082,9 @@ function renderV(){ tipoCounts();
 const MB={x0:-9400,x1:3000,y0:-8500,y1:9400};
 const pctX=x=>(100*(x-MB.x0)/(MB.x1-MB.x0)).toFixed(2)+'%', pctY=y=>(100*(MB.y1-y)/(MB.y1-MB.y0)).toFixed(2)+'%';
 function mini(loc,ref){ return loc?`<button class="mini" data-goto-map="${esc(ref)}" style="--x:${pctX(loc[0])};--y:${pctY(loc[1])}" aria-label="Abrir no mapa"><i></i><span>abrir mapa</span></button>`:''; }
-function locBlock(loc,ref,mp,spoil,ap){ if(!loc&&!mp) return ''; if(ap) return `<div class="locrow">${mini(loc,ref).replace('abrir mapa','área aproximada')}<div class="exato"><b>Área aproximada</b>Ainda sem ponto exato nos mapas abertos. O ponto marca ${esc(ap)}, não o lugar exato. Chegando lá, use a dica acima, o WAiNK e o menu Progresso do jogo.</div></div>`; return `<div class="locrow">${mini(loc,ref)||'<span></span>'}<div class="exato"><b>Local exato</b><span class="${spoil?'spoil':''}" data-reveal>${esc(mp||'Sem ponto no mapa ainda.')}</span></div></div>`; }
+// corta a apresentação e a ficha repetida que vêm antes e depois da frase que diz onde está
+const curt=t=>{ const o=String(t||''); return o.replace(/^.*? é um veículo de destaque[^.]*\.\s+/,'').replace(/\s*Faz parte da coleção [^.]*\.$/,'').replace(/\s*Classe: .*?Estado da lataria: [^.]*\./,'').trim()||o; };
+function locBlock(loc,ref,mp,spoil,ap,tit){ if(!loc&&!mp) return ''; if(ap) return `<div class="locrow">${mini(loc,ref).replace('abrir mapa','área aproximada')}<div class="exato"><b>Área aproximada</b>Ainda sem ponto exato nos mapas abertos. O ponto marca ${esc(ap)}, não o lugar exato. Chegando lá, use a dica acima, o WAiNK e o menu Progresso do jogo.</div></div>`; return `<div class="locrow">${mini(loc,ref)||'<span></span>'}<div class="exato"><b>${tit||'Local exato'}</b><span class="${spoil?'spoil':''}" data-reveal>${esc(curt(mp)||'Sem ponto no mapa ainda.')}</span></div></div>`; }
 let LAND='';
 function makeLand(LP){
   try{ const U0=60, w0=Math.ceil((MB.x1-MB.x0)/U0), h0=Math.ceil((MB.y1-MB.y0)/U0);
@@ -1173,7 +1168,7 @@ function ucard(u){
   const p=printPic(key,'Seu print')||`<div class="pic game${sp?' spoil':''}"${sp?' data-reveal':''}><span class="lab">${il}</span>${ik?`<img data-k="${esc(ik)}" alt="${esc(sp?'Versão única da história':u.n)}" decoding="async">`:'<div class="none">Sem foto</div>'}</div>`;
   const np=(PR[key]||[]).length;
   return `<article class="card${have?' own':''}" data-rk="u:${esc(u.k)}">
-    <div class="head"><div><div class="fab">${esc(u.cat)}</div><h2 class="nome ${sp?'spoil':''}" data-reveal>${esc(u.n)}</h2></div><div class="badges">${badges.join('')}</div></div>
+    <div class="head"><div><div class="fab">${esc([u.cat,u.area].filter(Boolean).join(' · '))}</div><h2 class="nome ${sp?'spoil':''}" data-reveal>${esc(u.n)}</h2></div><div class="badges">${badges.join('')}</div></div>
     <div class="pics one">${p}</div>
     <div class="body">
       <div class="onde"><b>O que é e onde fica</b><span class="${sp?'spoil':''}" data-reveal>${esc(u.como)}</span></div>
@@ -1199,7 +1194,7 @@ function wucard(o){
 }
 function renderUW(){
   const q=norm($('#uq').value.trim()), fl=F.u, all=WU();
-  const base=all.filter(o=>{ const h=S.w.has(o.key); if(fl==='quero') return false; if(fl==='tenho'&&!h) return false; if(fl==='faltam'&&h) return false; if(fl==='perdivel'&&!o.x.perdivel) return false; if(fl==='edicao'&&!o.x.edicao) return false; if(fl==='mapa'&&!o.x.loc) return false; if(fl==='semponto'&&o.x.loc) return false;
+  const base=all.filter(o=>{ const h=S.w.has(o.key); if(fl==='quero') return false; if(fl==='tenho'&&!h) return false; if(fl==='faltam'&&h) return false; if(fl==='perdivel'&&!o.x.perdivel) return false; if(fl==='edicao'&&!o.x.edicao) return false;
     if(q){ const t=norm(o.x.n+' '+o.w.nome+' '+o.w.cat+' '+(o.x.t||'')+' '+(o.x.mp||'')); if(!q.split(/\s+/).every(z=>t.includes(z))) return false;} return true;});
   const cats=[...new Set(all.map(o=>o.w.cat))];
   const tile=(c,L)=>{const got=L.filter(o=>S.w.has(o.key)).length; return `<button class="pg" data-cat="${esc(c)}" aria-pressed="${UCAT===c}"><b>${esc(c||'Todas')}</b><div class="sync">${got} de ${L.length}</div><div class="meter"><i style="width:${L.length?100*got/L.length:0}%"></i></div></button>`;};
@@ -1212,7 +1207,7 @@ function renderU(){
   $('#uarea').hidden=UMODE==='w'; $('#utipo').hidden=UMODE==='w'; $('#uchips [data-f="quero"]').hidden=UMODE==='w'; if(UMODE==='w'&&F.u==='quero'){ F.u='todos'; press('#uchips','data-f','todos'); } $$('#umode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===UMODE));
   if(UMODE==='w') return renderUW(); $('#uprog').classList.add('ustrip');
   const q=norm($('#uq').value.trim()), a=$('#uarea').value, fl=F.u;
-  const base=U.filter(u=>{ if(a&&u.area!==a) return false; if(TP.utipo&&vtp(u.base)!==TP.utipo) return false; if(fl==='tenho'&&!S.u.has(u.k)) return false; if(fl==='quero'&&!S.i.has('u'+u.k)) return false; if(fl==='faltam'&&S.u.has(u.k)) return false; if(fl==='perdivel'&&!u.perdivel) return false; if(fl==='edicao'&&!u.edicao) return false; if(fl==='mapa'&&!u.loc) return false; if(fl==='semponto'&&u.loc) return false;
+  const base=U.filter(u=>{ if(a&&u.area!==a) return false; if(TP.utipo&&vtp(u.base)!==TP.utipo) return false; if(fl==='tenho'&&!S.u.has(u.k)) return false; if(fl==='quero'&&!S.i.has('u'+u.k)) return false; if(fl==='faltam'&&S.u.has(u.k)) return false; if(fl==='perdivel'&&!u.perdivel) return false; if(fl==='edicao'&&!u.edicao) return false;
     if(q){ const b=V.find(d=>d.id===u.base); const h=norm(u.n+' '+u.cat+' '+u.area+' '+u.como+' '+(u.mp||'')+' '+(b?b.nome+' '+(b.real||''):'')); if(!q.split(/\s+/).every(t=>h.includes(t))) return false; } return true; });
   const cats=[...new Set(U.map(u=>u.cat))].map(c=>{ const all=U.filter(u=>u.cat===c); return {c,all,got:all.filter(u=>S.u.has(u.k)).length}; }).sort((a,b)=>((a.got===a.all.length)-(b.got===b.all.length))||(b.got/b.all.length-a.got/a.all.length)||a.c.localeCompare(b.c));
   const pth=L=>{ const u=L.find(x=>x.img&&!x.spoiler); return u?` style="background-image:url('img/${esc(u.img)}.webp')"`:''; };
@@ -1245,11 +1240,10 @@ function wcard(w){
   const got=w.unicas.filter((x,i)=>S.w.has(w.k+':'+i)).length, key='w:'+w.k, badges=[];
   if(w.unicas.length) badges.push(`<span class="b">${w.unicas.length} única${w.unicas.length>1?'s':''}</span>`);
   if(got) badges.push(`<span class="b own">Tem ${got}</span>`);
-  badges.push(`<span class="b">${esc(w.cat)}</span>`);
   const p=printPic(key,'Seu print')||`<div class="pic contain"><span class="lab">Jogo</span>${w.img?`<img data-k="${esc(w.img)}" alt="${esc(w.nome)}">`:'<div class="none">Sem foto oficial na GTA Wiki</div>'}</div>`;
   const np=(PR[key]||[]).length;
   return `<article class="card${got?' own':''}">
-    <div class="head"><div><div class="fab">${esc(w.orig||w.cat)}</div><h2 class="nome">${esc(w.nome)}</h2></div><div class="badges">${badges.join('')}</div></div>
+    <div class="head"><div><div class="fab">${esc(w.cat)}</div><h2 class="nome">${esc(w.nome)}</h2></div><div class="badges">${badges.join('')}</div></div>
     <div class="pics one">${p}</div>
     <div class="body">
       ${w.real?`<div class="real-name"><small>Baseada em</small>${esc(w.real)}</div>`:`<div class="real-name unk"><small>Baseada em</small>Sem arma real confirmada na GTA Wiki</div>`}
@@ -1257,12 +1251,11 @@ function wcard(w){
       ${w.nota?`<div class="nota"><b>Dica:</b> ${esc(w.nota)}</div>`:''}
       ${w.unicas.length?`<div class="unicas"><h4>Versões únicas</h4>${w.unicas.map((x,i)=>`<div class="un" data-rk="w:${esc(w.k)}:${i}"><label><input type="checkbox" data-wu="${esc(w.k)}:${i}" ${S.w.has(w.k+':'+i)?'checked':''}> <b class="${spW(x,w.k+':'+i)?'spoil':''}" data-reveal>${esc(x.n)}</b></label>${x.perdivel?' <span class="b warn">Perdível</span>':''}${x.edicao?' <span class="b">Ultimate</span>':''}${x.aleatorio?' <span class="b">Evento aleatório</span>':''}<br>${x.cap?`<span class="sync">${esc(x.cap)}</span> · `:''}<span class="${spW(x,w.k+':'+i)?'spoil':''}" data-reveal>${esc(x.t)}</span>${(x.loc||x.aloc)?` <button class="linkbtn" data-goto-map="w:${esc(w.k)}:${i}">📍 Ver no mapa${x.loc?'':' (aprox.)'}</button>`:''}</div>`).join('')}</div>`:`<div class="onde"><b>Como conseguir</b>Compre na Ammu-Nation (a loja libera mais armas conforme você compra) ou pegue de inimigos.</div>`}
       <div class="btns"><button class="ghost" data-prints="${key}" data-title="${esc(w.nome)}">Prints${np?` (${np})`:''}</button></div>
-      ${w.imgPage?`<div class="sync">Imagem: <a href="${esc(safeUrl(w.imgPage))}" target="_blank" rel="noopener">GTA Wiki</a></div>`:''}
     </div></article>`;
 }
 function renderW(){
   const q=norm($('#wq').value.trim()), c=$('#wcat').value, fl=F.w;
-  const L=W.filter(w=>{ if(c&&w.cat!==c) return false; if(fl==='unicas'&&!w.unicas.length) return false; if(fl==='comreal'&&!w.real) return false; if(fl==='tenho'&&!w.unicas.some((x,i)=>S.w.has(w.k+':'+i))) return false;
+  const L=W.filter(w=>{ if(c&&w.cat!==c) return false; if(fl==='unicas'&&!w.unicas.length) return false; if(fl==='tenho'&&!w.unicas.some((x,i)=>S.w.has(w.k+':'+i))) return false;
     if(q){ const h=norm(w.nome+' '+(w.orig||'')+' '+w.cat+' '+(w.real||'')+' '+w.unicas.map(x=>x.n).join(' ')); if(!q.split(/\s+/).every(t=>h.includes(t))) return false;} return true;});
   L.sort((x,y)=>(y.unicas.length>0)-(x.unicas.length>0)||(x.cat==='Corpo a corpo')-(y.cat==='Corpo a corpo')||(!!y.img)-(!!x.img));
   $('#wcount').textContent=`${L.length} de ${W.length}`;
@@ -1407,7 +1400,7 @@ function ecard(e){
   const v=V.find(d=>d.id===e.v);
   const p=v?(printPic('v'+v.id,'Seu print')||picHTML(v.gImg,'Jogo','game',fullName(v),'Sem foto')):'';
   return `<article class="card"><div class="head"><div><div class="fab">${e.who==='randy'?'Lista de desejos do Randy':'Veículos para o Moses'}</div><h2 class="nome">${esc(e.n)}</h2></div></div>
-    ${p?`<div class="pics one">${p}</div>`:''}<div class="body">${locBlock(e.loc,'e:'+e.id,e.t)}
+    ${p?`<div class="pics one">${p}</div>`:''}<div class="body">${locBlock(e.loc,'e:'+e.id,e.t,false,'',e.ref?'Onde procurar':'')}
     ${v?`<div class="sync">Ficha do modelo: <button class="linkbtn" data-goto-v="${v.id}">${esc(fullName(v))}</button>${v.real?' · real: '+esc(v.real):''}</div>`:''}</div></article>`;
 }
 
@@ -1452,7 +1445,6 @@ let TROF=[], CEM=[], DICAS=[], DES=[], CAP=0, CAPD='', PSEG='t'; F.p='faltam'; F
 const spT=t=>!!t.oc&&!S.t.has(t.k)&&!REV.has('t:'+t.k);
 const cemDone=x=>x.k==='hist'?CAP>5:S.c.has(x.k);
 const cemPct=()=>CEM.reduce((n,x)=>n+(cemDone(x)?x.p:0),0);
-const capN=n=>n>5?'pós-história':'Cap. '+n;
 function pSeg(p){ PSEG=p; $$('#pseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ps===p)); $$('#t-p [data-pane]').forEach(x=>x.hidden=x.dataset.pane!==p); }
 $('#pseg').addEventListener('click',e=>{ const b=e.target.closest('[data-ps]'); if(b) pSeg(b.dataset.ps); });
 $('#cchips').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; F.c=b.dataset.f; renderP(); });
@@ -1474,20 +1466,7 @@ function renderP(){
   const feitos=TROF.filter(t=>S.t.has(t.k)).length;
   $('#pcap').innerHTML=`<h3 class="nome" style="font-size:22px;margin:6px 0">Rumo à platina</h3>
     <div class="pbar" role="img" aria-label="${feitos} de ${TROF.length} troféus"><i style="width:${TROF.length?feitos/TROF.length*100:0}%"></i></div>
-    <p style="margin:8px 0 0"><b>${feitos} de ${TROF.length}</b> troféus que dependem de você. Os outros 12 saem sozinhos com a história. Nenhum é perdível segundo PowerPyx, GTABase e Push Square. Só não use códigos: eles desligam os troféus.</p>`;
-  { const bar=(l,n,t,go,sub)=>`<button class="ps"${go?` data-psgo="${go}"`:''}><span class="pl"><b>${esc(l)}</b><span>${n} de ${t}${t?` · ${Math.round(100*n/t)}%`:''}</span></span><span class="meter"><i style="width:${t?100*n/t:0}%"></i></span>${sub?`<small>${sub}</small>`:''}</button>`;
-    const pk=pkItems(), npk=pk.filter(pkDone).length;
-    const nwt=W.reduce((n,w)=>n+w.unicas.length,0), qv=[...S.i].filter(k=>k[0]==='v'&&!S.v.has(+k.slice(1))).length, qu=[...S.i].filter(k=>k[0]==='u'&&!S.u.has(k.slice(1))).length;
-    const cats={}; U.forEach(u=>{ if(!u.cat) return; const c=cats[u.cat]||(cats[u.cat]={t:0,n:0,f:[]}); c.t++; if(S.u.has(u.k)) c.n++; else if(!spU(u)) c.f.push(u.n); });
-    const cl=Object.entries(cats).sort((a,b)=>(b[1].n/b[1].t-a[1].n/a[1].t)||a[0].localeCompare(b[0]));
-    $('#psum').innerHTML=`<h3 class="nome" style="font-size:20px;margin:16px 0 8px">Resumo do progresso</h3><div class="psg">
-      ${(pk.length?bar('Perdíveis do Cap. '+CAP,npk,pk.length,'pk',npk<pk.length?'Faça antes de fechar o capítulo':'Tudo garantido'):'')}
-      ${bar('Versões únicas',U.filter(u=>S.u.has(u.k)).length,U.length,'u')}
-      ${bar('Armas únicas',S.w.size,nwt,'w')}
-      ${bar('Veículos na garagem',S.v.size,V.length,'v')}
-    </div>${qv+qu?`<p class="sync" style="margin:8px 0 0">⭐ Na sua lista "Quero" ${qv+qu===1?'falta':'faltam'} ${[qv&&qv+(qv===1?' veículo':' veículos'),qu&&qu+(qu===1?' versão única':' versões únicas')].filter(Boolean).join(' e ')}. Use a "Rota dos Quero" no mapa.</p>`:''}
-    <div class="row" style="margin-top:10px"><button class="ghost" id="pnotion">📋 Copiar resumo para o Notion</button></div>
-    <h4 style="margin:16px 0 6px">Coleções de versões únicas</h4><div class="psc">${cl.map(([c,o])=>`<button class="pc${o.n===o.t?' done':''}" data-pscat="${esc(c)}"><span class="pl"><b>${esc(c)}</b><span>${o.n===o.t?'✓ Completa':o.n+' de '+o.t}</span></span><span class="meter"><i style="width:${100*o.n/o.t}%"></i></span>${o.n<o.t&&o.f.length?`<small>Faltam: ${esc(o.f.slice(0,4).join(', '))}${o.f.length>4?' e mais '+(o.f.length-4):''}</small>`:''}</button>`).join('')}</div>`; }
+    <p style="margin:8px 0 0"><b>${feitos} de ${TROF.length}</b> troféus que dependem de você. Os outros 12 saem com a história. Nenhum é perdível. Não use códigos: eles desligam os troféus.</p>`;
   const L=TROF.filter(t=>{const h=S.t.has(t.k); return F.p==='faltam'?!h:F.p==='feitos'?h:true;});
   $('#pgrid').innerHTML=L.map(t=>{ const h=S.t.has(t.k), sp=spT(t), c=sp?' spoil':''; return `<article class="card${h?' own':''}" data-rk="t:${esc(t.k)}"><div class="head"><div><div class="fab">Troféu ${esc(t.tier)}${t.oc?' · oculto':''}${t.cap>CAP?` · a partir do Cap. ${t.cap}`:''}</div><h2 class="nome${c}"${sp?' data-reveal':''}>${esc(t.n)}</h2></div><div class="badges">${h?'<span class="b own">Conquistado</span>':''}</div></div>
     <div class="body"><div class="onde"><b>Como conseguir${sp?' (toque para ver)':''}</b><span class="${sp?'spoil':''}"${sp?' data-reveal':''}>${esc(t.t)}</span></div><div class="btns"><button class="own-btn" data-ownt="${esc(t.k)}" aria-pressed="${h}">${h?'✓ Conquistado':'Marcar como conquistado'}</button></div></div></article>`; }).join('')||'<p class="empty">Nada aqui.</p>';
@@ -1588,8 +1567,7 @@ function goTab(t,{q='',f='todos',cat=''}={}){
   if(t==='w'){ $('#wcat').value=''; $('#wq').value=q; }
   if(t==='o'){ OST=-1; $('#oq').value=q; }
   setTab(t); window.scrollTo({top:0}); }
-$('#psum').addEventListener('click',e=>{ if(e.target.closest('#pnotion')){ notionCopy(); return; } const c=e.target.closest('[data-pscat]'); if(c){ goTab('u',{cat:c.dataset.pscat}); return; }
-  const g=e.target.closest('[data-psgo]'); if(!g) return; const t=g.dataset.psgo; if(t==='pk'){ $('#pkbar').click(); return; } goTab(t,t==='v'?{f:'garagem'}:{}); });
+$('#pnotion').addEventListener('click',()=>notionCopy());
 $('#uprog').addEventListener('click',e=>{const b=e.target.closest('.pg'); if(!b) return; UCAT=b.dataset.cat; renderU();});
 
 /* ---------- salvar ---------- */
@@ -1648,10 +1626,9 @@ function vitDraw(){
   img.alt=fullName(d);
   $('#vitfab').textContent=(d.fab||'')+' · '+d.classe+(d.ano?' · '+d.ano:''); $('#vnome').textContent=fullName(d);
   $('#vsub').textContent=d.real?'Baseado em '+d.real:'Sem modelo real específico'; 
-  const us=d.unicas.map(k=>UBY[k]).filter(Boolean).filter(u=>!spU(u));
-  $('#vun').innerHTML=us.length?`<b style="color:var(--accent)">Versões únicas:</b> ${us.map(u=>esc(u.n)).join(' · ')}`:'';
+  $('#vun').innerHTML='';
   const rs=d.realSpecs||{};
-  $('#vspec').innerHTML=`<table class="cmp"><tbody><tr><th scope="row">Tipo no jogo</th><td>${esc(d.carrJogo)||'—'}</td></tr>${d.resumoReal?`<tr><th scope="row">Real</th><td>${esc(d.resumoReal)}</td></tr>`:''}<tr><th scope="row">Carroceria real</th><td>${esc(rs.carroceria)||'—'}</td></tr><tr><th scope="row">Motor real</th><td>${esc(rs.motor)||'—'}</td></tr><tr><th scope="row">Tração real</th><td>${esc(rs.layout)||'—'}</td></tr><tr><th scope="row">Produção real</th><td>${esc(rs.producao)||'—'}</td></tr><tr><th scope="row">Você tem</th><td>${S.v.has(d.id)?'Sim':'Não'}</td></tr></tbody></table><p class="muted" style="font-size:12px">${VI+1} de ${VLIST.length} · use as setas do teclado ou deslize</p>`;
+  $('#vspec').innerHTML=`<table class="cmp"><tbody><tr><th scope="row">Tipo no jogo</th><td>${esc(d.carrJogo)||'—'}</td></tr>${d.resumoReal?`<tr><th scope="row">Real</th><td>${esc(d.resumoReal)}</td></tr>`:''}${[['Carroceria',rs.carroceria],['Motor',rs.motor],['Tração',rs.layout],['Produção',rs.producao]].filter(x=>x[1]).map(([n,x])=>`<tr><th scope="row">${n} real</th><td>${esc(x)}</td></tr>`).join('')}</tbody></table><p class="muted" style="font-size:12px">${VI+1} de ${VLIST.length}</p>`;
   $('#vmore').innerHTML=vMore(d); vitExtra();
 }
 let VU=''; function setImgK(img,k){ img.removeAttribute('src'); if(k&&k in IDX) pack(IDX[k]).then(p=>{ if(p[k]) img.src=p[k]; }); }
@@ -1695,7 +1672,6 @@ $('#vswap').addEventListener('click',()=>{VSIDE=VSIDE==='g'?'r':'g'; vitShow();}
 $('#vclose').addEventListener('click',()=>$('#vit').close());
 $('#vit').addEventListener('close',()=>{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); });
 $('#vfs').addEventListener('click',()=>{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{$('#vfs').hidden=true}); else $('#vfs').hidden=true; });
-$('#vitall').addEventListener('click',()=>{ if(LASTV.length) vitOpen(LASTV[0].id); else toast('Nenhum veículo com esses filtros.'); });
 document.addEventListener('keydown',e=>{ if(!$('#vit').open||$('#pdlg').open) return; if(e.target.closest('textarea,input,select')||(e.key===' '&&e.target.closest('button,a,summary'))) return; if(e.key==='ArrowRight') vitStep(1); else if(e.key==='ArrowLeft') vitStep(-1); else if(e.key===' '){e.preventDefault(); VSIDE=VSIDE==='g'?'r':'g'; vitShow();} });
 let TX=null; $('#vit').addEventListener('touchstart',e=>{ TX=e.touches.length>1||e.target.closest('#vthumbs,textarea,input')?null:[e.touches[0].clientX,e.touches[0].clientY]; },{passive:true}); $('#vit').addEventListener('touchend',e=>{ if(!TX) return; const dx=e.changedTouches[0].clientX-TX[0], dy=e.changedTouches[0].clientY-TX[1]; TX=null; if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy)) vitStep(dx<0?1:-1); });
 document.addEventListener('keydown',e=>{ const f=e.target.closest&&e.target.closest('[data-flip]'); if(f&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); f.classList.toggle('on'); } });
@@ -1984,10 +1960,10 @@ function renderH(){ const box=$('#hbody'); if(!box) return;
     <div class="minis">${mr('veículos seus',S.v.size,V.length,'garagem')}${mr('versões únicas',nu,U.length,'u')}${mr('armas únicas',S.w.size,nwt,'w')}${mr('do 100% do jogo',cemPct(),100,'cem')}</div>
     <div class="row">${CAP<6?`<button class="own-btn" data-h="cap">${CAP===5?'Terminei a história':'Avancei de capítulo'}</button>`:''}<button class="ghost" data-h="capinfo">${CAP>5?'O que fazer agora':`O que o Cap. ${CAP} libera`}</button></div></div>`;
   if(!pend.length) h+=pkC;
-  h+=`<div class="hc"><h2>${ic('history')}Vistos por último</h2>${rec.length?`<div class="recs">${rec.map(r=>`<button data-hrec="${r.t}:${esc(r.k)}">${r.img?`<img src="${r.img}" alt="" loading="lazy">`:'<img alt="">'}<span>${esc(r.n)}</span></button>`).join('')}</div>`:'<p class="sync">Os carros e versões únicas que você abrir aparecem aqui.</p>'}
+  h+=`<div class="hc">${rec.length?`<h2>${ic('history')}Vistos por último</h2><div class="recs">${rec.map(r=>`<button data-hrec="${r.t}:${esc(r.k)}">${r.img?`<img src="${r.img}" alt="" loading="lazy">`:'<img alt="">'}<span>${esc(r.n)}</span></button>`).join('')}</div>`:''}
     <div class="row"><button class="ghost" data-h="garagem">${ic('garage')}Meus carros (${S.v.size})</button><button class="ghost" data-h="quero">${ic('star')}Quero (${S.i.size})</button></div></div>`;
   const bkWarn=hasData()&&(age<0||age>=7);
-  h+=`<div class="hc${bkWarn?' warn':''}"><h2>${ic('save')}Backup</h2><p>${age<0?'Você ainda não salvou nenhum backup.':age===0?'Último backup: hoje.':`Último backup: há ${age} ${age===1?'dia':'dias'}.`}${bkWarn?' Seu progresso fica só neste aparelho: se o navegador limpar os dados, ele some.':''}</p><p class="sync" style="margin:0">No celular dá para mandar direto para o Google Drive ou Arquivos. O app lembra você toda semana.</p><div class="row"><button class="${bkWarn?'own-btn':'ghost'}" data-h="bk">Salvar backup agora</button><label class="ghost">Importar<input type="file" accept="application/json" hidden data-h="imp"></label></div></div>`;
+  h+=`<div class="hc${bkWarn?' warn':''}"><h2>${ic('save')}Backup</h2><p>${age<0?'Você ainda não salvou nenhum backup.':age===0?'Último backup: hoje.':`Último backup: há ${age} ${age===1?'dia':'dias'}.`}${bkWarn?' Seu progresso fica só neste aparelho: se o navegador limpar os dados, ele some.':''}</p><div class="row"><button class="${bkWarn?'own-btn':'ghost'}" data-h="bk">Salvar backup agora</button><label class="ghost">Importar<input type="file" accept="application/json" hidden data-h="imp"></label></div></div>`;
   h+=`<div class="hc"><h2>${ic('cloud')}Usar sem internet</h2>${OFF?`<p id="offtxt">Baixando… ${OFF.n} de ${OFF.t}</p><div class="prog2"><i id="offbar" style="width:${100*OFF.n/OFF.t}%"></i></div><p class="sync">Pode continuar usando o app. Melhor no Wi-Fi.</p>`:`<p>${offT?'Tudo baixado em '+new Date(offT).toLocaleDateString('pt-BR')+'.':'Baixa todas as fotos e o mapa inteiro (uns 37 MB) para o app funcionar sem internet.'}</p><div class="row"><button class="ghost" data-h="off">${offT?'Baixar de novo':'Baixar tudo'}</button></div>`}</div>`;
   box.innerHTML=h; }
 $('#hbody').addEventListener('click',e=>{ const r=e.target.closest('[data-hrec]'); if(r){ const [t,...k]=r.dataset.hrec.split(':'); if(t==='v') vitOpen(+k.join(':')); else uOpen(k.join(':')); return; }
@@ -2074,7 +2050,7 @@ function bootTab(){ const q=new URLSearchParams(location.search); let t=q.get('t
 const DONO=new URLSearchParams(location.search).has('dono');
 const loadData=(n=0)=>fetch('data.json',{cache:n?'reload':'default'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ if(n<2) return new Promise(ok=>setTimeout(ok,800*(n+1))).then(()=>loadData(n+1)); throw e; });
 loadData().then(D=>{
-  V=D.v; U=D.u; CTY=D.cty||{}; W=D.w; IDX=D.idx; E=D.enc||[]; RADIO=D.radio||[]; TROF=D.trof||[]; CEM=D.cem||[]; DICAS=D.dicas||[]; DES=D.des||[]; introSub(`${(D.v||[]).length} veículos · ${(D.u||[]).length} versões únicas · ${(D.w||[]).reduce((n,w)=>n+w.unicas.length,0)} armas únicas · ${(D.radio||[]).reduce((n,r)=>n+r.s.length,0)} músicas`); const dono0=!PRF&&!DONO&&!LSG(PK('leonida-visit'),0)&&!!localStorage.getItem(PK('leonida-s2')); CAP=PRF?1:dono0||DONO?(D.cap||0):1; CAPD=dono0||DONO?(D.capData||''):''; capLoad(); POI=D.poi||[]; POIN=D.poiNames||{}; BG=D.bg||[]; BGG=D.bgG||55; window.LPD=D.lp||null; makeMapBg(); loadMyMap(); U.forEach(u=>UBY[u.k]=u); nameSfx();
+  V=D.v; U=D.u; W=D.w; IDX=D.idx; E=D.enc||[]; RADIO=D.radio||[]; TROF=D.trof||[]; CEM=D.cem||[]; DICAS=D.dicas||[]; DES=D.des||[]; introSub(`${(D.v||[]).length} veículos · ${(D.u||[]).length} versões únicas · ${(D.w||[]).reduce((n,w)=>n+w.unicas.length,0)} armas únicas · ${(D.radio||[]).reduce((n,r)=>n+r.s.length,0)} músicas`); const dono0=!PRF&&!DONO&&!LSG(PK('leonida-visit'),0)&&!!localStorage.getItem(PK('leonida-s2')); CAP=PRF?1:dono0||DONO?(D.cap||0):1; CAPD=dono0||DONO?(D.capData||''):''; capLoad(); POI=D.poi||[]; POIN=D.poiNames||{}; BG=D.bg||[]; BGG=D.bgG||55; window.LPD=D.lp||null; makeMapBg(); loadMyMap(); U.forEach(u=>UBY[u.k]=u); nameSfx();
   const opt=(sel,L)=>$(sel).insertAdjacentHTML('beforeend',L.map(x=>`<option>${esc(x)}</option>`).join(''));
   opt('#vcls',[...new Set(V.map(d=>d.classe))].sort()); opt('#vfab',[...new Set(V.map(d=>d.fab).filter(Boolean))].sort((a,b)=>a.localeCompare(b)));
   opt('#uarea',[...new Set(U.map(u=>u.area).filter(Boolean))].sort()); opt('#wcat',[...new Set(W.map(w=>w.cat))]);
