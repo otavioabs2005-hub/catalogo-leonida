@@ -1474,7 +1474,7 @@ function renderP(){
   const feitos=TROF.filter(t=>S.t.has(t.k)).length;
   $('#pcap').innerHTML=`<h3 class="nome" style="font-size:22px;margin:6px 0">Rumo à platina</h3>
     <div class="pbar" role="img" aria-label="${feitos} de ${TROF.length} troféus"><i style="width:${TROF.length?feitos/TROF.length*100:0}%"></i></div>
-    <p style="margin:8px 0 0"><b>${feitos} de ${TROF.length}</b> troféus que dependem de você. Os outros 12 saem sozinhos com a história. Nenhum é perdível.</p>`;
+    <p style="margin:8px 0 0"><b>${feitos} de ${TROF.length}</b> troféus que dependem de você. Os outros 12 saem sozinhos com a história. Nenhum é perdível segundo PowerPyx, GTABase e Push Square. Só não use códigos: eles desligam os troféus.</p>`;
   { const bar=(l,n,t,go,sub)=>`<button class="ps"${go?` data-psgo="${go}"`:''}><span class="pl"><b>${esc(l)}</b><span>${n} de ${t}${t?` · ${Math.round(100*n/t)}%`:''}</span></span><span class="meter"><i style="width:${t?100*n/t:0}%"></i></span>${sub?`<small>${sub}</small>`:''}</button>`;
     const pk=pkItems(), npk=pk.filter(pkDone).length;
     const nwt=W.reduce((n,w)=>n+w.unicas.length,0), qv=[...S.i].filter(k=>k[0]==='v'&&!S.v.has(+k.slice(1))).length, qu=[...S.i].filter(k=>k[0]==='u'&&!S.u.has(k.slice(1))).length;
@@ -1510,19 +1510,19 @@ const PKL=[
  {k:'c2-wyman',cap:2,n:'Ajudar o Wyman com o carro no estacionamento do motel',d:'Com o Jason.'},
  {k:'c2-save',cap:2,n:'Salvar antes de usar a porta do banheiro do motel',d:'É ela que começa Checking Out e fecha o capítulo.',dica:1},
  {k:'u-1010',cap:3,n:'Abrir no Snapmatic o post do 1010 e fotografar os 5 murais',d:'O post some sozinho no meio da história, então comece por aqui. Rende um Cheetah e uma garagem.',u:'1010-cheetah'},
+ {k:'c3-yago',cap:3,n:'Race Against Yago',d:'Com o Jason, quando aparecer a ampulheta em Salton, alguns dias depois de Join a Street Race e Bumper to Bumper. Os guias divergem se perder a corrida trava a história do Yago, que conta para o troféu Strangers & Freaks. Não arrisque.'},
  {k:'cp-caixas',cap:3,n:'Company Property: salvar todas as caixas',d:'Cada caixa perdida é um explosivo a menos em Hidden Charges.'},
- {k:'hc-torres',cap:3,n:'Hidden Charges: armar as 3 torres',d:'Com as três, você tem quase 11 minutos no assalto. Se morrer carregando um explosivo, ele se perde.'},
+ {k:'hc-torres',cap:3,n:'Hidden Charges: armar as 3 torres',d:'Com as três, você tem quase 11 minutos no assalto.'},
  {k:'sw-kalinga',cap:3,n:'Safe Word: abrir o cofre de treino e pegar a Kalinga .50',d:'Vem com $1.500 e treina o cofre do assalto.',w:'wfairview-kalinga-50:2'},
- {k:'ml-interrogado',cap:3,n:'The Missing Link: conseguir "Totalmente interrogado"',d:'Faça todas as perguntas sem deixar o Monty cair na água.'},
+ {k:'ml-interrogado',cap:3,n:'The Missing Link: interrogar o Monty até o fim',d:'Faça todas as perguntas sem deixar ele cair na água, nem no final.'},
  {k:'ml-monty',cap:3,n:'The Missing Link: pegar a pistola do Monty',d:'No chão da sala de fotos. Se esqueceu, o GTABase diz que ela fica no quintal, perto da escada da piscina.',w:'wduke-1922:7'},
  {k:'bu-bolsa',cap:3,n:'Bricked Up: pegar a bolsa vermelha na primeira sala',d:'Vale $3.500.'},
  {k:'u-growler',cap:3,n:'Vanessa’s Growler',d:'No notebook do apartamento, responda Muffins, Queen e 15. O código 92665 abre a garagem na Del Rio Boulevard.',u:'vanessa-s-growler'},
  {k:'c3-revistas',cap:3,n:'Ler as 2 revistas do apartamento',d:'Uma ao lado da banheira, outra na mesa da TV.'},
- {k:'c3-yago',cap:3,n:'Race Against Yago',d:'Com o Jason, quando aparecer a ampulheta em Salton. Se perder, a história do Yago fica sem final.'},
- {k:'c3-halifax',cap:3,n:'Dubious Provenance: ir até o fim com o Halifax',d:'Comece pela estátua no armário do apartamento. Rende um Hustler ’32.'},
+ {k:'c3-halifax',cap:3,n:'Dubious Provenance: ir até o fim com o Halifax',d:'Comece pela estátua no armário do apartamento e aceite a primeira oferta dele. Rende um Hustler ’32.'},
  {k:'c3-yhotel',cap:3,n:'Pegar os carros caros da porta do Y Hotel',d:'Alguns valem mais de $10.000. Há relatos de que não dá mais depois do capítulo.'},
  {k:'save-slot',cap:3,n:'Salvar em outro slot antes do assalto final',d:'O assalto final não tem replay.',dica:1},
- {k:'heist-dica',cap:3,n:'No assalto: nocautear o segurança só depois do "Alarme desativado" e pegar primeiro os 10 pacotes do meio',d:'Os 10 pacotes antes do alarme garantem a fuga limpa e o pagamento maior.',dica:1},
+ {k:'heist-dica',cap:3,n:'No assalto: nocautear o Lex, segurança do cofre, só depois do "Alarme desativado" e pegar primeiro os 10 pacotes do meio',d:'Os 10 pacotes antes do alarme garantem a fuga limpa e o pagamento maior.',dica:1},
  {k:'c4-felipe',cap:4,n:'Bad Driver!',d:'Depois de Party Hard e antes de Power Play. Só aparece se o assalto não foi perfeito. Poupar o Felipe rende um Impaler ’80; matar rende $20.000.'},
  {k:'c4-shayna',cap:4,n:'Buscar a Shayna',d:'Com a Lucia, dirija perto de Hamlet depois de Lawyer Up. A ampulheta expira.'},
  {k:'c4-dwnply',cap:4,n:'Headliners: pegar a K17 do DWNPLY',d:'Diga que quer ficar e procure no depósito atrás da cabine do DJ.',w:'wklose-k17:5'},
@@ -1539,7 +1539,7 @@ function renderPk(){ const L=pkItems(), b=$('#pkbar'); if(!L.length||TAB==='h'){
   b.innerHTML=`<span class="pki">${ic(n===L.length?'ok':'alert')}</span><span class="pkm"><span class="lng">${n===L.length?'Tudo pronto para fechar o Cap. '+CAP:'Perdíveis antes do fim do Cap. '+CAP+': '+n+' de '+L.length+' feitos'}</span><span class="sht">${n===L.length?'Cap. '+CAP+' garantido':n+'/'+L.length+'<span class="pkw"> perdíveis</span>'}</span><small>${n===L.length?'Pode seguir com a história.':'Toque para ver o que falta.'}</small></span>${ic('chev')}`;
   if($('#pkdlg').open) pkDraw(); }
 function pkDraw(){ const L=pkItems();
-  $('#pkbody').innerHTML=`<h3 class="nome" style="font-size:22px;margin:0 0 4px">Antes do fim do Cap. ${CAP}</h3><p class="sync" style="margin:0">${CAPS[CAP]&&CAPS[CAP].fim?`O ponto sem volta é <b>${esc(CAPS[CAP].fim)}</b>. `:''}Nada desta lista trava a platina nem o 100%.</p>
+  $('#pkbody').innerHTML=`<h3 class="nome" style="font-size:22px;margin:0 0 4px">Antes do fim do Cap. ${CAP}</h3><p class="sync" style="margin:0">${CAPS[CAP]&&CAPS[CAP].fim?`O ponto sem volta é <b>${esc(CAPS[CAP].fim)}</b>. `:''}${CAP===3?'Só a corrida do Yago pode mexer com a platina, e os guias divergem. O resto é extra.':'Nada desta lista trava a platina nem o 100%.'}</p>
   <ul class="pkl">${L.map(x=>{ const d=pkDone(x); return `<li class="${d?'done':''}${x.dica?' dica':''}"><input type="checkbox" data-pk="${esc(x.k)}" ${d?'checked':''} aria-label="${esc(x.n)}"><span><b>${esc(x.n)}</b><small>${esc(x.d)}</small></span></li>`; }).join('')}</ul>`; }
 $('#pkbar').addEventListener('click',()=>{ pkDraw(); $('#pkdlg').showModal(); });
 $('#pkclose').addEventListener('click',()=>$('#pkdlg').close());
@@ -1809,7 +1809,7 @@ const CAPS={
 };
 let CAP0=0, CAPD0='';
 function capLoad(){ CAP0=CAP; CAPD0=CAPD; const c=LSG(PK('leonida-cap'),null); if(c&&c.n>CAP){ CAP=c.n; CAPD=c.d||CAPD; } }
-function capSet(n,d){ CAP=n; CAPD=d||new Date().toLocaleDateString('pt-BR'); LSS(PK('leonida-cap'),{n,d:CAPD}); render(); }
+function capSet(n,d){ CAP=n; GIDX=null; CAPD=d||new Date().toLocaleDateString('pt-BR'); LSS(PK('leonida-cap'),{n,d:CAPD}); render(); }
 function capInfo(n){ const c=CAPS[n], pk=PKL.filter(x=>x.cap===n);
   let h=`<h3>${n>5?'Depois da história':'Capítulo '+n}</h3>`;
   if(c&&c.lib) h+=`<p><b>O que libera</b></p><ul>${c.lib.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -1824,7 +1824,7 @@ function capOpen(step){ const b=$('#capbody'); const pend=pkItems().filter(x=>!p
 $('#capclose').addEventListener('click',()=>$('#capdlg').close());
 $('#capbody').addEventListener('click',e=>{ const c=e.target.closest('[data-cap]'); if(!c) return; const a=c.dataset.cap;
   if(a==='go') capOpen('go'); else if(a==='pk'){ $('#capdlg').close(); setTimeout(()=>{ pkDraw(); $('#pkdlg').showModal(); },50); }
-  else if(a==='undo'){ const o=+c.dataset.old; if(o<=CAP0){ try{localStorage.removeItem(PK('leonida-cap'))}catch(err){} CAP=CAP0; CAPD=CAPD0; } else capSet(o,c.dataset.oldd); render(); $('#capbody').innerHTML=`<p>Voltei para o Cap. ${CAP}.</p>`; } });
+  else if(a==='undo'){ const o=+c.dataset.old; if(o<=CAP0){ try{localStorage.removeItem(PK('leonida-cap'))}catch(err){} CAP=CAP0; CAPD=CAPD0; GIDX=null; } else capSet(o,c.dataset.oldd); render(); $('#capbody').innerHTML=`<p>Voltei para o Cap. ${CAP}.</p>`; } });
 
 /* ---- linha do tempo ---- */
 let LOG=LSG(PK('leonida-log'),[]), PREV=null;
