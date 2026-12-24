@@ -1,4 +1,4 @@
-const C='leonida-v39', IMG='leonida-img8', FONT='leonida-fontes1';
+const C='leonida-v40', IMG='leonida-img8', FONT='leonida-fontes1';
 const CORE=['./','index.html','data.json','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>{ self.skipWaiting(); e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'}))))); });
 // só apaga caches deste app: outros sites do mesmo endereço github.io dividem o mesmo armazenamento
