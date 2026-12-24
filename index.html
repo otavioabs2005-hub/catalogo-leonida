@@ -218,6 +218,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 @media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
 .flip .hint{position:absolute;right:6px;bottom:6px;z-index:2;font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;background:var(--shade);color:#fff;padding:2px 6px;border-radius:3px;pointer-events:none}
 /* vitrine */
+:root:not([data-dim]) #vit{--muted:#b4a3c4;--accent:#ff3d9a;--teal:#2de2ff;--line:#2e1d45;--ink:#f7eefc;--panel:#170d26;--chip:#241539;--warn:#ffb15c;--warn-bg:#3a2214;color-scheme:dark}
 #vit{max-width:none;width:100vw;overflow-x:hidden;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;padding:0;background:#07030d;color:#f7eefc}
 #vit .stage{position:relative;height:68dvh;background:#000;display:grid;place-items:center;overflow:hidden}
 #vit .stage img{max-width:100%;max-height:100%;object-fit:contain}
@@ -226,10 +227,10 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 #vit .nome{font-size:clamp(28px,5vw,48px);background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
 #vit .cmp th,#vit .cmp td{border-color:#2e1d45}
 #vit .ctl{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));display:flex;gap:6px;z-index:5}
-#vit .ctl #vclose{background:#e0267d;border-color:#e0267d;font-size:15px;padding:9px 14px}
+#vit .ctl #vclose{background:#d41f73;border-color:#d41f73;font-size:15px;padding:9px 14px}
 #vit .stage .lab{top:calc(12px + env(safe-area-inset-top,0px))}
 dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
-#vit .ctl button,#vit .nav{font:600 14px var(--f-body);background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 12px;cursor:pointer}
+#vit .ctl button,#vit .nav{font:600 14px var(--f-body);background:rgba(10,4,18,.86);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 12px;cursor:pointer}
 #vit .nav{position:absolute;top:50%;transform:translateY(-50%);font-size:22px;padding:10px 14px}
 #vit .nav.p{left:10px} #vit .nav.n{right:10px}
 #vit .muted{color:#b4a3c4}
@@ -609,6 +610,8 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
   .pkbar small,.pkbar .pkm .lng{display:none}.pkbar .pki .ico{width:16px;height:16px}
   .pkbar .pkm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+@media (max-width:400px){.pkbar .pkw{display:none}}
+@media (max-width:340px){header.top h1{font-size:24px}.pkbar>.ico{display:none}}
 @media (min-width:721px){.pkbar .pkm .sht{display:none}}
 .pkbar .pki{display:grid;place-items:center;color:var(--warn)}.pkbar.ok .pki{color:#2bb673}.pkbar .pki .ico{width:22px;height:22px}
 /* tela Agora */
@@ -1189,7 +1192,7 @@ function ucard(u){
     <div class="body">
       <div class="onde"><b>O que é e onde fica</b><span class="${sp?'spoil':''}" data-reveal>${esc(u.como)}</span></div>
       ${locBlock(u.loc||u.aloc,'u:'+u.k,u.mp,sp,!u.loc&&u.aloc?(u.rref?(u.rk==='ref'?'o local de referência ('+u.rref+')':'a região de '+u.rref):'o centro da área '+u.area):'')}
-      ${u.perdivel?`<div class="nota"><b>Atenção:</b> ${esc(u.perdivel)}</div>`:''}
+      ${u.perdivel?`<div class="nota"><b>Atenção:</b> <span class="${sp?'spoil':''}" data-reveal>${esc(u.perdivel)}</span></div>`:''}
       ${MY[key]?`<div class="nota"><b>📝 Observação:</b> ${esc(MY[key])}</div>`:''}
       ${sp?'':ureal(u)}
       ${u.val&&isDono()?`<div class="sync">Valor anotado: ${[u.val.venda?'vende por '+money(u.val.venda):'',u.val.registro?'registro '+money(u.val.registro):''].filter(Boolean).join(' · ')} (${esc(u.val.fonte)})</div>`:''}
@@ -1351,7 +1354,7 @@ function mDrawPts(){
   const zoomed=MV.w<mFull().w/2.6;
   $('#mlab').innerHTML=POI.filter(p=>MYMAP&&(p.c==='city-town'||(zoomed&&p.c==='landmark'))).map(p=>p.c==='landmark'?`<text class="lm" x="${p.x}" y="${-p.y+18*k}" font-size="${10.5*k}" stroke-width="${2.5*k}" text-anchor="middle">${esc(p.n)}</text>`:`<text x="${p.x}" y="${-p.y}" font-size="${fs*1.15}" stroke-width="${3.5*k}" text-anchor="middle">${esc(p.n)}</text>`).join('');
   const L=MITEMS.filter(m=>m.ref===MSEL||!m.lm&&(ML.quero?m.q:ML[m.t])&&!(ML.falta&&m.got&&m.t!=='s')&&!(TP.mtipo&&(m.t==='w'||m.t==='s'||m.tp!==TP.mtipo)));
-  $('#mcount').textContent=`${L.length} pontos`;
+  $('#mcount').textContent=L.length+(L.length===1?' ponto':' pontos');
   const ord={s:0,e:1,w:2,u:3}; L.sort((a,b)=>ord[a.t]-ord[b.t]||(a.ref===MSEL)-(b.ref===MSEL));
   const zf0=Math.min(1,Math.max(.55,mFull().w/MV.w/4)), cs=30*k*zf0*1.25, groups=new Map(), single=[];
   if(MV.w>420){ const R2=(cs*2.1)**2, CL=[]; L.forEach(m=>{ if(m.ref===MSEL){ single.push(m); return; } let best=null,bd=R2; for(const c of CL){ const d=(c.x-m.x)**2+(c.y-m.y)**2; if(d<bd){bd=d;best=c;} } if(best){ best.g.push(m); best.x=best.g.reduce((a,q)=>a+q.x,0)/best.g.length; best.y=best.g.reduce((a,q)=>a+q.y,0)/best.g.length; } else CL.push({x:m.x,y:m.y,g:[m]}); }); CL.forEach((c,i)=>groups.set(i,c.g));
@@ -1455,10 +1458,10 @@ function songLi(st,x,j){ const id=st.n+'|'+j, f=OFAV.has(id);
   return `<li><button class="fav" data-ofav="${esc(id)}" aria-pressed="${f}" aria-label="Favoritar">${f?'★':'☆'}</button><span class="tt">${esc(x[1])}${x[2]?' *':''}${x[0]?` <span>· ${esc(x[0])}</span>`:''}${OST<0?` <span>· ${esc(st.n)}</span>`:''}</span><a href="https://open.spotify.com/search/${sq(x[0],x[1])}" target="_blank" rel="noopener">Spotify</a><a href="https://music.youtube.com/search?q=${sq(x[0],x[1])}" target="_blank" rel="noopener">YT</a></li>`; }
 function renderO(){
   const q=norm($('#oq').value.trim()), fl=F.o;
-  $('#ost').innerHTML=RADIO.map((st,i)=>`<button class="st" data-ost="${i}" aria-pressed="${OST===i}"><b>${esc(st.n)}</b><small>${esc(st.g)}</small>${st.sec?'<small>🔒 Secreta</small>':''}<small>${st.s.length?st.s.length+' músicas':'Só conversa, sem músicas'}</small></button>`).join('');
+  $('#ost').innerHTML=RADIO.map((st,i)=>`<button class="st" data-ost="${i}" aria-pressed="${OST===i}"><b>${esc(st.n)}</b><small>${esc(st.g)}</small>${st.sec?'<small>🔒 Secreta</small>':''}<small>${st.s.length?st.s.length+(st.s.length===1?' música':' músicas'):'Só conversa, sem músicas'}</small></button>`).join('');
   const rows=[]; RADIO.forEach((st,i)=>{ if(OST>=0&&i!==OST) return; st.s.forEach((x,j)=>{ if(fl==='fav'&&!OFAV.has(st.n+'|'+j)) return; if(fl==='ex'&&!x[2]) return; if(q&&!q.split(/\s+/).every(t=>norm(x[0]+' '+x[1]+' '+st.n).includes(t))) return; rows.push(songLi(st,x,j)); }); });
   const st=RADIO[OST];
-  $('#olist').innerHTML=`<h3 class="nome" style="font-size:20px;margin:16px 0 0">${st?esc(st.n):'Todas as rádios'} <span class="sync">${rows.length} músicas</span></h3>
+  $('#olist').innerHTML=`<h3 class="nome" style="font-size:20px;margin:16px 0 0">${st?esc(st.n):'Todas as rádios'} <span class="sync">${rows.length} ${rows.length===1?'música':'músicas'}</span></h3>
     ${st&&st.h?`<p class="sync" style="margin:4px 0 0">Apresentação: ${esc(st.h)}</p>`:''}${st&&st.sec?`<p class="sync" style="margin:4px 0 0">🔒 ${esc(st.sec)}</p>`:''}${st?`<div class="row" style="margin-top:6px"><a class="ghost" href="https://open.spotify.com/search/${encodeURIComponent(st.n+' GTA VI')}/playlists" target="_blank" rel="noopener">Ver playlists desta rádio no Spotify</a><button class="ghost" data-ost="-1">Ver todas as rádios</button></div>`:''}
     <ul class="mus">${rows.slice(0,400).join('')||'<li>Nada encontrado.</li>'}</ul>${rows.length>400?'<p class="sync">Mostrando 400. Escolha uma rádio ou busque para ver o resto.</p>':''}`;
 }
@@ -1466,7 +1469,7 @@ document.addEventListener('click',e=>{ const a=e.target.closest('[data-ost]'); i
   const f=e.target.closest('[data-ofav]'); if(f){ const id=f.dataset.ofav; OFAV.has(id)?OFAV.delete(id):OFAV.add(id); try{localStorage.setItem(PK('leonida-fav'),JSON.stringify([...OFAV]))}catch(err){} renderO(); } });
 $('#oq').addEventListener('input',()=>renderO());
 $('#ochips').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F.o=b.dataset.f; $$('#ochips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderO();});
-$('#oshuf').addEventListener('click',()=>{ const pool=RADIO.flatMap((st,i)=>(OST<0||OST===i)?st.s.map(x=>[st,x]):[]); if(!pool.length) return; const [st,x]=pool[Math.floor(Math.random()*pool.length)]; window.open('https://open.spotify.com/search/'+sq(x[0],x[1]),'_blank','noopener'); toast('Abrindo: '+x[1]+(x[0]?' · '+x[0]:'')+' ('+st.n+')'); });
+$('#oshuf').addEventListener('click',()=>{ const pool=RADIO.flatMap((st,i)=>(OST<0||OST===i)?st.s.filter((x,j)=>F.o==='fav'?OFAV.has(st.n+'|'+j):F.o==='ex'?x[2]:true).map(x=>[st,x]):[]); if(!pool.length){ toast('Nenhuma música neste filtro.'); return; } const [st,x]=pool[Math.floor(Math.random()*pool.length)]; window.open('https://open.spotify.com/search/'+sq(x[0],x[1]),'_blank','noopener'); toast('Abrindo: '+x[1]+(x[0]?' · '+x[0]:'')+' ('+st.n+')'); });
 let TROF=[], CAP=0, CAPD=''; F.p='todos';
 function renderP(){
   const feitos=TROF.filter(t=>S.t.has(t.k)).length, tot=TROF.length+28+1;
@@ -1474,7 +1477,7 @@ function renderP(){
   $('#pcap').innerHTML=`<h3 class="nome" style="font-size:22px;margin:6px 0">Rumo à platina</h3>
     <div class="pbar" role="img" aria-label="${feitos} de ${TROF.length} troféus visíveis"><i style="width:${TROF.length?feitos/TROF.length*100:0}%"></i></div>
     <p style="margin:8px 0 0"><b>${feitos} de ${TROF.length}</b> troféus visíveis marcados. O jogo tem ${tot} no total: ${TROF.length} visíveis, 28 ocultos da história e a platina.</p>
-    ${CAP?`<p style="margin:6px 0 0">Você está no <b>Capítulo ${CAP}</b> (atualizado em ${esc(CAPD)}). Me avise quando avançar que eu atualizo as dicas e os perdíveis.</p>`:''}
+    ${CAP?`<p style="margin:6px 0 0">Você está no <b>Capítulo ${CAP}</b>${CAPD?` (atualizado em ${esc(CAPD)})`:''}. Me avise quando avançar que eu atualizo as dicas e os perdíveis.</p>`:''}
     <p class="sync" style="margin:6px 0 0">No catálogo: ${nu}/${U.length} versões únicas, ${nw} armas únicas e ${ne} encomendas entregues.</p>`;
   { const bar=(l,n,t,go,sub)=>`<button class="ps"${go?` data-psgo="${go}"`:''}><span class="pl"><b>${esc(l)}</b><span>${n} de ${t}${t?` · ${Math.round(100*n/t)}%`:''}</span></span><span class="meter"><i style="width:${t?100*n/t:0}%"></i></span>${sub?`<small>${sub}</small>`:''}</button>`;
     const pk=pkItems(), npk=pk.filter(pkDone).length;
@@ -1488,7 +1491,7 @@ function renderP(){
       ${bar('Armas únicas',S.w.size,nwt,'w')}
       ${bar('Encomendas',S.e.size,E.length,'e')}
       ${bar('Veículos na garagem',S.v.size,V.length,'v')}
-    </div>${qv+qu?`<p class="sync" style="margin:8px 0 0">⭐ Na sua lista "Quero" faltam ${qv} veículos e ${qu} versões únicas. Use a "Rota dos Quero" no mapa.</p>`:''}
+    </div>${qv+qu?`<p class="sync" style="margin:8px 0 0">⭐ Na sua lista "Quero" ${qv+qu===1?'falta':'faltam'} ${[qv&&qv+(qv===1?' veículo':' veículos'),qu&&qu+(qu===1?' versão única':' versões únicas')].filter(Boolean).join(' e ')}. Use a "Rota dos Quero" no mapa.</p>`:''}
     <div class="row" style="margin-top:10px"><button class="ghost" id="pnotion">📋 Copiar resumo para o Notion</button></div>
     <h4 style="margin:16px 0 6px">Coleções de versões únicas</h4><div class="psc">${cl.map(([c,o])=>`<button class="pc${o.n===o.t?' done':''}" data-pscat="${esc(c)}"><span class="pl"><b>${esc(c)}</b><span>${o.n===o.t?'✓ Completa':o.n+' de '+o.t}</span></span><span class="meter"><i style="width:${100*o.n/o.t}%"></i></span>${o.n<o.t&&o.f.length?`<small>Faltam: ${esc(o.f.slice(0,4).join(', '))}${o.f.length>4?' e mais '+(o.f.length-4):''}</small>`:''}</button>`).join('')}</div>`; }
   const L=TROF.filter(t=>{const h=S.t.has(t.k); return F.p==='faltam'?!h:F.p==='feitos'?h:true;});
@@ -1512,7 +1515,7 @@ const pkDone=x=>x.u?S.u.has(x.u):x.w?S.w.has(x.w):S.pk.has(x.k);
 function pkItems(){ return PKL.filter(x=>CAP&&x.cap===CAP); }
 function renderPk(){ const L=pkItems(), b=$('#pkbar'); if(!L.length||TAB==='h'){ b.hidden=true; return; }
   const n=L.filter(pkDone).length; b.hidden=false; b.classList.toggle('ok',n===L.length);
-  b.innerHTML=`<span class="pki">${ic(n===L.length?'ok':'alert')}</span><span class="pkm"><span class="lng">${n===L.length?'Tudo pronto para fechar o Cap. '+CAP:'Perdíveis antes do fim do Cap. '+CAP+': '+n+' de '+L.length+' feitos'}</span><span class="sht">${n===L.length?'Cap. '+CAP+' garantido':n+'/'+L.length+' perdíveis'}</span><small>${n===L.length?'Pode seguir com o assalto final.':'Toque para ver o que falta. Alguns somem para sempre depois do assalto final.'}</small></span>${ic('chev')}`;
+  b.innerHTML=`<span class="pki">${ic(n===L.length?'ok':'alert')}</span><span class="pkm"><span class="lng">${n===L.length?'Tudo pronto para fechar o Cap. '+CAP:'Perdíveis antes do fim do Cap. '+CAP+': '+n+' de '+L.length+' feitos'}</span><span class="sht">${n===L.length?'Cap. '+CAP+' garantido':n+'/'+L.length+'<span class="pkw"> perdíveis</span>'}</span><small>${n===L.length?'Pode seguir com o assalto final.':'Toque para ver o que falta. Alguns somem para sempre depois do assalto final.'}</small></span>${ic('chev')}`;
   if($('#pkdlg').open) pkDraw(); }
 function pkDraw(){ const L=pkItems();
   $('#pkbody').innerHTML=`<h3 class="nome" style="font-size:22px;margin:0 0 4px">Antes do fim do Cap. ${CAP}</h3><p class="sync" style="margin:0">Itens com ✓ automático são marcados quando você marca a versão única ou a arma no app.</p>
@@ -1596,7 +1599,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{ const c=e.target.closest('[data-wu]'); if(!c) return; c.checked?S.w.add(c.dataset.wu):S.w.delete(c.dataset.wu); saveSet('w'); render(); });
 $('#radd').addEventListener('click',()=>{
   const L=rItems(), rv=norm($('#ritem').value.trim()), it=rv&&(L.find(x=>norm(x.label)===rv)||L.find(x=>norm(x.label).startsWith(rv+' ('))); if(!it){ toast('Escolha o item pela lista de sugestões.'); $('#ritem').focus(); return; }
-  const venda=$('#rvenda').value?Number($('#rvenda').value):null, registro=$('#rreg').value?Number($('#rreg').value):null; if(venda==null&&registro==null){ toast('Preencha pelo menos um valor.'); return; }
+  const venda=$('#rvenda').value?Number($('#rvenda').value):null, registro=$('#rreg').value?Number($('#rreg').value):null; if(venda==null&&registro==null){ toast('Preencha pelo menos um valor.'); return; } if(!(venda>=0&&registro>=0)){ toast('O valor não pode ser negativo.'); return; }
   VAL[it.key]={...(VAL[it.key]||{}),...(venda!=null?{venda}:{}),...(registro!=null?{registro}:{})}; save('val',{map:VAL});
   $('#ritem').value=$('#rvenda').value=$('#rreg').value=''; render();
 });
@@ -1782,9 +1785,9 @@ const CAPS={
   2:{lib:['O Moses passa a registrar carros sem rastreador (o primeiro é grátis) e pede veículos específicos: veja na aba Encomendas.']},
   3:{lib:['Depois do serviço do Zorrusso, o Randy te dá o Key Cloner: carros sem chave passam a poder ser levados.','A lista de desejos do Randy (17 carros) abre na aba Encomendas.']}
 };
-let CAP0=0;
-function capLoad(){ CAP0=CAP; const c=LSG(PK('leonida-cap'),null); if(c&&c.n>CAP){ CAP=c.n; CAPD=c.d||CAPD; } }
-function capSet(n){ CAP=n; CAPD=new Date().toLocaleDateString('pt-BR'); LSS(PK('leonida-cap'),{n,d:CAPD}); render(); }
+let CAP0=0, CAPD0='';
+function capLoad(){ CAP0=CAP; CAPD0=CAPD; const c=LSG(PK('leonida-cap'),null); if(c&&c.n>CAP){ CAP=c.n; CAPD=c.d||CAPD; } }
+function capSet(n,d){ CAP=n; CAPD=d||new Date().toLocaleDateString('pt-BR'); LSS(PK('leonida-cap'),{n,d:CAPD}); render(); }
 function capInfo(n){ const c=CAPS[n], pk=PKL.filter(x=>x.cap===n);
   let h=`<h3>Capítulo ${n}</h3>`;
   if(c&&c.lib) h+=`<p><b>O que libera</b></p><ul>${c.lib.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -1793,14 +1796,14 @@ function capInfo(n){ const c=CAPS[n], pk=PKL.filter(x=>x.cap===n);
   else if(!pk.length) h+=`<p class="sync">Nenhum perdível confirmado para este capítulo no app.</p>`;
   return h; }
 function capOpen(step){ const b=$('#capbody'); const pend=pkItems().filter(x=>!pkDone(x));
-  if(step==='ask'&&pend.length){ b.innerHTML=`<h3>Antes de avançar</h3><p>Ainda faltam <b>${pend.length}</b> perdíveis do Cap. ${CAP}. Alguns somem para sempre depois do fim do capítulo:</p><ul>${pend.map(x=>`<li>${esc(x.n)}</li>`).join('')}</ul><div class="capstep" style="margin-top:12px"><button class="own-btn" data-cap="go">Já passei do Cap. ${CAP}</button><button class="ghost" data-cap="pk">Ver os perdíveis</button></div>`; }
-  else if(step==='ask'||step==='go'){ const old=CAP; capSet(CAP+1); setTimeout(()=>burst(innerWidth/2,innerHeight/3,40),0); b.innerHTML=`<p class="sync">Capítulo atualizado: ${old} → ${CAP}.</p>`+capInfo(CAP)+`<div class="capstep" style="margin-top:12px"><button class="ghost" data-cap="undo" data-old="${old}">Desfazer</button></div>`; }
+  if(step==='ask'&&pend.length){ b.innerHTML=`<h3>Antes de avançar</h3><p>${pend.length===1?'Ainda falta <b>1</b> perdível':`Ainda faltam <b>${pend.length}</b> perdíveis`} do Cap. ${CAP}. O que ficar para trás pode sumir para sempre depois do fim do capítulo:</p><ul>${pend.map(x=>`<li>${esc(x.n)}</li>`).join('')}</ul><div class="capstep" style="margin-top:12px"><button class="own-btn" data-cap="go">Já passei do Cap. ${CAP}</button><button class="ghost" data-cap="pk">Ver os perdíveis</button></div>`; }
+  else if(step==='ask'||step==='go'){ const old=CAP, oldd=CAPD; capSet(CAP+1); setTimeout(()=>burst(innerWidth/2,innerHeight/3,40),0); b.innerHTML=`<p class="sync">Capítulo atualizado: ${old} → ${CAP}.</p>`+capInfo(CAP)+`<div class="capstep" style="margin-top:12px"><button class="ghost" data-cap="undo" data-old="${old}" data-oldd="${esc(oldd)}">Desfazer</button></div>`; }
   else b.innerHTML=capInfo(CAP);
   if(!$('#capdlg').open) $('#capdlg').showModal(); }
 $('#capclose').addEventListener('click',()=>$('#capdlg').close());
 $('#capbody').addEventListener('click',e=>{ const c=e.target.closest('[data-cap]'); if(!c) return; const a=c.dataset.cap;
   if(a==='go') capOpen('go'); else if(a==='pk'){ $('#capdlg').close(); setTimeout(()=>{ pkDraw(); $('#pkdlg').showModal(); },50); }
-  else if(a==='undo'){ const o=+c.dataset.old; if(o<=CAP0){ try{localStorage.removeItem(PK('leonida-cap'))}catch(err){} CAP=CAP0; } else capSet(o); render(); $('#capbody').innerHTML=`<p>Voltei para o Cap. ${CAP}.</p>`; } });
+  else if(a==='undo'){ const o=+c.dataset.old; if(o<=CAP0){ try{localStorage.removeItem(PK('leonida-cap'))}catch(err){} CAP=CAP0; CAPD=CAPD0; } else capSet(o,c.dataset.oldd); render(); $('#capbody').innerHTML=`<p>Voltei para o Cap. ${CAP}.</p>`; } });
 
 /* ---- linha do tempo ---- */
 let LOG=LSG(PK('leonida-log'),[]), PREV=null;
@@ -1951,7 +1954,7 @@ function renderH(){ const box=$('#hbody'); if(!box) return;
   const rec=REC.map(([t,k])=>{ if(t==='v'){ const d=V.find(x=>x.id===k); return d&&{t,k,n:fullName(d),img:imgK(d.gImg)}; } const u=UBY[k]; return u&&!spU(u)&&{t,k,n:u.n,img:imgK(u.img)}; }).filter(Boolean).slice(0,10);
   const mr=(l,n,t,go)=>{ const p=t?Math.round(100*n/t):0; return `<button class="mr" data-h="${go}"><div class="ring${n?'':' z'}" style="--p:${p}"><b>${p}%</b></div><span><b>${n}<small style="font-size:13px;color:var(--muted)">/${t}</small></b>${esc(l)}</span></button>`; };
   let h='';
-  const pkC=pk.length?`<div class="hc ${pend.length?'warn':'ok'}"><h2>${pend.length?ic('alert')+'Perdíveis do Cap. '+CAP:ic('ok')+'Cap. '+CAP+' garantido'}</h2>${pend.length?`<p>Faltam <b>${pend.length} de ${pk.length}</b>. Faça antes do fim do capítulo:</p><ul class="hl">${pend.slice(0,3).map(x=>`<li>${esc(x.n)}</li>`).join('')}${pend.length>3?`<li class="sync">e mais ${pend.length-3}</li>`:''}</ul>`:'<p>Todos os perdíveis deste capítulo estão feitos.</p>'}<div class="row"><button class="${pend.length?'own-btn':'ghost'}" data-h="pk">Abrir a lista ${ic('chev')}</button></div></div>`:'';
+  const pkC=pk.length?`<div class="hc ${pend.length?'warn':'ok'}"><h2>${pend.length?ic('alert')+'Perdíveis do Cap. '+CAP:ic('ok')+'Cap. '+CAP+' garantido'}</h2>${pend.length?`<p>${pend.length===1?'Falta':'Faltam'} <b>${pend.length} de ${pk.length}</b>. Faça antes do fim do capítulo:</p><ul class="hl">${pend.slice(0,3).map(x=>`<li>${esc(x.n)}</li>`).join('')}${pend.length>3?`<li class="sync">e mais ${pend.length-3}</li>`:''}</ul>`:'<p>Todos os perdíveis deste capítulo estão feitos.</p>'}<div class="row"><button class="${pend.length?'own-btn':'ghost'}" data-h="pk">Abrir a lista ${ic('chev')}</button></div></div>`:'';
   if(pend.length) h+=pkC;
   h+=`<div class="hc hero"><div class="hrow"><div class="ring${ft?'':' z'}" style="--p:${pt}"><b>${pt}%</b></div><div><h2>${ic('trophy')}Rumo à platina</h2><p><b>${ft} de ${TROF.length}</b> troféus visíveis${hoje?` · <b>${hoje}</b> ${hoje===1?'marcado':'marcados'} hoje`:''}</p><p class="sync" style="margin:0">Capítulo ${CAP||'?'}${CAPD?' · atualizado em '+esc(CAPD):''}</p></div></div>
     <div class="minis">${mr('veículos seus',S.v.size,V.length,'garagem')}${mr('versões únicas',nu,U.length,'u')}${mr('armas únicas',S.w.size,nwt,'w')}${mr('encomendas',S.e.size,E.length,'e')}</div>
@@ -2071,6 +2074,7 @@ loadData().then(D=>{
     d.addEventListener('close',()=>{ if(!d.open&&st().dlg===d.id) back(); }); });
   addEventListener('popstate',()=>{ const n=st().n||0, av=n>pos; pos=n; if(skip){ skip--; return; } if(av){ back(); return; } const op=D.filter(d=>d.open);
     if(op.length){ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); op[op.length-1].close(); return; }
+    const cal=document.getElementById('calib'); if(!cal.hidden){ cal.hidden=true; put({tab:1}); return; }
     if(window.filClose&&filClose()){ if(tab!=='h') put({tab:1}); return; }
     if(tab!=='h'){ tab='h'; setTab('h'); scrollTo({top:0}); } });
 })();</script>
