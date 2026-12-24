@@ -177,14 +177,12 @@ a{color:var(--accent)}
 .pkbar{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 4px;padding:12px 14px;border-radius:12px;border:2px solid #ffb15c;background:var(--warn-bg);color:var(--ink);font:600 14px var(--f-body);text-align:left;cursor:pointer}
 .pkbar .pki{font-size:22px}.pkbar .pkm{flex:1}.pkbar small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
 .pkbar.ok{border-color:#2bb673;background:transparent}
-#pkdlg{max-width:min(620px,calc(100vw - 24px))}#pkdlg .ux{display:flex;justify-content:flex-end}
+#pkdlg,#cmpdlg{max-width:min(620px,calc(100vw - 24px))}#pkdlg .ux,#cmpdlg .ux{display:flex;justify-content:flex-end}
 .pkl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.pkl li{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px}
 .pkl li.done{opacity:.6}.pkl li.done b{text-decoration:line-through}.pkl input{width:22px;height:22px;margin-top:2px;accent-color:#2bb673;flex:none}
 .pseg{margin-top:12px;display:flex}.pseg button{flex:1;padding:10px 8px;min-height:44px}.cem li>span{flex:1;min-width:0}.cem .cq{color:var(--muted);font-size:13px;margin-right:6px}.cem .cp{font:700 13px var(--f-mono);color:var(--muted);font-style:normal;flex:none}.cem small a{white-space:nowrap}.ch{font-size:19px;margin:16px 0 0}.dl{margin:0;padding-left:18px;display:grid;gap:8px}
 .pkl small{display:block;color:var(--muted);margin-top:2px}.pkl .dica{border-color:#ffb15c}
 .uhead{display:flex;align-items:center;gap:10px;padding-top:10px;font-size:13px;color:var(--muted)}.uhead b{color:var(--ink)}
-#t-d .bar>.row:first-child{flex-wrap:wrap}#dmode{flex:none}#da,#db{flex:1 1 120px}
-@media (max-width:560px){#dmode{flex:1 1 100%}}
 .duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:16px}
 .duel .card .pic{aspect-ratio:16/10}
 .dtable{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -196,10 +194,7 @@ a{color:var(--accent)}
 .area summary span{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-transform:none}
 .area li{margin:3px 0}
 .area li.got{color:var(--muted);text-decoration:line-through}
-table.rank{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.rank th,.rank td{padding:7px 10px;border-top:1px solid var(--line);text-align:left}
-.rank th{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.rank td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+
 .scroll{overflow-x:auto}
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);max-width:min(900px,calc(100vw - 32px));width:100%;padding:16px}
 dialog::backdrop{background:rgba(0,0,0,.6)}
@@ -455,16 +450,6 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 @media (min-width:1000px){.hc.hero{grid-column:span 2}}
 #dimtop[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
 /* linha do tempo */
-#ptl{margin-top:22px}
-.tl{position:relative;margin:8px 0 0;padding-left:22px}
-.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--sun);border-radius:2px;opacity:.6}
-.tld{position:relative;margin:0 0 14px}
-.tld::before{content:"";position:absolute;left:-21px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--bg)}
-.tld h5{margin:0;font:700 15px var(--f-display);text-transform:uppercase;letter-spacing:.04em}.tld h5 small{color:var(--muted);font:500 12px var(--f-body);text-transform:none;letter-spacing:0;margin-left:6px}
-.tld ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.tld li{font-size:12.5px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.tld li i{font-style:normal;color:var(--muted);margin-right:4px}
-/* capítulo */
 #capdlg{padding:0;max-width:min(520px,calc(100vw - 24px));border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink)}
 #capdlg .ux{display:flex;justify-content:flex-end;padding:8px}#capbody{padding:0 18px 18px}
 #capbody h3{margin:0 0 6px;font:700 24px var(--f-display);text-transform:uppercase}
@@ -672,8 +657,8 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
 <symbol id="ic-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></symbol>
 <symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3M8 20h8"/></symbol>
 <symbol id="ic-radio" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8 17 3.5"/><circle cx="15.5" cy="14" r="3"/><path d="M6.5 12h3M6.5 15h3"/></symbol>
-<symbol id="ic-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="5.5" ry="2.5"/><path d="M3.5 7v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5V7"/><path d="M9.5 15.8c.9.5 2.2.7 3.5.7 3 0 5.5-1.1 5.5-2.5v-4c0-1.2-1.6-2.1-4-2.4M18.5 14v4c0 1.4-2.5 2.5-5.5 2.5S7.5 19.4 7.5 18v-2"/></symbol>
-<symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+
+
 <symbol id="ic-gun" viewBox="0 0 24 24"><path d="M3 7h17v4h-7l-1 2H9.5l-1.5 6H4l1.5-8H3z"/><path d="M12 11v2"/></symbol>
 <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
 <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 4v11M7.5 8.5 12 4l4.5 4.5"/></symbol>
@@ -730,11 +715,9 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
     <button role="tab" data-t="v" aria-selected="false">Veículos</button>
     <button role="tab" data-t="u" aria-selected="false">Versões únicas</button>
     <button role="tab" data-t="w" aria-selected="false">Armas</button>
-    <button role="tab" data-t="d" aria-selected="false">Duelo</button>
     <button role="tab" data-t="m" aria-selected="false">Mapa</button>
     <button role="tab" data-t="p" aria-selected="false">Platina</button>
     <button role="tab" data-t="o" aria-selected="false">Rádios</button>
-    <button role="tab" data-t="r" aria-selected="false">Investimento</button>
   </nav>
   <p class="sync" id="sync"></p>
   <div class="row bkrow" style="margin:4px 0 0"><button class="ghost" id="bexp">Exportar backup</button><label class="ghost">Importar backup<input type="file" id="bimp" accept="application/json" hidden></label><span class="sync">Este app salva no aparelho. Exporte o backup para passar para outro aparelho.</span></div>
@@ -842,18 +825,6 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
     </details>
   </section>
 
-  <!-- DUELO -->
-  <section id="t-d" hidden>
-    <div class="bar"><div class="row">
-      <select id="dmode" aria-label="Tipo de duelo"><option value="v">Veículos</option><option value="w">Armas</option></select>
-      <input type="search" id="da" list="dlist" placeholder="Primeiro: ex. Emerus" aria-label="Primeiro item">
-      <span class="sync">vs</span>
-      <input type="search" id="db" list="dlist" placeholder="Segundo: ex. Thrax" aria-label="Segundo item">
-      <datalist id="dlist"></datalist>
-    </div></div>
-    <div id="dout"><p class="empty">Escolha dois itens para comparar lado a lado.</p></div>
-  </section>
-
   <!-- MAPA -->
   <section id="t-m" hidden>
     <div class="bar">
@@ -889,7 +860,6 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
       <main class="grid small" id="pgrid"></main>
       <p class="sync">Fontes: <a href="https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/" target="_blank" rel="noopener">PowerPyx</a>, <a href="https://www.gtabase.com/articles/gta-6/gta-6-achievements-trophies-list-ps5-xbox-series" target="_blank" rel="noopener">GTABase</a> e <a href="https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap" target="_blank" rel="noopener">Push Square</a>, lidas em 24/12/2026.</p>
       <div class="row" style="margin-top:16px"><button class="ghost" id="pnotion">📋 Copiar resumo para o Notion</button></div>
-      <div id="ptl"></div>
     </div>
     <div data-pane="c" hidden>
       <div class="row" id="cchips" style="margin-top:12px"><button class="chip" data-f="agora" aria-pressed="true">Dá para fazer agora</button><button class="chip" data-f="feitos" aria-pressed="false">Feitos</button><button class="chip" data-f="todos" aria-pressed="false">Todos</button></div>
@@ -913,19 +883,6 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
     <p class="sync">Lista de rádios e músicas: <a href="https://consequence.net/2026/11/gta-6-radio-stations-songs-soundtrack/" target="_blank" rel="noopener">Consequence</a> (atualizada após o lançamento). * = música inédita ou exclusiva do jogo. Favoritas ficam salvas neste aparelho.</p>
   </section>
 
-  <!-- INVESTIMENTO -->
-  <section id="t-r" hidden>
-    <p class="lede" style="margin-top:12px">Não existe uma tabela de preços com licença aberta, então o ranking usa os valores que você vê no jogo (cartão do WAiNK e Pay 'n' Spray). Anote aqui e o ranking se monta sozinho.</p>
-    <div class="bar"><div class="row">
-      <input type="search" id="ritem" list="rlist" placeholder="Veículo ou versão única" aria-label="Item" style="flex:2 1 220px">
-      <datalist id="rlist"></datalist>
-      <input type="number" id="rvenda" placeholder="Vende por $" min="0" step="100" aria-label="Valor de venda" style="flex:1 1 120px">
-      <input type="number" id="rreg" placeholder="Registrar custa $" min="0" step="100" aria-label="Custo de registro" style="flex:1 1 140px">
-      <button class="own-btn" id="radd">Salvar valor</button>
-    </div></div>
-    <div class="scroll" style="margin-top:12px"><table class="rank" id="rtable"></table></div>
-  </section>
-
   <footer>
     <details><summary>Fontes e créditos</summary><p>Veículos, armas, modelo real e fotos do jogo: <a href="https://gta.wiki/w/Vehicles_in_GTA_VI" target="_blank" rel="noopener">GTA Wiki</a> (CC BY-NC-SA 3.0), 28/11/2026. Fotos reais e fichas técnicas: Wikipedia e Wikimedia Commons, com autor e licença em cada ficha. Versões únicas: AllThings.How e theclick.gg (resumidas). Fotos das versões únicas, parte das fotos do jogo e links de stats: <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener">GTABase</a> (uso pessoal autorizado; cada foto indica a fonte e leva à página de origem). Algumas fotos que faltavam: <a href="https://metaforge.app/gta-6/database/vehicles" target="_blank" rel="noopener">MetaForge</a> (uso pessoal autorizado). Armas únicas: Output Lag. Mapa e locais exatos: gta6map.io. Local de 19 armas únicas, troféus, 100% e perdíveis: GTABase e PowerPyx, com GameRiv, FandomWire e games.gg na conferência.</p></details>
   </footer>
@@ -944,10 +901,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
     <button data-go="v:garagem"><span class="mi"><svg class="ico" aria-hidden="true"><use href="#ic-garage"/></svg></span><b>Meus carros</b><small>Os que você tem</small></button>
     <button data-go="u"><span class="mi"><svg class="ico" aria-hidden="true"><use href="#ic-star"/></svg></span><b>Versões únicas</b><small>Achados e o que falta</small></button>
     <button data-go="w"><span class="mi"><svg class="ico" aria-hidden="true"><use href="#ic-gun"/></svg></span><b>Armas</b><small>Com a arma real</small></button>
-    <button data-go="d"><span class="mi"><svg class="ico" aria-hidden="true"><use href="#ic-vs"/></svg></span><b>Duelo</b><small>Comparar dois</small></button>
     <button data-go="o"><span class="mi"><svg class="ico" aria-hidden="true"><use href="#ic-radio"/></svg></span><b>Rádios</b><small>Músicas e favoritas</small></button>
-    <button data-go="r"><span class="mi"><svg class="ico" aria-hidden="true"><use href="#ic-coins"/></svg></span><b>Investimento</b><small>O que mais rende</small></button>
-    <button data-go="tl"><span class="mi"><svg class="ico" aria-hidden="true"><use href="#ic-cal"/></svg></span><b>Linha do tempo</b><small>O que você fez em cada dia</small></button>
   </div>
   <div class="mopts">
     <button class="ghost" id="dimbtn" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#ic-moon"/></svg>Pouco brilho (ao lado da TV)</button>
@@ -965,6 +919,7 @@ section.enter{animation:secin .45s cubic-bezier(.2,.8,.2,1)}
   <div class="info"><div><div class="fab muted" id="vitfab"></div><h2 class="nome" id="vnome"></h2><div class="muted" id="vsub"></div><div id="vun" style="margin-top:8px"></div><div id="vthumbs" role="group" aria-label="Modelo base e versões únicas"></div><div id="vact"></div></div><div><div id="vspec"></div><div id="vmore"></div><div id="vmy" hidden><label for="vmyt" id="vmyl">🚗 Meu carro (cor, upgrades, specs, observações)</label><textarea id="vmyt" placeholder="Ex.: preto fosco, motor nível 4, turbo, rodas cromadas, placa LENDA"></textarea><small>Fica salvo neste aparelho e entra no backup. Use “Fotos do meu carro” para guardar a foto.</small></div></div></div>
 </dialog>
 <dialog id="udlg" aria-label="Versão única"><div class="ux"><button class="ghost" id="uclose">Fechar ✕</button></div><div id="ubody"></div></dialog>
+<dialog id="cmpdlg" aria-label="Comparar veículos"><div class="ux"><button class="ghost" id="cmpclose">Fechar ✕</button></div><div id="cmpbody"></div></dialog>
 <dialog id="pkdlg" aria-label="Perdíveis do capítulo"><div class="ux"><button class="ghost" id="pkclose">Fechar ✕</button></div><div id="pkbody"></div></dialog>
 <dialog id="pdlg">
   <div class="row" style="justify-content:space-between"><h3 class="nome" id="ptitle" style="font-size:22px"></h3><button class="ghost" id="pclose">Fechar</button></div>
@@ -1262,26 +1217,14 @@ function renderW(){
   const g=$('#wgrid'); g.innerHTML=L.map(wcard).join('')||'<p class="empty">Nada com esses filtros.</p>'; watchImgs(g);
 }
 
-/* ---------- duelo ---------- */
-function dItems(){ return $('#dmode').value==='v'?V.map(d=>({label:fullName(d),d})):W.map(w=>({label:w.nome,d:w})); }
-function dList(){ $('#dlist').innerHTML=dItems().map(x=>`<option value="${esc(x.label)}">`).join(''); }
-/* aceita sem acento/maiúscula e nome incompleto quando só um item combina */
-function dFind(it,v){ const q=norm(v.trim()); if(!q) return; const x=it.find(x=>norm(x.label)===q); if(x) return x; const L=it.filter(x=>norm((x.d.fab||'')+' '+x.label).includes(q)); return L.length===1?L[0]:undefined; }
-function renderD(){
-  const m=$('#dmode').value, it=dItems(), a=dFind(it,$('#da').value), b=dFind(it,$('#db').value), out=$('#dout');
-  if(!a||!b){ const f=!a&&$('#da').value.trim()?$('#da').value:!b&&$('#db').value.trim()?$('#db').value:''; out.innerHTML=`<p class="empty">${f?`Escolha “${esc(f)}” pela lista de sugestões para comparar.`:'Escolha dois itens para comparar lado a lado.'}</p>`; return; }
-  const col=x=>m==='v'?`<article class="card"><div class="head"><div><div class="fab">${esc(x.d.fab)}</div><h2 class="nome">${esc(x.label)}</h2></div></div><div class="pics">${printPic('v'+x.d.id,'Seu print')||picHTML(x.d.gImg,'Jogo','game',x.label,'Sem foto')}${picHTML(x.d.rImg,'Real','real',x.d.real||'','Sem foto real')}</div></article>`
-    :`<article class="card"><div class="head"><div><div class="fab">${esc(x.d.cat)}</div><h2 class="nome">${esc(x.label)}</h2></div></div><div class="pics one"><div class="pic contain"><span class="lab">Jogo</span>${x.d.img?`<img data-k="${esc(x.d.img)}" alt="">`:'<div class="none">Sem foto</div>'}</div></div></article>`;
-  const val=d=>VAL['v'+d.id]||{};
-  const rows=m==='v'?[
-    ['Categoria',d=>d.classe],['Fabricante',d=>d.fab||'—'],['Baseado em',d=>d.real||'Sem modelo real'],['Tipo',d=>d.carrJogo||'—'],
-    ['Motor (real)',d=>d.realSpecs?.motor||'—'],['Tração (real)',d=>d.realSpecs?.layout||'—'],['Época',d=>d.ano||d.realSpecs?.producao||'—'],
-    ['Versões únicas',d=>d.unicas.length,'max'],['Vende por (seu)',d=>val(d).venda??null,'max',money],['Registro (seu)',d=>val(d).registro??null,'min',money],['Você tem',d=>S.v.has(d.id)?'Sim':'Não']
-  ]:[['Tipo',d=>d.cat],['Baseada em',d=>d.real||'Sem arma real'],['Preço',d=>d.preco??null,'min',money],['Versões únicas',d=>d.unicas.length,'max'],['Únicas que você tem',d=>d.unicas.filter((x,i)=>S.w.has(d.k+':'+i)).length,'max']];
-  const td=(r,x,y)=>{ const v=r[1](x.d), o=r[1](y.d); let win=false; if(r[2]&&v!=null&&o!=null&&v!==o) win=r[2]==='max'?v>o:v<o; return `<td class="${win?'win':''}">${esc(r[3]?r[3](v):(v??'—'))}</td>`; };
-  out.innerHTML=`<div class="duel">${col(a)}${col(b)}</div><table class="dtable"><tbody>${rows.map(r=>`<tr><th scope="row">${r[0]}</th>${td(r,a,b)}${td(r,b,a)}</tr>`).join('')}</tbody></table><p class="sync">Em verde, o melhor em cada linha quando dá para comparar. O jogo não divulga velocidade ou aceleração em fonte aberta; os valores de venda e registro são os que você anotou em Investimento.</p>`;
-  watchImgs(out);
-}
+/* ---------- comparar dois veículos ---------- */
+function cmpDraw(a,b){
+  const col=d=>`<article class="card"><div class="head"><div><div class="fab">${esc(d.fab)}</div><h2 class="nome">${esc(fullName(d))}</h2></div></div><div class="pics">${printPic('v'+d.id,'Seu print')||picHTML(d.gImg,'Jogo','game',fullName(d),'Sem foto')}${picHTML(d.rImg,'Real','real',d.real||'','Sem foto real')}</div></article>`;
+  const rows=[['Categoria',d=>d.classe],['Baseado em',d=>d.real||'Sem modelo real'],['Tipo',d=>d.carrJogo],['Motor (real)',d=>d.realSpecs?.motor],['Tração (real)',d=>d.realSpecs?.layout],
+    ['Época',d=>d.ano||d.realSpecs?.producao],['Versões únicas',d=>d.unicas.length],['Você tem',d=>S.v.has(d.id)?'Sim':'Não']].map(([n,f])=>[n,f(a),f(b)]).filter(([,x,y])=>x||y);
+  const out=$('#cmpbody'); out.innerHTML=`<div class="duel">${col(a)}${col(b)}</div><table class="dtable"><tbody>${rows.map(([n,x,y])=>`<tr><th scope="row">${n}</th><td>${esc(x??'—')||'—'}</td><td>${esc(y??'—')||'—'}</td></tr>`).join('')}</tbody></table>`;
+  $('#cmpdlg').showModal(); $('#cmpdlg').scrollTop=0; watchImgs(out); }
+$('#cmpclose').addEventListener('click',()=>$('#cmpdlg').close());
 
 /* ---------- mapa ---------- */
 const ML={u:true,w:true,e:true,s:false,falta:false,quero:false}; let MSEL='', MV=null, MITEMS=[];
@@ -1404,19 +1347,6 @@ function ecard(e){
     ${v?`<div class="sync">Ficha do modelo: <button class="linkbtn" data-goto-v="${v.id}">${esc(fullName(v))}</button>${v.real?' · real: '+esc(v.real):''}</div>`:''}</div></article>`;
 }
 
-/* ---------- investimento ---------- */
-function rItems(){ return [...V.map(d=>({key:'v'+d.id,label:fullName(d)+' (veículo)'})),...U.map(u=>({key:'u'+u.k,label:(spU(u)?'Versão da história de '+u.baseNome:u.n)+' (versão única)'}))]; }
-function renderR(){
-  $('#rlist').innerHTML=rItems().map(x=>`<option value="${esc(x.label)}">`).join('');
-  const rows=[]; const labels=Object.fromEntries(rItems().map(x=>[x.key,x.label]));
-  if(isDono()) U.filter(u=>u.val).forEach(u=>{ if(!VAL['u'+u.k]) rows.push({key:'u'+u.k,venda:u.val.venda,registro:u.val.registro,fonte:u.val.fonte,fixo:true}); });
-  Object.entries(VAL).forEach(([k,v])=>rows.push({key:k,venda:v.venda,registro:v.registro,fonte:'Você anotou'}));
-  rows.sort((a,b)=>(b.venda||0)-(a.venda||0)||(a.registro||0)-(b.registro||0));
-  $('#rtable').innerHTML=rows.length?`<thead><tr><th>#</th><th>Item</th><th>Vende por</th><th>Registrar custa</th><th>O que compensa</th><th>Fonte</th><th></th></tr></thead><tbody>${rows.map((r,i)=>{
-    const s=r.venda&&r.registro?(r.venda>r.registro*1.5?'Vender rende mais que o custo de manter':'Vale registrar se você gosta dele'):r.venda?'Bom para vender':r.registro?'Custo para manter':'—';
-    return `<tr><td class="n">${i+1}</td><td>${esc(labels[r.key]||r.key)}</td><td class="n">${money(r.venda)}</td><td class="n">${money(r.registro)}</td><td>${s}</td><td class="sync">${esc(r.fonte)}</td><td>${r.fixo?'':`<button class="linkbtn" data-rdel="${esc(r.key)}">Apagar</button>`}</td></tr>`}).join('')}</tbody>`:'<tbody><tr><td class="empty">Ainda sem valores. Anote o primeiro acima.</td></tr></tbody>';
-}
-
 /* ---------- geral ---------- */
 function stats(){
   const nu=U.filter(u=>S.u.has(u.k)).length;
@@ -1525,13 +1455,13 @@ $('#pkclose').addEventListener('click',()=>$('#pkdlg').close());
 $('#pkdlg').addEventListener('change',e=>{ const c=e.target.closest('[data-pk]'); if(!c) return; const x=PKL.find(i=>i.k===c.dataset.pk); if(!x) return;
   if(!c.checked) S.pk.delete(x.k); if(x.u){ c.checked?S.u.add(x.u):S.u.delete(x.u); saveSet('u'); } else if(x.w){ c.checked?S.w.add(x.w):S.w.delete(x.w); saveSet('w'); } else { c.checked?S.pk.add(x.k):S.pk.delete(x.k); keepLocal(); }
   render(); pkDraw(); });
-const R={v:renderV,u:renderU,w:renderW,d:renderD,m:renderM,r:renderR,o:renderO,p:renderP};
+const R={v:renderV,u:renderU,w:renderW,m:renderM,o:renderO,p:renderP};
 const focusKey=()=>{ const a=document.activeElement; if(!a||a===document.body||a.id||!a.dataset) return ''; return Object.entries(a.dataset).filter(([k])=>k!=='anim').map(([k,v])=>`[data-${k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())}="${CSS.escape(v)}"]`).join(''); };
 function render(){ const fk=focusKey(); renderAll(); refocus(fk); }
 /* devolve o foco ao botão redesenhado, procurando primeiro na janela que está na frente */
 function refocus(fk){ if(!fk||document.activeElement!==document.body) return; const op=$$('dialog').filter(d=>d.open).pop(), el=[...(op||document).querySelectorAll(fk)].find(x=>x.offsetParent); if(el) el.focus({preventScroll:true}); }
 function renderAll(){ stats(); renderPk(); R[TAB](); if(UOPEN&&$('#udlg').open){ const y=$('#udlg').scrollTop; uOpen(UOPEN); $('#udlg').scrollTop=y; } }
-function setTab(t){ if(window.navHist) navHist(t); document.body.dataset.tab=t; if(TAB==='m'&&t!=='m'){ const bg=$('#mbg'); if(bg) bg.innerHTML=''; $('#mpts').innerHTML=''; } TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['h','v','u','w','d','m','r','o','p'].forEach(x=>$('#t-'+x).hidden=x!==t); if(window.navSync) navSync(t); if(t==='d') dList(); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
+function setTab(t){ if(window.navHist) navHist(t); document.body.dataset.tab=t; if(TAB==='m'&&t!=='m'){ const bg=$('#mbg'); if(bg) bg.innerHTML=''; $('#mpts').innerHTML=''; } TAB=t; $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['h','v','u','w','m','o','p'].forEach(x=>$('#t-'+x).hidden=x!==t); if(window.navSync) navSync(t); render(); try{localStorage.setItem('leonida-tab',t)}catch(e){} }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setTab(b.dataset.t);});
 function chips(id,k){ $(id).addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; F[k]=b.dataset.f; $$(id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();}); }
 chips('#vchips','v'); chips('#uchips','u'); chips('#wchips','w');
@@ -1539,7 +1469,6 @@ chips('#vchips','v'); chips('#uchips','u'); chips('#wchips','w');
 $('#umode').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; UMODE=b.dataset.m; UCAT=''; F.u='todos'; $$('#uchips .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='todos')); renderU();});
 ['#vq','#uq','#wq'].forEach(s=>$(s).addEventListener('input',render));
 ['#vcls','#vfab','#vord','#uarea','#wcat'].forEach(s=>$(s).addEventListener('change',render));
-['#da','#db'].forEach(s=>$(s).addEventListener('input',renderD)); $('#dmode').addEventListener('change',()=>{$('#da').value='';$('#db').value='';dList();renderD();});
 function notionCopy(){
   const hoje=new Date().toLocaleDateString('pt-BR'), L=[];
   const nm=k=>{ if(k[0]==='v'){ const x=V.find(v=>v.id===+k.slice(1)); return x?(x.fab?x.fab+' ':'')+x.nome:null; } const u=UBY[k.slice(1)]; return u?u.n:null; };
@@ -1587,20 +1516,12 @@ document.addEventListener('click',e=>{
   const gv=e.target.closest('[data-goto-v]'); if(gv){ const d=V.find(x=>x.id===Number(gv.dataset.gotoV)); goTab('v',{q:d?d.nome:''}); return; }
   const gu=e.target.closest('[data-goto-u]'); if(gu){ const d=V.find(x=>x.id===Number(gu.dataset.gotoU)); goTab('u',{q:d?d.nome:''}); return; }
   const rv=e.target.closest('[data-reveal].spoil'); if(rv){ const box=rv.closest('.un')||rv.closest('.card')||rv.parentNode; const rk=rv.closest('[data-rk]'); if(rk){ REV.add(rk.dataset.rk); GIDX=null; } box.querySelectorAll('.spoil').forEach(x=>x.classList.remove('spoil')); return; }
-  const rd=e.target.closest('[data-rdel]'); if(rd){ delete VAL[rd.dataset.rdel]; save('val',{map:VAL}); render(); return; }
   const fl=e.target.closest('[data-flip]'); if(fl){ fl.classList.toggle('on'); return; }
   const cp=e.target.closest('[data-cmp]'); if(cp){ cmpAdd(Number(cp.dataset.cmp)); return; }
   const vb=e.target.closest('[data-vit]'); if(vb){ vitOpen(Number(vb.dataset.vit)); return; }
   const pb=e.target.closest('[data-prints]'); if(pb){ openPrints(pb.dataset.prints,pb.dataset.title); return; }
 });
 document.addEventListener('change',e=>{ const c=e.target.closest('[data-wu]'); if(!c) return; c.checked?S.w.add(c.dataset.wu):S.w.delete(c.dataset.wu); saveSet('w'); render(); });
-$('#radd').addEventListener('click',()=>{
-  const L=rItems(), rv=norm($('#ritem').value.trim()), it=rv&&(L.find(x=>norm(x.label)===rv)||L.find(x=>norm(x.label).startsWith(rv+' ('))); if(!it){ toast('Escolha o item pela lista de sugestões.'); $('#ritem').focus(); return; }
-  const venda=$('#rvenda').value?Number($('#rvenda').value):null, registro=$('#rreg').value?Number($('#rreg').value):null; if(venda==null&&registro==null){ toast('Preencha pelo menos um valor.'); return; } if(!(venda>=0&&registro>=0)){ toast('O valor não pode ser negativo.'); return; }
-  VAL[it.key]={...(VAL[it.key]||{}),...(venda!=null?{venda}:{}),...(registro!=null?{registro}:{})}; save('val',{map:VAL});
-  $('#ritem').value=$('#rvenda').value=$('#rreg').value=''; render();
-});
-
 /* ---------- prints ---------- */
 let ASSETS=null, PKEY=null;
 function openPrints(key,title){ PKEY=key; $('#ptitle').textContent='Prints: '+title; $('#pmsg').textContent=ASSETS?'':'Não deu para abrir o armazenamento de prints neste navegador.'; $('#plabel').hidden=!ASSETS; drawPrints(); $('#pdlg').showModal(); }
@@ -1662,7 +1583,7 @@ let CMP=[];
 function cmpBar(){ const bar=$('#cmpbar'); if(!CMP.length){ bar.hidden=true; return; } bar.hidden=false; const a=V.find(x=>x.id===CMP[0]);
   $('#cmptxt').textContent=CMP.length===1?`${fullName(a)} vs …? Toque em Comparar em outro`:'';
   $('#cmpgo').hidden=CMP.length<2; }
-function cmpGo(){ const [a,b]=CMP.map(id=>V.find(x=>x.id===id)); CMP=[]; cmpBar(); if($('#vit').open) $('#vit').close(); $('#dmode').value='v'; dList(); setTab('d'); $('#da').value=fullName(a); $('#db').value=b?fullName(b):''; renderD(); window.scrollTo({top:0}); }
+function cmpGo(){ const [a,b]=CMP.map(id=>V.find(x=>x.id===id)); CMP=[]; cmpBar(); if($('#vit').open) $('#vit').close(); cmpDraw(a,b); }
 function cmpAdd(id){ if(CMP[0]===id){ toast('Escolha outro veículo para comparar'); return; } CMP.push(id); if(CMP.length>=2) return cmpGo(); cmpBar(); toast('Agora toque em ⚔️ Comparar em outro veículo'); }
 $('#cmpgo').addEventListener('click',cmpGo); $('#cmpx').addEventListener('click',()=>{ CMP=[]; cmpBar(); });
 function vitOpen(id,u){ const d=V.find(x=>x.id===id); if(!d) return; VLIST=LASTV.includes(d)?LASTV.slice():[d]; if(window.recPush) recPush('v',id); VI=Math.max(0,VLIST.findIndex(d=>d.id===id)); VSIDE='g'; VU=u||''; if(!$('#vit').open) $('#vit').showModal(); vitShow(); }
@@ -1802,7 +1723,7 @@ $('#capbody').addEventListener('click',e=>{ const c=e.target.closest('[data-cap]
   if(a==='go') capOpen('go'); else if(a==='pk'){ $('#capdlg').close(); setTimeout(()=>{ pkDraw(); $('#pkdlg').showModal(); },50); }
   else if(a==='undo'){ const o=+c.dataset.old; if(o<=CAP0){ try{localStorage.removeItem(PK('leonida-cap'))}catch(err){} CAP=CAP0; CAPD=CAPD0; GIDX=null; } else capSet(o,c.dataset.oldd); render(); $('#capbody').innerHTML=`<p>Voltei para o Cap. ${CAP}.</p>`; } });
 
-/* ---- linha do tempo ---- */
+/* ---- registro do que foi marcado (usado em "marcados hoje" e no backup) ---- */
 let LOG=LSG(PK('leonida-log'),[]), PREV=null;
 const LOGC=['v','u','w','t','pk','c'];
 function logStore(){ if(LOG.length>4000) LOG=LOG.slice(-4000); LSS(PK('leonida-log'),LOG); }
@@ -1813,25 +1734,7 @@ function logDiff(){ if(!PREV) return; let ch=false; const now=Date.now();
     P.forEach(k=>{ if(!S[c].has(k)){ for(let i=LOG.length-1;i>=0;i--){ if(LOG[i][1]===c&&LOG[i][2]===k){ LOG.splice(i,1); break; } } ch=true; } });
     PREV[c]=new Set(S[c]); });
   if(ch) logStore(); }
-function logName(c,k){
-  if(c==='v'){ const d=V.find(x=>x.id===+k); return d?['🚗',(d.fab?d.fab+' ':'')+d.nome]:null; }
-  if(c==='u'){ const u=UBY[k]; return u?['⭐',u.n]:null; }
-  if(c==='w'){ const [a,b]=String(k).split(':'); const w=W.find(x=>x.k===a); const x=w&&w.unicas[+b]; return x?['🔫',x.n]:null; }
-  if(c==='c'){ const x=CEM.find(i=>i.k===k); return x?['💯',x.n]:null; }
-  if(c==='t'){ const t=TROF.find(x=>x.k===k); return t?['🏆',t.n]:null; }
-  if(c==='pk'){ const x=PKL.find(i=>i.k===k); return x?['⚠️',x.n]:null; }
-  return null; }
 const dayKey=ts=>{ const d=new Date(ts); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); };
-let TLN=14;
-function renderTL(){ const box=$('#ptl'); if(!box) return; const G=new Map();
-  for(let i=LOG.length-1;i>=0;i--){ const [ts,c,k]=LOG[i]; const nm=logName(c,k); if(!nm) continue; const dk=dayKey(ts); if(!G.has(dk)) G.set(dk,{ts,L:[]}); G.get(dk).L.push(nm); }
-  const days=[...G.values()];
-  const hoje=dayKey(Date.now()), ontem=dayKey(Date.now()-DAY);
-  const lab=ts=>{ const k=dayKey(ts); if(k===hoje) return 'Hoje'; if(k===ontem) return 'Ontem'; return new Date(ts).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}); };
-  box.innerHTML=`<h3 class="nome" style="font-size:20px;margin:0 0 4px">Linha do tempo</h3><p class="sync" style="margin:0">Tudo o que você marca no app entra aqui com o dia. O que foi marcado antes desta versão não tem data.</p>`+
-   (days.length?`<div class="tl">${days.slice(0,TLN).map(d=>`<div class="tld"><h5>${esc(lab(d.ts))}<small>${d.L.length} ${d.L.length===1?'item':'itens'}</small></h5><ul>${d.L.map(([i,n])=>`<li><i>${i}</i>${esc(n)}</li>`).join('')}</ul></div>`).join('')}</div>${days.length>TLN?`<button class="ghost" id="tlmore">Ver dias anteriores</button>`:''}`:'<p class="empty">Ainda vazio. Marque um carro, arma ou troféu e ele aparece aqui.</p>'); }
-document.addEventListener('click',e=>{ if(e.target.id==='tlmore'){ TLN+=14; renderTL(); } });
-
 /* ---- recentes ---- */
 let REC=LSG(PK('leonida-rec'),[]);
 function recPush(t,k){ REC=REC.filter(r=>!(r[0]===t&&r[1]===k)); REC.unshift([t,k]); REC=REC.slice(0,12); LSS(PK('leonida-rec'),REC); }
@@ -1975,7 +1878,7 @@ $('#hbody').addEventListener('click',e=>{ const r=e.target.closest('[data-hrec]'
 $('#hbody').addEventListener('change',e=>{ if(e.target.dataset.h==='imp'){ const f=e.target.files[0]; if(!f) return; const dt=new DataTransfer(); dt.items.add(f); $('#bimp').files=dt.files; $('#bimp').dispatchEvent(new Event('change')); } });
 function goChip(t,f){ goTab(t,{f}); }
 R.h=()=>{ renderH(); };
-const _rP=renderP; renderP=function(){ _rP(); renderTL(); };
+
 R.p=renderP;
 
 /* ---- mapa: próximo que falta ---- */
@@ -1988,7 +1891,6 @@ function navSync(t){ $$('#bnav button').forEach(b=>{ const on=b.dataset.t===t||(
 $('#bnav').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.t==='mais'){ $('#dimbtn').setAttribute('aria-pressed',!!document.documentElement.dataset.dim); $('#maisdlg').showModal(); return; } if(b.dataset.t===TAB){ scrollTo({top:0,behavior:RM0?'auto':'smooth'}); return; } setTab(b.dataset.t); scrollTo({top:0}); });
 $('#maisclose').addEventListener('click',()=>$('#maisdlg').close());
 $('#maisdlg').addEventListener('click',e=>{ if(e.target===$('#maisdlg')){ $('#maisdlg').close(); return; } const g=e.target.closest('[data-go]'); if(!g) return; const [t,f]=g.dataset.go.split(':'); $('#maisdlg').close();
-  if(t==='tl'){ setTab('p'); pSeg('t'); requestAnimationFrame(()=>$('#ptl').scrollIntoView({block:'start'})); return; }
   if(f) goChip(t,f); else { setTab(t); scrollTo({top:0}); } });
 $('#mbk').addEventListener('click',()=>{ $('#maisdlg').close(); bkSave(); });
 $('#mreplay').addEventListener('click',()=>{ $('#maisdlg').close(); showIntro(); });
