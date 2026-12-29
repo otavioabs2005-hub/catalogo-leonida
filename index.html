@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<meta name="versao" content="42">
+<meta name="versao" content="43">
 <style>
 /* Layout: pátio de leilão noturno — abas no topo, fichas com foto grande do jogo e do real lado a lado */
 :root{
@@ -525,6 +525,8 @@ body:not([data-tab="h"]) #rodape{display:none}
 .vc .ov .tg .b.warn{background:#ffb15c;color:#3a2000}
 .vc .ov .tg .b.new{background:rgba(45,226,255,.22);color:#bff6ff}
 .vc .ov .ustar{position:static;display:inline-flex;box-shadow:none;padding:2px 7px;font-size:10.5px}
+/* foto de estúdio sobra em cima: sobe um pouco para o nome não cobrir as rodas */
+.vc .pic.game img{position:relative;top:-8%;box-shadow:0 40px 0 #bdbad0}
 .vc .pic .lab{left:10px;top:10px;border-radius:999px;padding:3px 8px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .vc .flip .hint{right:10px;top:10px;bottom:auto;border-radius:999px;padding:4px 8px;display:flex;align-items:center;gap:4px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .vc .flip .hint .ico{width:13px;height:13px}
@@ -978,6 +980,7 @@ function setList(g,H,vazio,add){
   let c=add?null:g.firstChild; nodes.forEach(n=>{ if(n===c) c=c.nextSibling; else g.insertBefore(n,c); });
   g._l=nw; novos.forEach(watchImgs); }
 function watchImgs(root){ root.querySelectorAll('img[data-k]').forEach(i=>io.observe(i)); }
+const gLab=d=>d.gameImg&&d.gameImg.base?'Modelo base':'Jogo'; // base:1 = foto do modelo comum, sem a pintura desta variante
 function picHTML(k,label,cls,alt,empty){
   return `<div class="pic ${cls}"><span class="lab">${label}</span>${k?`<img data-k="${esc(k)}" alt="${esc(alt)}" decoding="async">`:`<div class="none">${empty}</div>`}</div>`;
 }
@@ -1002,7 +1005,7 @@ function vMore(d){
   if(d.escopo!=='VI'&&d.real) notes.push(`<b>Atenção:</b> a GTA Wiki descreve este a partir de jogos anteriores; no VI pode ter mudanças.`);
   const onde=d.onde?`<div class="onde"><b>Como conseguir</b>${esc(d.onde)} <span class="sync">(GTA Wiki)</span></div>`:'';
   const ri=d.realImg, cred=ri&&d.rImg?`Foto real: ${esc(ri.autor||'autor não informado')}, ${esc(ri.lic||'licença não informada')} (<a href="${esc(safeUrl(ri.page))}" target="_blank" rel="noopener">Commons</a>).`:'';
-  const gcred=d.gameImg?`Foto do jogo: <a href="${esc(safeUrl(d.gameImg.page))}" target="_blank" rel="noopener">${esc(d.gameImg.src||'GTA Wiki')}</a>.`:'';
+  const gcred=d.gameImg?`Foto do jogo: <a href="${esc(safeUrl(d.gameImg.page))}" target="_blank" rel="noopener">${esc(d.gameImg.src||'GTA Wiki')}</a>${d.gameImg.fundo?' (recortada, fundo trocado)':''}${d.gameImg.base?' (modelo base, sem a pintura desta versão)':''}.`:'';
   return `${onde}${notes.map(n=>`<div class="nota">${n}</div>`).join('')}${un}
     <details><summary>Detalhes e fontes</summary>${d.inf?`<p><i>GTA Wiki (em inglês): “${esc(d.inf)}”</i></p>`:''}<p>${gcred} ${cred}</p>
     <p class="links"><a href="${esc(safeUrl(d.wiki))}" target="_blank" rel="noopener">GTA Wiki</a>${d.wpUrl?`<a href="${esc(safeUrl(d.wpUrl))}" target="_blank" rel="noopener">${esc(d.wpTitle)} na Wikipedia</a>`:''}</p></details>`;
@@ -1015,7 +1018,7 @@ function vcard(d){
   if(d.garagem&&d.garagem.st==='bloqueado'&&!have&&isDono()) tags.push('<span class="b warn">Bloqueado na garagem</span>');
   if(d.novo) tags.push('<span class="b new">Novo no VI</span>');
   tags.push(`<span class="b">${esc(d.classe)}</span>`);
-  const gp=printPic(key,'Seu print')||picHTML(d.gImg,'Jogo','game',fullName(d)+' no GTA VI','Ainda sem foto boa do GTA VI. Abra a ficha e mande a sua!');
+  const gp=printPic(key,'Seu print')||picHTML(d.gImg,gLab(d),'game',fullName(d)+' no GTA VI','Ainda sem foto boa do GTA VI. Abra a ficha e mande a sua!');
   const ov=`<div class="ov"><div class="tg">${tags.join('')}${ustar(us)}</div><div class="fab">${esc(d.fab)||'Fabricante não informado'}${d.ano?' · '+esc(d.ano):''}</div><h2 class="nome">${esc(fullName(d))}</h2></div>`;
   const two=d.real||d.rImg;
   const shot=two?`<div class="flip" data-flip tabindex="0" role="button" aria-label="${esc(fullName(d))}: virar entre jogo e modelo real"><div class="in"><div class="face">${gp}</div><div class="face back">${picHTML(d.rImg,'Real','real',d.real||'','Sem foto livre do modelo real')}</div></div><span class="hint">${ic('flip')}real</span>${ov}</div>`:`<div class="pics one">${gp}${ov}</div>`;
@@ -1222,7 +1225,7 @@ function renderW(){
 
 /* ---------- comparar dois veículos ---------- */
 function cmpDraw(a,b){
-  const col=d=>`<article class="card"><div class="head"><div><div class="fab">${esc(d.fab)}</div><h2 class="nome">${esc(fullName(d))}</h2></div></div><div class="pics">${printPic('v'+d.id,'Seu print')||picHTML(d.gImg,'Jogo','game',fullName(d),'Sem foto')}${picHTML(d.rImg,'Real','real',d.real||'','Sem foto real')}</div></article>`;
+  const col=d=>`<article class="card"><div class="head"><div><div class="fab">${esc(d.fab)}</div><h2 class="nome">${esc(fullName(d))}</h2></div></div><div class="pics">${printPic('v'+d.id,'Seu print')||picHTML(d.gImg,gLab(d),'game',fullName(d),'Sem foto')}${picHTML(d.rImg,'Real','real',d.real||'','Sem foto real')}</div></article>`;
   const rows=[['Categoria',d=>d.classe],['Baseado em',d=>d.real||'Sem modelo real'],['Tipo',d=>d.carrJogo],['Motor (real)',d=>d.realSpecs?.motor],['Tração (real)',d=>d.realSpecs?.layout],
     ['Época',d=>d.ano||d.realSpecs?.producao],['Versões únicas',d=>d.unicas.length],['Você tem',d=>S.v.has(d.id)?'Sim':'Não']].map(([n,f])=>[n,f(a),f(b)]).filter(([,x,y])=>x||y);
   const out=$('#cmpbody'); out.innerHTML=`<div class="duel">${col(a)}${col(b)}</div><table class="dtable"><tbody>${rows.map(([n,x,y])=>`<tr><th scope="row">${n}</th><td>${esc(x??'—')||'—'}</td><td>${esc(y??'—')||'—'}</td></tr>`).join('')}</tbody></table>`;
@@ -1564,7 +1567,7 @@ function vitShow(){ const fk=focusKey(); vitDraw(); refocus(fk); }
 function vitDraw(){
   const d=VLIST[VI]; if(!d) return; const pr=(PR['v'+d.id]||[])[0];
   const k=VSIDE==='r'?d.rImg:d.gImg; const img=$('#vimg'); img.removeAttribute('src');
-  $('#vlab').textContent=VSIDE==='r'?'Real: '+(d.real||'sem modelo real'):(pr?'Seu print':'No jogo');
+  $('#vlab').textContent=VSIDE==='r'?'Real: '+(d.real||'sem modelo real'):(pr?'Seu print':d.gameImg&&d.gameImg.base?'Modelo base':'No jogo');
   if(VSIDE==='g'&&pr&&safeUrl(pr.url)) img.src=safeUrl(pr.url); else if(k&&k in IDX) pack(IDX[k]).then(p=>{ if(VLIST[VI]===d&&(!VU||VSIDE==='r')&&p[k]) img.src=p[k]; });
   img.alt=fullName(d); $('#vswap').disabled=!d.rImg; $('#vswapt').textContent=d.rImg?'Jogo / real':'Sem foto real';
   $('#vitfab').textContent=(d.fab||'')+' · '+d.classe+(d.ano?' · '+d.ano:''); $('#vnome').textContent=fullName(d);
